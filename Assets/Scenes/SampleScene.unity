@@ -905,7 +905,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -997,7 +997,9 @@ MonoBehaviour:
   buttonRenderer: {fileID: 1076674227}
   magnetOnColor: {r: 0, g: 1, b: 0, a: 1}
   magnetOffColor: {r: 0.76470596, g: 0.76470596, b: 0.4901961, a: 1}
+  magnetHover: {r: 0.24423277, g: 0.5320754, b: 0.11143467, a: 1}
   pullUpSpeed: 5
+  ActiveTime: 5
 --- !u!1 &1139723377
 GameObject:
   m_ObjectHideFlags: 0

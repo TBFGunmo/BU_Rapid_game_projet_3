@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MagnetSwitch : MonoBehaviour
@@ -5,13 +6,24 @@ public class MagnetSwitch : MonoBehaviour
     public Rigidbody2D phaMorRb;
     public SpriteRenderer buttonRenderer;
 
+    private bool isOnButton = false;
+
+    [Header("Color")]
     public Color magnetOnColor = Color.green;
     public Color magnetOffColor = Color.gray;
+    public Color magnetHover = Color.gray;
 
     public float pullUpSpeed = 5f; 
 
     private bool isMagnetOn = true;
-    private Vector2 phaMorStartPos; 
+    private Vector2 phaMorStartPos;
+
+
+    [Header("Timer")]
+    public float ActiveTime = 1f;
+
+
+
 
     void Start()
     {
@@ -39,21 +51,48 @@ public class MagnetSwitch : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void Update()
     {
-        if (isMagnetOn && collision.gameObject.GetComponent<SoulCrab>() != null)
+        if (isOnButton) 
         {
-            TurnOffMagnet();
+            if (Input.GetMouseButtonDown(0) && isMagnetOn)
+            {
+                TurnOffMagnet();
+            }
+
+            if (isMagnetOn)
+            {
+                buttonRenderer.color = magnetHover;
+            }
         }
     }
 
-    void OnCollisionExit2D(Collision2D collision)
+    #region OnTrigger
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!isMagnetOn && collision.gameObject.GetComponent<SoulCrab>() != null)
+        if (collision.gameObject.GetComponent<SoulCrab>())
         {
-            TurnOnMagnet();
+            isOnButton = true;
+            
         }
     }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<SoulCrab>())
+        {
+            isOnButton = false;
+            if (isMagnetOn)
+            {
+                buttonRenderer.color = magnetOnColor;
+            }
+        }
+    }
+
+    #endregion
+
+    #region Active Megnet
 
     void TurnOffMagnet()
     {
@@ -64,6 +103,9 @@ public class MagnetSwitch : MonoBehaviour
         {
             phaMorRb.gravityScale = 1f;
         }
+
+        StartCoroutine("MagnetTimer");
+
     }
 
     void TurnOnMagnet()
@@ -76,5 +118,17 @@ public class MagnetSwitch : MonoBehaviour
             phaMorRb.gravityScale = 0f;
             phaMorRb.linearVelocity = Vector2.zero;
         }
+
+        
+
     }
+
+
+    IEnumerator MagnetTimer() 
+    {
+        yield return new WaitForSeconds(ActiveTime);
+        TurnOnMagnet();
+    }
+
+    #endregion
 }
