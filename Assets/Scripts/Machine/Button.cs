@@ -1,0 +1,67 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class Button : MonoBehaviour
+{
+    [Header("Machine List")]
+    public List<ObstacleBase> machinesList = new List<ObstacleBase>();
+
+    [Header("Button Settings")]
+    public SpriteRenderer buttonRenderer;
+    private Color normalColor;
+    public Color hoverColor = Color.gray;
+    public Color pressedColor = Color.red;
+
+    private bool isButtonOn = false;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        if (buttonRenderer != null)
+        {
+            normalColor = buttonRenderer.color;
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (isButtonOn)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                if (buttonRenderer != null) buttonRenderer.color = pressedColor;
+
+                foreach (ObstacleBase obstacle in machinesList)
+                {
+                    if (obstacle != null)
+                    {
+                        obstacle.ActivateObstacle();
+                    }
+                }
+            }
+        }
+    }
+
+    #region OnTrigger
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<SoulCrab>())
+        {
+            isButtonOn = true;
+            if (buttonRenderer != null) buttonRenderer.color = hoverColor;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.GetComponent<SoulCrab>())
+        {
+            isButtonOn = false;
+            if (buttonRenderer != null) buttonRenderer.color = normalColor;
+        }
+    }
+
+    #endregion
+}
