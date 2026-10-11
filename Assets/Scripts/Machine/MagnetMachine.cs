@@ -5,6 +5,7 @@ public class MagnetMachine : ObstacleBase
 {
     [Header("Phamor Setting")]
     public GameObject dropPhaMorPos;
+    public GameObject phamorObj;
     public float dropTimer = 0.3f;
     public float pullUpTimer = 2f;
     public float closePotTimer = 2f;
@@ -16,7 +17,11 @@ public class MagnetMachine : ObstacleBase
 
     void Start()
     {
-        topPosition = transform.position;
+        if (phamorObj != null)
+        {
+            topPosition = phamorObj.transform.position;
+        }
+
         if (dropPhaMorPos != null)
         {
             bottomPosition = dropPhaMorPos.transform.position;
@@ -28,7 +33,7 @@ public class MagnetMachine : ObstacleBase
 
     public override void ActivateObstacle()
     {
-        if (isMagnetOn) 
+        if (isMagnetOn && phamorObj != null) 
         {
             StartCoroutine(MagnetRoutine());
         }
@@ -41,38 +46,37 @@ public class MagnetMachine : ObstacleBase
         isMagnetOn = false;
 
         float pastTime = 0f;
-        Vector3 startPos = transform.position;
+        Vector3 startPos = phamorObj.transform.position;
 
         while (pastTime < dropTimer)
         {
-
-            float t = Mathf.Clamp01(pastTime / dropTimer);
+            float t = Mathf.InverseLerp(0f, dropTimer, pastTime);
             t = Mathf.Clamp01(t);
 
-            transform.position = Vector3.Lerp(startPos, bottomPosition, t);
+            phamorObj.transform.position = Vector3.Lerp(startPos, bottomPosition, t);
             pastTime += Time.deltaTime;
             yield return null;
         }
 
-        transform.position = bottomPosition;
+        phamorObj.transform.position = bottomPosition;
 
         yield return new WaitForSeconds(closePotTimer);
 
         pastTime = 0f;
-        startPos = transform.position;
+        startPos = phamorObj.transform.position;
 
         while (pastTime < pullUpTimer)
         {
             float t = Mathf.InverseLerp(0f, pullUpTimer, pastTime);
             t = Mathf.Clamp01(t);
 
-            transform.position = Vector3.Lerp(startPos, topPosition, t);
+            phamorObj.transform.position = Vector3.Lerp(startPos, topPosition, t);
             pastTime += Time.deltaTime;
 
             yield return null;
         }
 
-        transform.position = topPosition;
+        phamorObj.transform.position = topPosition;
 
         isMagnetOn = true;
 
