@@ -1,74 +1,81 @@
 using System.Collections;
 using UnityEngine;
 
-public class MagnetObstacle : ObstacleBase
+public class MagnetMachine : ObstacleBase
 {
     [Header("Phamor Setting")]
-    public Rigidbody2D phaMorRb;
-    public float pullUpSpeed = 5f;
-    public float ActiveTime = 1f;
+    public GameObject dropPhaMorPos;
+    public float dropTimer = 0.3f;
+    public float pullUpTimer = 2f;
+    public float closePotTimer = 2f;
 
+    private Vector3 topPosition;
+    private Vector3 bottomPosition;
     private bool isMagnetOn = true;
-    private Vector2 phaMorStartPos;
+
 
     void Start()
     {
-        if (phaMorRb != null)
+        topPosition = transform.position;
+        if (dropPhaMorPos != null)
         {
-            phaMorStartPos = phaMorRb.position;
-            phaMorRb.gravityScale = 0f;
+            bottomPosition = dropPhaMorPos.transform.position;
+            dropPhaMorPos.SetActive(false);
         }
-    }
+       
 
-    void FixedUpdate()
-    {
-        if (isMagnetOn && phaMorRb != null)
-        {
-            if (Vector2.Distance(phaMorRb.position, phaMorStartPos) > 0.01f)
-            {
-                Vector2 nextPos = Vector2.MoveTowards(phaMorRb.position, phaMorStartPos, pullUpSpeed * Time.fixedDeltaTime);
-                phaMorRb.MovePosition(nextPos);
-            }
-        }
     }
 
     public override void ActivateObstacle()
     {
         if (isMagnetOn) 
         {
-            TurnOffMagnet();
+            StartCoroutine(MagnetRoutine());
         }
     }
 
     #region Active Megnet
 
-    void TurnOffMagnet()
+    IEnumerator MagnetRoutine()
     {
         isMagnetOn = false;
 
-        if (phaMorRb != null)
+        float pastTime = 0f;
+        Vector3 startPos = transform.position;
+
+        while (pastTime < dropTimer)
         {
-            phaMorRb.gravityScale = 1f;
+
+            float t = Mathf.Clamp01(pastTime / dropTimer);
+            t = Mathf.Clamp01(t);
+
+            transform.position = Vector3.Lerp(startPos, bottomPosition, t);
+            pastTime += Time.deltaTime;
+            yield return null;
         }
 
-        StartCoroutine(MagnetTimer());
-    }
+        transform.position = bottomPosition;
 
-    void TurnOnMagnet()
-    {
+        yield return new WaitForSeconds(closePotTimer);
+
+        pastTime = 0f;
+        startPos = transform.position;
+
+        while (pastTime < pullUpTimer)
+        {
+            float t = Mathf.InverseLerp(0f, pullUpTimer, pastTime);
+            t = Mathf.Clamp01(t);
+
+            transform.position = Vector3.Lerp(startPos, topPosition, t);
+            pastTime += Time.deltaTime;
+
+            yield return null;
+        }
+
+        transform.position = topPosition;
+
         isMagnetOn = true;
 
-        if (phaMorRb != null)
-        {
-            phaMorRb.gravityScale = 0f;
-            phaMorRb.linearVelocity = Vector2.zero;
-        }
-    }
-
-    IEnumerator MagnetTimer()
-    {
-        yield return new WaitForSeconds(ActiveTime);
-        TurnOnMagnet();
     }
 
     #endregion
