@@ -3,10 +3,19 @@ using UnityEngine;
 public class ConveyorBelt : ObstacleBase
 {
     private SurfaceEffector2D effector;
+
+    [Header("Setting")]
+    public bool leftWay = false;
     
     void Start()
     {
         effector = GetComponent<SurfaceEffector2D>();
+
+        if (leftWay) 
+        {
+            effector.speed = -effector.speed;
+        }
+
     }
 
     public override void ActivateObstacle()

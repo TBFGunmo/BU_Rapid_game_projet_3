@@ -14,9 +14,13 @@ public class MagnetMachine : ObstacleBase
     private Vector3 bottomPosition;
     private bool isMagnetOn = true;
 
+    public bool sentRight = true;
+    public SurfaceEffector2D effector;
 
     void Start()
     {
+
+
         if (phamorObj != null)
         {
             topPosition = phamorObj.transform.position;
@@ -26,6 +30,11 @@ public class MagnetMachine : ObstacleBase
         {
             bottomPosition = dropPhaMorPos.transform.position;
             dropPhaMorPos.SetActive(false);
+        }
+
+        if (!sentRight) 
+        {
+            effector.speed = -effector.speed;
         }
        
 
