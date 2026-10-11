@@ -14,6 +14,11 @@ public class Button : MonoBehaviour
 
     private bool isButtonOn = false;
 
+    [Header("Other Settings")]
+    public bool isArrowButton = false;
+    public bool startRight = true;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,6 +26,15 @@ public class Button : MonoBehaviour
         {
             normalColor = buttonRenderer.color;
         }
+
+        if (isArrowButton) 
+        {
+            if (!startRight) 
+            {
+                buttonRenderer.flipX = true;
+            }
+        }
+
     }
 
     // Update is called once per frame
@@ -31,6 +45,11 @@ public class Button : MonoBehaviour
             if (Input.GetMouseButtonDown(0))
             {
                 if (buttonRenderer != null) buttonRenderer.color = pressedColor;
+
+                if (isArrowButton) 
+                {
+                    buttonRenderer.flipX = !buttonRenderer.flipX;
+                }
 
                 foreach (ObstacleBase obstacle in machinesList)
                 {
