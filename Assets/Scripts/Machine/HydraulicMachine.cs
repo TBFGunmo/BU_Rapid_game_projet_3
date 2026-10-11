@@ -1,21 +1,31 @@
-using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class HydraulicMachine : MonoBehaviour
 {
+    [Header("Pattern List")]
+    public List<bool> patternMachine = new List<bool>();
+
     [Header("Setting System")]
-    public float distanceToDrop = 2f; 
-    public float moveSpeed = 5f;
-    public float minWaitTime = 1f;
-    public float maxWaitTime = 3f;
+    public float delayTime = 0.5f;
+    private float timer = 2f;
+
+    public GameObject activePos;
+    public GameObject selfObj;
 
     private Vector3 topPosition;
-    private Vector3 bottomPosition;
+    public Vector3 bottomPosition;
 
     void Start()
     {
-        topPosition = transform.position;
-        bottomPosition = new Vector3(transform.position.x, transform.position.y - distanceToDrop, transform.position.z);
+        topPosition = selfObj.transform.position;
+        bottomPosition = activePos.transform.position;
+
+        if (activePos != null)
+        {
+            activePos.SetActive(false);
+        }
 
         StartCoroutine(HydraulicRoutine());
     }
@@ -24,24 +34,52 @@ public class HydraulicMachine : MonoBehaviour
     {
         while (true)
         {
-            float randomWait = Random.Range(minWaitTime, maxWaitTime);
-            yield return new WaitForSeconds(randomWait);
+            print("Starting Hydraulic Routine");
 
-            //Move Down
-            while (transform.position != bottomPosition)
+            foreach (bool isActive in patternMachine)
             {
-                transform.position = Vector3.MoveTowards(transform.position, bottomPosition, moveSpeed * Time.deltaTime);
-                yield return null;
+                print("Current Pattern: " + isActive);
+
+                if (isActive)
+                {
+                    float pastTime = 0f;
+                    Vector3 startPos = selfObj.transform.position;
+
+                    while (pastTime < timer)
+                    {
+                        float t = Mathf.InverseLerp (0f, timer, pastTime);
+                        t = Mathf.Clamp01(t);
+
+                        selfObj.transform.position = Vector3.Lerp(startPos, bottomPosition,t);
+                        pastTime += Time.deltaTime;
+
+                        yield return null;
+
+                    }
+                }
+
+                else
+                {
+
+                    float pastTime = 0f;
+                    Vector3 startPos = selfObj.transform.position;
+
+                    while (pastTime < timer)
+                    {
+                        float t = Mathf.InverseLerp(0f, timer, pastTime);
+                        t = Mathf.Clamp01(t);
+
+                        selfObj.transform.position = Vector3.Lerp(startPos, topPosition, t);
+                        pastTime += Time.deltaTime;
+
+                        yield return null;
+
+                    }
+                }
+
+                yield return new WaitForSeconds(delayTime);
             }
 
-            yield return new WaitForSeconds(0.5f);
-
-            // Move Back Up
-            while (transform.position != topPosition)
-            {
-                transform.position = Vector3.MoveTowards(transform.position, topPosition, moveSpeed * Time.deltaTime);
-                yield return null;
-            }
         }
     }
 }
