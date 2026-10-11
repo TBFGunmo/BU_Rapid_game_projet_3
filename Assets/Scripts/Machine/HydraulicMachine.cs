@@ -34,11 +34,11 @@ public class HydraulicMachine : MonoBehaviour
     {
         while (true)
         {
-            print("Starting Hydraulic Routine");
+            //print("Starting Hydraulic Routine");
 
             foreach (bool isActive in patternMachine)
             {
-                print("Current Pattern: " + isActive);
+                //print("Current Pattern: " + isActive);
 
                 if (isActive)
                 {
