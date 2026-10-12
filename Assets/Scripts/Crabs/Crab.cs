@@ -15,8 +15,10 @@ public class Crab : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
 
-        startPosition = transform.position;
-        currentCheckPoint = startPosition;
+        if (GameManager.hasCheckpoint)
+        {
+            transform.position = GameManager.lastCheckpointPos;
+        }
     }
 
     // Update is called once per frame
@@ -27,17 +29,7 @@ public class Crab : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.P))
         {
-            Respawn();
+            GameManager.Instance.PlayerDied();
         }
-    }
-
-    private void Respawn()
-    {
-        transform.position = currentCheckPoint;
-    }
-
-    public void UpdateCheckpoint(Vector3 newPos)
-    {
-        currentCheckPoint = newPos;
     }
 }

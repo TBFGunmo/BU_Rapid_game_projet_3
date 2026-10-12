@@ -4,12 +4,12 @@ public class Checkpoint : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        print ("Checkpoint reached by: " + collision.gameObject.name);
+        print("Checkpoint reached by: " + collision.gameObject.name);
         Crab crab = collision.gameObject.GetComponent<Crab>();
 
         if (crab != null)
         {
-            crab.UpdateCheckpoint(transform.position);
+            GameManager.Instance.SetCheckpoint(transform.position);
         }
     }
 }

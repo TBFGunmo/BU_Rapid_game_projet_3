@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator DeathRoutine()
     {
         if (deathUIPanel != null) deathUIPanel.SetActive(true);
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
