@@ -496,9 +496,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HydraulicMachine
   patternMachine: 
-  distanceToDrop: 1.7
-  moveSpeed: 5
   delayTime: 0.5
+  activePos: {fileID: 0}
+  selfObj: {fileID: 0}
+  bottomPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &279474111 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1883572002083153109, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
@@ -1582,6 +1583,8 @@ MonoBehaviour:
   buttonRenderer: {fileID: 1076674227}
   hoverColor: {r: 0.24313727, g: 0.53333336, b: 0.10980393, a: 1}
   pressedColor: {r: 0, g: 1, b: 0, a: 1}
+  isArrowButton: 0
+  startRight: 1
 --- !u!1 &1137219835
 GameObject:
   m_ObjectHideFlags: 0
@@ -2102,9 +2105,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HydraulicMachine
   patternMachine: 
-  distanceToDrop: 1.7
-  moveSpeed: 5
   delayTime: 0.5
+  activePos: {fileID: 0}
+  selfObj: {fileID: 0}
+  bottomPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &1539038386
 GameObject:
   m_ObjectHideFlags: 0
@@ -2152,9 +2156,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HydraulicMachine
   patternMachine: 
-  distanceToDrop: 1.7
-  moveSpeed: 5
   delayTime: 0.5
+  activePos: {fileID: 0}
+  selfObj: {fileID: 0}
+  bottomPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &1650499321
 GameObject:
   m_ObjectHideFlags: 0
@@ -2446,9 +2451,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfcf55699681c0943a7f806f76bf99d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagnetObstacle
-  phaMorRb: {fileID: 664193216}
-  pullUpSpeed: 5
-  ActiveTime: 5
+  dropPhaMorPos: {fileID: 0}
+  phamorObj: {fileID: 0}
+  dropTimer: 0.3
+  pullUpTimer: 2
+  closePotTimer: 2
+  sentRight: 1
+  effector: {fileID: 0}
 --- !u!1 &1733400871
 GameObject:
   m_ObjectHideFlags: 0

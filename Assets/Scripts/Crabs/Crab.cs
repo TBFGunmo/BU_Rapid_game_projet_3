@@ -21,15 +21,25 @@ public class Crab : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        //float totalSpeed = speed + beltSpeed;
-        //rb.linearVelocity = new Vector2(totalSpeed, rb.linearVelocity.y);
-
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            GameManager.Instance.PlayerDied();
-        }
+        //if (Input.GetKeyDown(KeyCode.P))
+        //{
+        //    GameManager.Instance.PlayerDied();
+        //}
     }
+
+    #region Death
+
+    public void TriggerDeath() 
+    {
+        GameManager.Instance.PlayerDied();
+    }
+
+
+
+
+    #endregion
+
+
 }

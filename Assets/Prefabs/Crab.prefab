@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 688679200091885568}
   - component: {fileID: 7871459740606344710}
   - component: {fileID: 1883572002083153109}
+  - component: {fileID: 3759433730699018653}
   m_Layer: 7
   m_Name: Crab
   m_TagString: Untagged
@@ -170,3 +171,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f318f6af8ff7bb44b97605aab905b81b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crab
+  startPosition: {x: 0, y: 0, z: 0}
+  currentCheckPoint: {x: 0, y: 0, z: 0}
+--- !u!114 &3759433730699018653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2365340243438307866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7e5da67ae61f34da7e7916c2eeb466, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallDamage
+  fatalFallHeight: 5
