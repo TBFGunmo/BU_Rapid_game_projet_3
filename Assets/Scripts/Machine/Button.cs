@@ -17,6 +17,9 @@ public class Button : MonoBehaviour
     [Header("Other Settings")]
     public bool isArrowButton = false;
     public bool startRight = true;
+    public bool isMagnet = false;
+
+    public bool ifInteractPuzzle = false;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -42,7 +45,7 @@ public class Button : MonoBehaviour
     {
         if (isButtonOn)
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) || isMagnet)
             {
                 if (buttonRenderer != null) buttonRenderer.color = pressedColor;
 
@@ -66,21 +69,71 @@ public class Button : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<SoulCrab>())
+
+
+        if (!ifInteractPuzzle)
         {
-            isButtonOn = true;
-            if (buttonRenderer != null) buttonRenderer.color = hoverColor;
+            if (collision.gameObject.GetComponent<SoulCrab>())
+            {
+                isButtonOn = true;
+                if (buttonRenderer != null) buttonRenderer.color = hoverColor;
+            }
+        }
+        else 
+        {
+            if (collision.gameObject.CompareTag("InteractAblePuzzle"))
+            {
+                if (buttonRenderer != null) buttonRenderer.color = pressedColor;
+
+                if (isArrowButton)
+                {
+                    buttonRenderer.flipX = !buttonRenderer.flipX;
+                }
+
+                foreach (ObstacleBase obstacle in machinesList)
+                {
+                    if (obstacle != null)
+                    {
+                        obstacle.ActivateObstacle();
+                    }
+                }
+            }
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject.GetComponent<SoulCrab>())
+        if (!ifInteractPuzzle)
         {
-            isButtonOn = false;
-            if (buttonRenderer != null) buttonRenderer.color = normalColor;
+            if (collision.gameObject.GetComponent<SoulCrab>())
+            {
+                isButtonOn = false;
+                if (buttonRenderer != null) buttonRenderer.color = normalColor;
+            }
+        }
+        else 
+        {
+            if (collision.gameObject.CompareTag("InteractAblePuzzle"))
+            {
+                if (buttonRenderer != null) buttonRenderer.color = normalColor;
+
+                if (isArrowButton)
+                {
+                    buttonRenderer.flipX = !buttonRenderer.flipX;
+                }
+
+                foreach (ObstacleBase obstacle in machinesList)
+                {
+                    
+                    if (obstacle != null)
+                    {
+                        obstacle.ActivateObstacle();
+                    }
+                }
+            }
         }
     }
+    
 
     #endregion
 }
