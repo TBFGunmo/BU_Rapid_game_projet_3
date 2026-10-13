@@ -10,9 +10,31 @@ public class ValveController : MonoBehaviour
     private bool isGrabbing = false;
     private float previousMouseAngle;
 
+    [Header("Valve Settings")]
     public float limitClamp = 12f;
-
     public float valveResistance = 0.3f;
+    public float returnSpeed = 100f;
+
+    private float initialValveAngle;
+    private List<float> initialSpatulaAngles = new List<float>();
+
+
+    private void Start()
+    {
+        initialValveAngle = transform.eulerAngles.z;
+
+        foreach (Rigidbody2D rb in spatulaPivots)
+        {
+            if (rb != null)
+            {
+                initialSpatulaAngles.Add(rb.rotation);
+            }
+            else
+            {
+                initialSpatulaAngles.Add(0f); 
+            }
+        }
+    }
 
     void Update()
     {
@@ -49,6 +71,24 @@ public class ValveController : MonoBehaviour
             }
 
             previousMouseAngle = currentMouseAngle;
+        }
+        else
+        {
+
+            float currentValveZ = transform.eulerAngles.z;
+            float newValveZ = Mathf.MoveTowardsAngle(currentValveZ, initialValveAngle, returnSpeed * Time.fixedDeltaTime);
+            transform.rotation = Quaternion.Euler(0, 0, newValveZ);
+
+            for (int i = 0; i < spatulaPivots.Count; i++)
+            {
+                Rigidbody2D rb = spatulaPivots[i];
+                if (rb != null)
+                {
+                    float currentSpatulaAngle = rb.rotation;
+                    float newSpatulaAngle = Mathf.MoveTowardsAngle(currentSpatulaAngle, initialSpatulaAngles[i], returnSpeed * Time.fixedDeltaTime);
+                    rb.MoveRotation(newSpatulaAngle);
+                }
+            }
         }
     }
 
