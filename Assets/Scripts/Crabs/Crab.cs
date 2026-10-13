@@ -23,10 +23,10 @@ public class Crab : MonoBehaviour
 
     void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.P))
-        //{
-        //    GameManager.Instance.PlayerDied();
-        //}
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            GameManager.Instance.PlayerDied();
+        }
     }
 
     #region Death
