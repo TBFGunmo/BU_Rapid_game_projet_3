@@ -53,4 +53,12 @@ public class GameManager : MonoBehaviour
     {
         hasCheckpoint = false;
     }
+
+
+    //For reset checkpoint in dev mode in Unity
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static public void ResetCheckpoint()
+    {
+        hasCheckpoint = false;
+    }
 }
