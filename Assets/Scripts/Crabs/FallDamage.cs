@@ -7,24 +7,42 @@ public class FallDamage : MonoBehaviour
     private float breakVelocityThreshold = 15f;
 
     private Crab crab;
+    private Rigidbody2D rb;
+    private float currentFallSpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        crab = gameObject.GetComponent<Crab>();
+        crab = GetComponent<Crab>();
+        rb = GetComponent<Rigidbody2D>();
+        Calculate();
+
+    }
+
+    private void OnValidate()
+    {
+        Calculate();
+    }
+
+    void FixedUpdate()
+    {
+        if (rb != null)
+        {
+            currentFallSpeed = rb.linearVelocity.y;
+        }
     }
 
     #region Calcurate
-    private void OnValidate()
+    private void Calculate()
     {
         if (fatalFallHeight < 0) fatalFallHeight = 0;
 
         float gravity = Mathf.Abs(Physics2D.gravity.y);
 
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        if (rb != null)
+        Rigidbody2D tempRb = GetComponent<Rigidbody2D>();
+        if (tempRb != null)
         {
-            gravity *= rb.gravityScale;
+            gravity *= tempRb.gravityScale;
         }
 
         breakVelocityThreshold = Mathf.Sqrt(2f * gravity * fatalFallHeight);
@@ -35,9 +53,16 @@ public class FallDamage : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.relativeVelocity.magnitude >= breakVelocityThreshold)
+        if (currentFallSpeed <= -breakVelocityThreshold)
         {
-            crab.TriggerDeath();
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                if (contact.normal.y > 0.5f)
+                {
+                    crab.TriggerDeath();
+                    break;
+                }
+            }
         }
     }
     #endregion
