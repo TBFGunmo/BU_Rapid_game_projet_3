@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HydraulicMachine : MonoBehaviour
+public class HydraulicMachine : ObstacleBase
 {
     [Header("Pattern List")]
     public List<bool> patternMachine = new List<bool>();
@@ -17,6 +17,19 @@ public class HydraulicMachine : MonoBehaviour
     private Vector3 topPosition;
     public Vector3 bottomPosition;
 
+    [Header("Crush Setting")]
+    public float crushBounceDistance = 1f; 
+    public float crushSpeed = 0.15f; 
+    private bool isCrushing = false;
+    private Coroutine crushRoutine;
+
+    [Header("Camera Settings")]
+    public float zoomSize = 3f;
+    public float shakeIntensity = 0.2f; 
+    private Camera mainCam;
+    private float originalCamSize;
+    private Vector3 originalCamPos;
+
     void Start()
     {
         topPosition = selfObj.transform.position;
@@ -27,59 +40,112 @@ public class HydraulicMachine : MonoBehaviour
             activePos.SetActive(false);
         }
 
-        StartCoroutine(HydraulicRoutine());
+        mainCam = Camera.main;
+        if (mainCam != null)
+        {
+            originalCamSize = mainCam.orthographicSize;
+            originalCamPos = mainCam.transform.position;
+        }
+
+        crushRoutine = StartCoroutine(HydraulicRoutine());
     }
+
+    #region OnTriggerEnter2D
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        CrabHealth crab = collision.GetComponent<CrabHealth>();
+        if (crab != null && !isCrushing)
+        {
+            isCrushing = true;
+            if (crushRoutine != null) StopCoroutine(crushRoutine); 
+            StartCoroutine(CrushAndShakeRoutine(crab));
+        }
+    }
+    #endregion
+
+    #region IEnumerator Routines
 
     IEnumerator HydraulicRoutine()
     {
         while (true)
         {
-            //print("Starting Hydraulic Routine");
-
             foreach (bool isActive in patternMachine)
             {
-                //print("Current Pattern: " + isActive);
+                if (isCrushing) yield break;
 
-                if (isActive)
+                float pastTime = 0f;
+                Vector3 startPos = selfObj.transform.position;
+                Vector3 targetPos = isActive ? bottomPosition : topPosition;
+
+                while (pastTime < timer)
                 {
-                    float pastTime = 0f;
-                    Vector3 startPos = selfObj.transform.position;
+                    if (isCrushing) yield break;
 
-                    while (pastTime < timer)
-                    {
-                        float t = Mathf.InverseLerp (0f, timer, pastTime);
-                        t = Mathf.Clamp01(t);
+                    float t = Mathf.InverseLerp(0f, timer, pastTime);
+                    t = Mathf.Clamp01(t);
 
-                        selfObj.transform.position = Vector3.Lerp(startPos, bottomPosition,t);
-                        pastTime += Time.deltaTime;
+                    selfObj.transform.position = Vector3.Lerp(startPos, targetPos, t);
+                    pastTime += Time.deltaTime;
 
-                        yield return null;
-
-                    }
+                    yield return null;
                 }
-
-                else
-                {
-
-                    float pastTime = 0f;
-                    Vector3 startPos = selfObj.transform.position;
-
-                    while (pastTime < timer)
-                    {
-                        float t = Mathf.InverseLerp(0f, timer, pastTime);
-                        t = Mathf.Clamp01(t);
-
-                        selfObj.transform.position = Vector3.Lerp(startPos, topPosition, t);
-                        pastTime += Time.deltaTime;
-
-                        yield return null;
-
-                    }
-                }
-
                 yield return new WaitForSeconds(delayTime);
             }
-
         }
+    }
+
+    IEnumerator CrushAndShakeRoutine(CrabHealth crab)
+    {
+        Vector3 targetCrushPos = new Vector3(selfObj.transform.position.x, crab.transform.position.y + 0.3f, selfObj.transform.position.z);
+        Vector3 bouncePos = targetCrushPos + new Vector3(0, crushBounceDistance, 0);
+
+        for (int i = 0; i < 3; i++)
+        {
+            float t = 0;
+            Vector3 startPos = selfObj.transform.position;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / crushSpeed;
+                selfObj.transform.position = Vector3.Lerp(startPos, targetCrushPos, t);
+                CameraEffects();
+                yield return null;
+            }
+
+            if (crab != null) crab.TakeDamage(1);
+
+            t = 0;
+            startPos = selfObj.transform.position;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / crushSpeed;
+                selfObj.transform.position = Vector3.Lerp(startPos, bouncePos, t);
+                CameraEffects();
+                yield return null;
+            }
+
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        if (mainCam != null)
+        {
+            mainCam.orthographicSize = originalCamSize;
+            mainCam.transform.position = originalCamPos;
+        }
+    }
+    #endregion 
+
+    private void CameraEffects()
+    {
+        if (mainCam != null)
+        {
+            mainCam.orthographicSize = Mathf.Lerp(mainCam.orthographicSize, zoomSize, Time.deltaTime * 5f);
+            Vector3 shake = Random.insideUnitSphere * shakeIntensity;
+            mainCam.transform.position = new Vector3(originalCamPos.x + shake.x, originalCamPos.y + shake.y, originalCamPos.z);
+        }
+    }
+
+    public override void ActivateObstacle()
+    {
+        throw new System.NotImplementedException();
     }
 }
