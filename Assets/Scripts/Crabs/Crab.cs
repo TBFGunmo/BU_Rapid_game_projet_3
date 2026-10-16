@@ -10,6 +10,8 @@ public class Crab : MonoBehaviour
     public Vector3 startPosition;
     public Vector3 currentCheckPoint;
 
+    private bool holdSpace = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +29,26 @@ public class Crab : MonoBehaviour
         {
             GameManager.Instance.PlayerDied();
         }
+
+        if (Input.GetKey(KeyCode.Space))
+        {
+            if (!holdSpace)
+            {
+                holdSpace = true;
+                GameManager.Instance.CallGhostMode();
+                //print("on Ghost mode");
+            }
+        }
+        else 
+        {
+            if (holdSpace)
+            {
+            holdSpace = false;
+                GameManager.Instance.CallGhostMode();
+                //print("off Ghost mode");
+            }
+        }
+
     }
 
     #region Death

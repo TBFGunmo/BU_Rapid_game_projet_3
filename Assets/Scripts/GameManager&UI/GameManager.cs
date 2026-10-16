@@ -20,9 +20,11 @@ public class GameManager : MonoBehaviour
     [Header("OBJ")]
     public GameObject ghost_crab;
     public Camera ghost_camera;
+
     public GameObject normal_crab;
     public Camera normal_camera;
 
+    public Color ghostAlpha;
 
 
     void Awake()
@@ -39,8 +41,19 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        #region SetUp Ghost
+
+
+        SpriteRenderer ghostSprite = ghost_crab.GetComponent<SpriteRenderer>();
+        Color ghostColor = ghostSprite.color;
+        ghostColor.a = ghostAlpha.a;
+        ghostSprite.color = ghostColor;
+
+        #endregion
+
         if (deathUIPanel != null) deathUIPanel.SetActive(false);
     }
+
 
     #region About Death & Checkpoint
     public void SetCheckpoint(Vector3 pos)
@@ -87,11 +100,43 @@ public class GameManager : MonoBehaviour
 
         if (isGhostMode)
         {
+            #region SetUp Ghost
+
+            SpriteRenderer ghostSprite = ghost_crab.GetComponent<SpriteRenderer>();
+            Color ghostColor = ghostSprite.color;
+            ghostColor.a = 1;
+            ghostSprite.color = ghostColor;
+
+            #endregion
+
+            #region Setup Camera
+
+            normal_camera.gameObject.SetActive(false);
+            ghost_camera.gameObject.SetActive(true);
+
+            #endregion
+
             normal_camera.gameObject.SetActive(false);
             ghost_camera.gameObject.SetActive(true);
         }
         else 
         {
+            #region SetUp Ghost
+
+            SpriteRenderer ghostSprite = ghost_crab.GetComponent<SpriteRenderer>();
+            Color ghostColor = ghostSprite.color;
+            ghostColor.a = ghostAlpha.a;
+            ghostSprite.color = ghostColor;
+
+            #endregion
+
+            #region Setup Camera
+
+            normal_camera.gameObject.SetActive(true);
+            ghost_camera.gameObject.SetActive(false);
+
+            #endregion
+
             ghost_camera.gameObject.SetActive(false);
             normal_camera.gameObject.SetActive(true);
         }

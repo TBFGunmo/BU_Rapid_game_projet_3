@@ -367,6 +367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5054446065136549497}
   - component: {fileID: 3278765317273597274}
+  - component: {fileID: 2750598738083756465}
   m_Layer: 0
   m_Name: Hydraulic
   m_TagString: Untagged
@@ -403,12 +404,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ff0c4f9ce42d6b449d9af6a6673870f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HydraulicMachine
-  Normal_gameObjectsViSual:
-  - {fileID: 3377087196957374554}
-  - {fileID: 3211056190714351726}
-  Ghost_gameObjectsViSual:
-  - {fileID: 196296646289644421}
-  showOnGhostMode: 0
   patternMachine: 
   delayTime: 0.5
   activePos: {fileID: 6074449493085887783}
@@ -419,6 +414,27 @@ MonoBehaviour:
   crabBounce: 2
   zoomSize: 5
   shakeIntensity: 0.2
+--- !u!114 &2750598738083756465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3140654585123868040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e45c5c4976f85a4b90e03ee2896d97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostMode
+  Normal_gameObjectsViSual:
+  - {fileID: 3377087196957374554}
+  - {fileID: 3211056190714351726}
+  Ghost_gameObjectsViSual:
+  - {fileID: 1105281914844182380}
+  - {fileID: 548422684410516489}
+  GhostGroup: {fileID: 196296646289644421}
+  setGhostColor: {r: 0, g: 1, b: 1, a: 1}
+  showOnGhostMode: 0
 --- !u!1 &3211056190714351726
 GameObject:
   m_ObjectHideFlags: 0

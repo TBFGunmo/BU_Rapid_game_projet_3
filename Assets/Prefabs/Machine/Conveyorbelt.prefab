@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &946555328341190068
 Transform:
   m_ObjectHideFlags: 0
@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 6551045145990519311}
   - component: {fileID: 1843025063416422748}
   - component: {fileID: 8953452839334293188}
+  - component: {fileID: 5591477833569562089}
   m_Layer: 8
   m_Name: Conveyorbelt
   m_TagString: Untagged
@@ -297,11 +298,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7567c0203dc664f46826267a47d07216, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConveyorBelt
-  Normal_gameObjectsViSual:
-  - {fileID: 6905384287607751057}
-  Ghost_gameObjectsViSual:
-  - {fileID: 3060949688849775198}
-  showOnGhostMode: 0
   leftWay: 0
 --- !u!114 &8953452839334293188
 MonoBehaviour:
@@ -317,3 +313,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeltDirection
   circleIndicator: {fileID: 0}
   spinSpeedMultiplier: 50
+--- !u!114 &5591477833569562089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6905384287607751057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e45c5c4976f85a4b90e03ee2896d97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostMode
+  Normal_gameObjectsViSual:
+  - {fileID: 6905384287607751057}
+  Ghost_gameObjectsViSual:
+  - {fileID: 6663501662251087540}
+  GhostGroup: {fileID: 3060949688849775198}
+  setGhostColor: {r: 0, g: 1, b: 1, a: 1}
+  showOnGhostMode: 0
