@@ -1826,6 +1826,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1646328782}
     m_Modifications:
+    - target: {fileID: 430438245009620610, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1684081223942837373, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -4231,9 +4235,21 @@ PrefabInstance:
       propertyPath: haveMiddle
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1999333238184375063, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3380824557349078155, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6905384287607751057, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
       propertyPath: m_Name
       value: Conveyorbelt tail
+      objectReference: {fileID: 0}
+    - target: {fileID: 7016107789999548523, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8188276843757283545, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6335,17 +6351,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2038341145}
     m_Modifications:
+    - target: {fileID: 430438245009620610, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1843025063416422748, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
       propertyPath: leftWay
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1843025063416422748, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
       propertyPath: haveMiddle
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2303891937370753071, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4964570866576184987, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6905384287607751057, guid: b6aaa99e1b870ad4e9688e90e235d69c, type: 3}
       propertyPath: m_Name
@@ -8059,7 +8083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3380824557349078155, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6905384287607751057, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
       propertyPath: m_Name
