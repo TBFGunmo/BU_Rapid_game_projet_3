@@ -20,6 +20,7 @@ public class HydraulicMachine : ObstacleBase
     [Header("Crush Setting")]
     public float crushBounceDistance = 1f; 
     public float crushSpeed = 0.15f; 
+    public float crabBounce = 0.1f;
     private bool isCrushing = false;
     private Coroutine crushRoutine;
 
@@ -82,10 +83,12 @@ public class HydraulicMachine : ObstacleBase
         }
     }
 
-    IEnumerator CrushAndShakeRoutine(CrabHealth crab, Rigidbody2D crabRb)
+    IEnumerator CrushAndShakeRoutine(CrabHealth crab, Collider2D crabCol, Collider2D[] pressColliders)
     {
         Vector3 targetCrushPos = new Vector3(selfObj.transform.position.x, crab.transform.position.y + 0.3f, selfObj.transform.position.z);
         Vector3 bouncePos = targetCrushPos + new Vector3(0, crushBounceDistance, 0);
+
+        Rigidbody2D crabRb = crab.GetComponent<Rigidbody2D>();
 
         for (int i = 0; i < 3; i++)
         {
@@ -99,7 +102,14 @@ public class HydraulicMachine : ObstacleBase
                 yield return null;
             }
 
-            if (crab != null) crab.TakeDamage(1);
+            if (crab != null)
+            {
+                crab.TakeDamage(1);
+                if (crabRb != null)
+                {
+                    crabRb.linearVelocity = new Vector2(crabRb.linearVelocity.x, crabBounce);
+                }
+            }
 
             t = 0;
             startPos = selfObj.transform.position;
@@ -116,14 +126,22 @@ public class HydraulicMachine : ObstacleBase
 
         if (mainCam != null)
         {
-            mainCam.orthographicSize = originalCamSize;
+            //mainCam.orthographicSize = originalCamSize;
             mainCam.transform.position = originalCamPos;
         }
 
-        if (crabRb != null)
+        if (crabCol != null && pressColliders != null)
         {
-            crabRb.bodyType = RigidbodyType2D.Dynamic;
+            foreach (Collider2D col in pressColliders)
+            {
+                if (col != null && !col.isTrigger)
+                {
+                    Physics2D.IgnoreCollision(crabCol, col, false);
+                }
+            }
         }
+
+        isCrushing = false; 
     }
     #endregion
 
@@ -134,16 +152,23 @@ public class HydraulicMachine : ObstacleBase
         if (crab != null && !isCrushing)
         {
             isCrushing = true;
+            Collider2D crabCol = crab.GetComponent<Collider2D>();
 
-            Rigidbody2D crabRb = crab.GetComponent<Rigidbody2D>();
-            if (crabRb != null)
+            Collider2D[] pressColliders = selfObj.GetComponentsInChildren<Collider2D>();
+
+            if (crabCol != null)
             {
-                crabRb.linearVelocity = Vector2.zero; 
-                crabRb.bodyType = RigidbodyType2D.Kinematic; 
+                foreach (Collider2D col in pressColliders)
+                {
+                    if (!col.isTrigger)
+                    {
+                        Physics2D.IgnoreCollision(crabCol, col, true);
+                    }
+                }
             }
 
             if (crushRoutine != null) StopCoroutine(crushRoutine);
-            StartCoroutine(CrushAndShakeRoutine(crab, crabRb));
+            StartCoroutine(CrushAndShakeRoutine(crab, crabCol, pressColliders));
         }
     }
     private void CameraEffects()

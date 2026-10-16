@@ -416,7 +416,8 @@ MonoBehaviour:
   bottomPosition: {x: 0, y: 0, z: 0}
   crushBounceDistance: 1
   crushSpeed: 0.15
-  zoomSize: 8
+  crabBounce: 2
+  zoomSize: 5
   shakeIntensity: 0.2
 --- !u!1 &3211056190714351726
 GameObject:
