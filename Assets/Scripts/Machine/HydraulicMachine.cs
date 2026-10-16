@@ -50,18 +50,6 @@ public class HydraulicMachine : ObstacleBase
         crushRoutine = StartCoroutine(HydraulicRoutine());
     }
 
-    #region OnTriggerEnter2D
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        CrabHealth crab = collision.GetComponent<CrabHealth>();
-        if (crab != null && !isCrushing)
-        {
-            isCrushing = true;
-            if (crushRoutine != null) StopCoroutine(crushRoutine); 
-            StartCoroutine(CrushAndShakeRoutine(crab));
-        }
-    }
-    #endregion
 
     #region IEnumerator Routines
 
@@ -94,7 +82,7 @@ public class HydraulicMachine : ObstacleBase
         }
     }
 
-    IEnumerator CrushAndShakeRoutine(CrabHealth crab)
+    IEnumerator CrushAndShakeRoutine(CrabHealth crab, Rigidbody2D crabRb)
     {
         Vector3 targetCrushPos = new Vector3(selfObj.transform.position.x, crab.transform.position.y + 0.3f, selfObj.transform.position.z);
         Vector3 bouncePos = targetCrushPos + new Vector3(0, crushBounceDistance, 0);
@@ -131,9 +119,33 @@ public class HydraulicMachine : ObstacleBase
             mainCam.orthographicSize = originalCamSize;
             mainCam.transform.position = originalCamPos;
         }
-    }
-    #endregion 
 
+        if (crabRb != null)
+        {
+            crabRb.bodyType = RigidbodyType2D.Dynamic;
+        }
+    }
+    #endregion
+
+
+    #region Other Methods
+    public void StartCrush(CrabHealth crab)
+    {
+        if (crab != null && !isCrushing)
+        {
+            isCrushing = true;
+
+            Rigidbody2D crabRb = crab.GetComponent<Rigidbody2D>();
+            if (crabRb != null)
+            {
+                crabRb.linearVelocity = Vector2.zero; 
+                crabRb.bodyType = RigidbodyType2D.Kinematic; 
+            }
+
+            if (crushRoutine != null) StopCoroutine(crushRoutine);
+            StartCoroutine(CrushAndShakeRoutine(crab, crabRb));
+        }
+    }
     private void CameraEffects()
     {
         if (mainCam != null)
@@ -148,4 +160,8 @@ public class HydraulicMachine : ObstacleBase
     {
         throw new System.NotImplementedException();
     }
+
+    #endregion
+
+
 }

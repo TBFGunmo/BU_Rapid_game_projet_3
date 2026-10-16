@@ -416,7 +416,7 @@ MonoBehaviour:
   bottomPosition: {x: 0, y: 0, z: 0}
   crushBounceDistance: 1
   crushSpeed: 0.15
-  zoomSize: 3
+  zoomSize: 8
   shakeIntensity: 0.2
 --- !u!1 &3211056190714351726
 GameObject:
@@ -1132,6 +1132,7 @@ GameObject:
   - component: {fileID: 6512229397438167120}
   - component: {fileID: 4736985487867877114}
   - component: {fileID: 8447416986202306828}
+  - component: {fileID: 2057256995337044784}
   m_Layer: 0
   m_Name: DeathPress
   m_TagString: Untagged
@@ -1148,8 +1149,8 @@ Transform:
   m_GameObject: {fileID: 6150882562224144025}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0010695, y: 1.7693632, z: 0}
-  m_LocalScale: {x: 0.4286109, y: 2.492061, z: 1}
+  m_LocalPosition: {x: 0.00072422, y: 2.113, z: 0}
+  m_LocalScale: {x: 0.51706356, y: 2.492061, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7885772568933193912}
@@ -1166,7 +1167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff5d95325ea0a1444a134cf7410edf9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDeath
-  instanstKill: 1
+  instantKill: 0
   damageAmount: 1
 --- !u!61 &8447416986202306828
 BoxCollider2D:
@@ -1214,3 +1215,30 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1483145, y: 0.2428155}
   m_EdgeRadius: 0
+--- !u!50 &2057256995337044784
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150882562224144025}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

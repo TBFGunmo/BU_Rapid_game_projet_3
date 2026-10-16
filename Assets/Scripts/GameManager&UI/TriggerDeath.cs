@@ -9,7 +9,7 @@ public class TriggerDeath : MonoBehaviour
     //[Header("Text")]
 
     [Header("Damage Settings")]
-    public bool instanstKill = true;
+    public bool instantKill = true;
     public int damageAmount = 1;
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -18,15 +18,24 @@ public class TriggerDeath : MonoBehaviour
 
         if (crabHealth != null)
         {
-            if (instanstKill)
+            HydraulicMachine hydraulic = GetComponentInParent<HydraulicMachine>();
+
+            if (hydraulic != null)
             {
-                crabHealth.TakeDamage(crabHealth.maxHealth);
+                hydraulic.StartCrush(crabHealth);
             }
             else
             {
-                crabHealth.TakeDamage(damageAmount);
+                if (instantKill)
+                {
+                    crabHealth.TakeDamage(crabHealth.maxHealth);
+                }
+                else
+                {
+                    crabHealth.TakeDamage(damageAmount);
+                }
             }
+
         }
-       
     }
 }

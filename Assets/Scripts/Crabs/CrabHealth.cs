@@ -19,22 +19,10 @@ public class CrabHealth : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(int damage)
-    {
-        currentHealth -= damage;
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
-
-        else
-        {
-            UpdateBody();
-        }
-    }
-
     private void UpdateBody()
     {
+        #region Active Parts
+
         if (brokenBody != null) brokenBody.SetActive(false);
         if (bodyPart != null) bodyPart.SetActive(true);
 
@@ -51,8 +39,22 @@ public class CrabHealth : MonoBehaviour
             if (brokenBody != null) brokenBody.SetActive(true);
             if (bodyPart != null) bodyPart.SetActive(false);
         }
-   
+        #endregion
+    }
 
+    #region Health Management
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+
+        else
+        {
+            UpdateBody();
+        }
     }
 
     public void Heal(int healAmount)
@@ -74,4 +76,5 @@ public class CrabHealth : MonoBehaviour
             crabScript.TriggerDeath();
         }
     }
+    #endregion
 }
