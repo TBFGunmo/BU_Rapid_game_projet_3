@@ -19,7 +19,6 @@ public class GameManager : MonoBehaviour
 
     [Header("OBJ")]
     public GameObject ghost_crab;
-    public Camera ghost_camera;
 
     public GameObject normal_crab;
     public Camera normal_camera;
@@ -109,15 +108,8 @@ public class GameManager : MonoBehaviour
 
             #endregion
 
-            #region Setup Camera
 
-            normal_camera.gameObject.SetActive(false);
-            ghost_camera.gameObject.SetActive(true);
 
-            #endregion
-
-            normal_camera.gameObject.SetActive(false);
-            ghost_camera.gameObject.SetActive(true);
         }
         else 
         {
@@ -130,15 +122,6 @@ public class GameManager : MonoBehaviour
 
             #endregion
 
-            #region Setup Camera
-
-            normal_camera.gameObject.SetActive(true);
-            ghost_camera.gameObject.SetActive(false);
-
-            #endregion
-
-            ghost_camera.gameObject.SetActive(false);
-            normal_camera.gameObject.SetActive(true);
         }
     }
 

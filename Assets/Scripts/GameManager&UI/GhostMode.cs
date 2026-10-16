@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GhostMode : MonoBehaviour
@@ -12,6 +13,8 @@ public class GhostMode : MonoBehaviour
 
     public Color setGhostColor;
     public bool showOnGhostMode = false;
+
+    private float fadeDuration = 0.2f;
 
 
 
@@ -35,9 +38,11 @@ public class GhostMode : MonoBehaviour
 
                 if (!objSprite) { continue; }
 
-                Color newColor = objSprite.color;
-                newColor.a = GameManager.Instance.ghostAlpha.a;
-                objSprite.color = newColor;
+
+                StartCoroutine(FadeAlpha(GameManager.Instance.ghostAlpha.a, fadeDuration, objSprite));
+                //Color newColor = objSprite.color;
+                //newColor.a = GameManager.Instance.ghostAlpha.a;
+                //objSprite.color = newColor;
             }
 
             if (showOnGhostMode)
@@ -69,9 +74,8 @@ public class GhostMode : MonoBehaviour
                 if (!gameOBJ) { continue; }
                 SpriteRenderer objSprite = gameOBJ.GetComponent<SpriteRenderer>();
                 if (!objSprite) { continue; }
-                Color newColor = objSprite.color;
-                newColor.a = 1;
-                objSprite.color = newColor;
+
+                StartCoroutine(FadeAlpha(1, fadeDuration, objSprite));
             }
 
             if (showOnGhostMode)
@@ -82,5 +86,31 @@ public class GhostMode : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region Lerb Fade in/Out
+
+    private IEnumerator FadeAlpha(float targetA, float duration, SpriteRenderer objSprite)
+    {
+        Color startColor = objSprite.color;
+        float startA = startColor.a;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            // คำนวณเวลาที่ผ่านไป
+            elapsedTime += Time.deltaTime;
+
+            // ค่อยๆ เปลี่ยนค่าจากจุดเริ่มต้น ไปหาเป้าหมาย
+            float newAlpha = Mathf.Lerp(startA, targetA, elapsedTime / duration);
+
+            // อัปเดตสี
+            objSprite.color = new Color(startColor.r, startColor.g, startColor.b, newAlpha);
+
+            // รอเฟรมถัดไป
+            yield return null;
+        }
+
+    }
     #endregion
 }

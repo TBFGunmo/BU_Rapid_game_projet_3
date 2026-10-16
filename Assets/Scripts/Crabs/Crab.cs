@@ -43,8 +43,9 @@ public class Crab : MonoBehaviour
         {
             if (holdSpace)
             {
-            holdSpace = false;
+                holdSpace = false;
                 GameManager.Instance.CallGhostMode();
+                CameraPan.instance.ResetCameraCenter();
                 //print("off Ghost mode");
             }
         }
