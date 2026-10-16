@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BeltDirection : MonoBehaviour
 {
-    public SurfaceEffector2D surfaceBelt;
+    private SurfaceEffector2D surfaceBelt;
     public GameObject circleIndicator;
 
     public float spinSpeedMultiplier = 50f; 

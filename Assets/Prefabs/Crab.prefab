@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7871459740606344710}
   - component: {fileID: 1883572002083153109}
   - component: {fileID: 3759433730699018653}
+  - component: {fileID: 1926724792929042107}
   m_Layer: 7
   m_Name: Crab
   m_TagString: Untagged
@@ -186,3 +187,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallDamage
   fatalFallHeight: 5
+--- !u!114 &1926724792929042107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2365340243438307866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72c372a72c0670a47ae90c81a049bee7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrabHealth
+  maxHealth: 3
+  bodyPart: {fileID: 0}
+  leftClaw: {fileID: 0}
+  rightClaw: {fileID: 0}
+  brokenBody: {fileID: 0}

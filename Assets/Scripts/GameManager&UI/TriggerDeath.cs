@@ -4,18 +4,29 @@ public class TriggerDeath : MonoBehaviour
 {
     //[Header("Sound")]
 
-    
+
 
     //[Header("Text")]
 
+    [Header("Damage Settings")]
+    public bool instanstKill = true;
+    public int damageAmount = 1;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        print("No");
-        if (collision.gameObject.GetComponent<Crab>())
+        CrabHealth crabHealth = collision.gameObject.GetComponent<CrabHealth>();
+
+        if (crabHealth != null)
         {
-            print("yes");
-            Crab player = collision.gameObject.GetComponent<Crab>();
-            player.TriggerDeath();
+            if (instanstKill)
+            {
+                crabHealth.TakeDamage(crabHealth.maxHealth);
+            }
+            else
+            {
+                crabHealth.TakeDamage(damageAmount);
+            }
         }
+       
     }
 }
