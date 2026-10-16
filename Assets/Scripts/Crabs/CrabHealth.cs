@@ -4,7 +4,7 @@ public class CrabHealth : MonoBehaviour
 {
     [Header("Crab Health Settings")]
     public int maxHealth = 3;
-    private int currentHealth;
+    public int currentHealth;
 
     [Header("Crab Parts")]
     public GameObject bodyPart;
