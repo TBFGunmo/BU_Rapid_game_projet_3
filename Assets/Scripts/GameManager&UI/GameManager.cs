@@ -13,6 +13,18 @@ public class GameManager : MonoBehaviour
     [Header("UI Settings")]
     public GameObject deathUIPanel;
 
+
+    [Header("Player Mode")]
+    public bool isGhostMode = false;
+
+    [Header("OBJ")]
+    public GameObject ghost_crab;
+    public Camera ghost_camera;
+    public GameObject normal_crab;
+    public Camera normal_camera;
+
+
+
     void Awake()
     {
         if (Instance == null)
@@ -30,6 +42,7 @@ public class GameManager : MonoBehaviour
         if (deathUIPanel != null) deathUIPanel.SetActive(false);
     }
 
+    #region About Death & Checkpoint
     public void SetCheckpoint(Vector3 pos)
     {
         lastCheckpointPos = pos;
@@ -47,18 +60,44 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+    #endregion
 
+    #region ResetGame
     //When the player dies and go to new game/mainmenu, reset the checkpoint data
     public void ResetGameData()
     {
         hasCheckpoint = false;
     }
+    #endregion
 
-
+    #region ResetCheckPoint
     //For reset checkpoint in dev mode in Unity
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static public void ResetCheckpoint()
     {
         hasCheckpoint = false;
     }
+    #endregion
+
+    #region GhostMode
+
+    public void CallGhostMode() 
+    {
+        isGhostMode = !isGhostMode;
+
+        if (isGhostMode)
+        {
+            normal_camera.gameObject.SetActive(false);
+            ghost_camera.gameObject.SetActive(true);
+        }
+        else 
+        {
+            ghost_camera.gameObject.SetActive(false);
+            normal_camera.gameObject.SetActive(true);
+        }
+    }
+
+    #endregion
+
+
 }
