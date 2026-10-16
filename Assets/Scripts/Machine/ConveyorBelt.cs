@@ -6,6 +6,9 @@ public class ConveyorBelt : ObstacleBase
 
     [Header("Setting")]
     public bool leftWay = false;
+    public bool haveMiddle = false;
+    public GameObject[] middle;
+    public Collider2D middleCollider;
     
     void Start()
     {
@@ -16,7 +19,30 @@ public class ConveyorBelt : ObstacleBase
             effector.speed = -effector.speed;
         }
 
+
+        
+
+
+
     }
+
+    private void OnValidate()
+    {
+        foreach (GameObject go in middle)
+        {
+            if (go == null) { continue; }
+            go.SetActive(haveMiddle);
+            print("check");
+        }
+
+        if (middleCollider)
+        {
+            middleCollider.enabled = haveMiddle;
+        }
+    }
+
+
+
 
     public override void ActivateObstacle()
     {
