@@ -189,6 +189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fan
   isPull: 0
+  currentMagnitude: 0
   switchForce: 0
   arrow:
   - {fileID: 2015908319985436789}

@@ -9,7 +9,7 @@ public class CameraFollow : MonoBehaviour
     {
         transform.position = new Vector3(
             player.transform.position.x + offset.x,
-            transform.position.y + offset.y,
+            player.transform.position.y + offset.y,
             transform.position.z
         );
     }
