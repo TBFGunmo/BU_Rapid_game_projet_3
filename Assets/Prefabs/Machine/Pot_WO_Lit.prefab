@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3768496175812872443}
   - component: {fileID: 3769551228839500026}
-  - component: {fileID: 3056682257783139359}
-  - component: {fileID: 4508555750177651802}
   - component: {fileID: 7853382566491146826}
   - component: {fileID: 8687145443250893613}
   m_Layer: 9
@@ -30,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 3291533170143769582}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.3737, y: 1.4934, z: 0}
+  m_LocalPosition: {x: -2.365, y: 1.468, z: 0}
   m_LocalScale: {x: 0.3609925, y: 0.3609925, z: 0.3609925}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -87,109 +85,17 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 22
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5500636573966770853, guid: 8865b41d429ba9548a7f743f45e791b7, type: 3}
+  m_Sprite: {fileID: 3112589160528298819, guid: 421acadeca7086744b86279493fd527f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 7.43, y: 8.11}
+  m_Size: {x: 5.92, y: 6.23}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!61 &3056682257783139359
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3291533170143769582}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -2.6743631, y: 3.636763}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 7.43, y: 8.11}
-    newSize: {x: 7.43, y: 8.11}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.48961163, y: 0.83647275}
-  m_EdgeRadius: 0
---- !u!61 &4508555750177651802
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3291533170143769582}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 2.6778169, y: 3.6356788}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 7.43, y: 8.11}
-    newSize: {x: 7.43, y: 8.11}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.5082283, y: 0.8386433}
-  m_EdgeRadius: 0
 --- !u!60 &7853382566491146826
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -228,22 +134,22 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 7.43, y: 8.11}
-    newSize: {x: 7.43, y: 8.11}
+    oldSize: {x: 5.92, y: 6.23}
+    newSize: {x: 5.92, y: 6.23}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.4156814, y: 3.0828023}
-      - {x: 1.6859288, y: -1.6269188}
-      - {x: -1.480174, y: -1.646162}
-      - {x: -2.3950994, y: 3.111236}
-      - {x: -2.9558432, y: 3.1299117}
-      - {x: -1.7409812, y: -2.210594}
-      - {x: 2.007104, y: -2.1396277}
-      - {x: 2.9026186, y: 3.094429}
+    - - {x: 2.4248817, y: 2.7889364}
+      - {x: 1.6547898, y: -2.5922167}
+      - {x: -1.3711886, y: -2.5647526}
+      - {x: -2.4073076, y: 2.8143616}
+      - {x: -2.815191, y: 2.8111}
+      - {x: -1.6631343, y: -2.7555208}
+      - {x: 1.8981186, y: -2.7935398}
+      - {x: 2.8369813, y: 2.7849934}
   m_UseDelaunayMesh: 1
 --- !u!114 &8687145443250893613
 MonoBehaviour:
@@ -378,12 +284,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 22
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5500636573966770853, guid: 8865b41d429ba9548a7f743f45e791b7, type: 3}
+  m_Sprite: {fileID: 3112589160528298819, guid: 421acadeca7086744b86279493fd527f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 7.43, y: 8.11}
+  m_Size: {x: 5.92, y: 6.23}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -476,11 +382,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9075965295692062355, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.967919
+      value: 1.0079156
       objectReference: {fileID: 0}
     - target: {fileID: 9075965295692062355, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.98774177
+      value: 0.9857663
       objectReference: {fileID: 0}
     - target: {fileID: 9075965295692062355, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_LocalScale.z
@@ -488,11 +394,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9075965295692062355, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.007
+      value: 0.013
       objectReference: {fileID: 0}
     - target: {fileID: 9075965295692062355, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.617
+      value: -0.356
       objectReference: {fileID: 0}
     - target: {fileID: 9075965295692062355, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_LocalPosition.z
