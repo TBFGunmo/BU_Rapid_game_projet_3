@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4800319337522574866}
   - component: {fileID: 63010484123922881}
   - component: {fileID: 2355686669415739049}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: SoulCrab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
