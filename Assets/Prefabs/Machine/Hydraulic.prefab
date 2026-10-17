@@ -409,11 +409,14 @@ MonoBehaviour:
   activePos: {fileID: 6074449493085887783}
   selfObj: {fileID: 2160655492090538176}
   bottomPosition: {x: 0, y: 0, z: 0}
-  crushBounceDistance: 1
+  crushBounceDistance: 1.25
+  strugglePushDistance: 0.25
+  struggleDuration: 0.5
   crushSpeed: 0.15
-  crabBounce: 2
-  zoomSize: 5
-  shakeIntensity: 0.2
+  crabBounce: 4
+  crabDrag: 20
+  zoomSize: 4
+  shakeIntensity: 0.3
 --- !u!114 &2750598738083756465
 MonoBehaviour:
   m_ObjectHideFlags: 0

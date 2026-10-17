@@ -35,9 +35,17 @@ public class CrabHealth : MonoBehaviour
         {
             if (rightClaw != null) rightClaw.SetActive(false);
             if (leftClaw != null) leftClaw.SetActive(false);
+        }
+        else if (currentHealth <= 0)
+        {
+            if (rightClaw != null) rightClaw.SetActive(false);
+            if (leftClaw != null) leftClaw.SetActive(false);
 
-            if (brokenBody != null) brokenBody.SetActive(true);
-            if (bodyPart != null) bodyPart.SetActive(false);
+            if (brokenBody != null)
+            {
+                brokenBody.SetActive(true);
+                if (bodyPart != null) bodyPart.SetActive(false);
+            }
         }
         #endregion
     }
@@ -46,14 +54,11 @@ public class CrabHealth : MonoBehaviour
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+        UpdateBody();
+
         if (currentHealth <= 0)
         {
             Die();
-        }
-
-        else
-        {
-            UpdateBody();
         }
     }
 
