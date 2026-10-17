@@ -4882,11 +4882,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d90277c2cef177419782c0992c5e3e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamZone
-  timeToCook: 1
-  coolDownRate: 2
+  timeToCook: 5
+  coolDownRate: 1
   cookColorGradient:
     serializedVersion: 2
-    key0: {r: 0.95446616, g: 1, b: 0.46855342, a: 1}
+    key0: {r: 1, g: 1, b: 1, a: 1}
     key1: {r: 1, g: 0.55, b: 0.1, a: 1}
     key2: {r: 1, g: 0.15, b: 0.15, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
