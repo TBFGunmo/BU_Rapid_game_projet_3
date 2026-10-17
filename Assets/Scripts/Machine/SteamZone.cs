@@ -1,0 +1,95 @@
+using UnityEngine;
+
+public class SteamZone : MonoBehaviour
+{
+    [Header("Cooking Settings")]
+    public float timeToCook = 10f; 
+    public float coolDownRate = 2f;
+    public Gradient cookColorGradient; 
+
+    private float currentCookTimer = 0f;
+    private bool isCrabInside = false;
+    private bool isCookedDead = false;
+
+    private Crab targetCrab;
+    private SpriteRenderer[] crabSprites;
+
+    private void Reset()
+    {
+        cookColorGradient = new Gradient();
+        GradientColorKey[] colorKeys = new GradientColorKey[3];
+        colorKeys[0] = new GradientColorKey(Color.white, 0.0f);
+        colorKeys[1] = new GradientColorKey(new Color(1f, 0.55f, 0.1f), 0.5f);
+        colorKeys[2] = new GradientColorKey(new Color(1f, 0.15f, 0.15f), 1.0f);
+
+        GradientAlphaKey[] alphaKeys = new GradientAlphaKey[2];
+        alphaKeys[0] = new GradientAlphaKey(1.0f, 0.0f);
+        alphaKeys[1] = new GradientAlphaKey(1.0f, 1.0f);
+
+        cookColorGradient.SetKeys(colorKeys, alphaKeys);
+    }
+
+    private void Update()
+    {
+        if (targetCrab == null || isCookedDead) return;
+
+        if (isCrabInside)
+        {
+            currentCookTimer += Time.deltaTime;
+            float progress = Mathf.Clamp01(currentCookTimer / timeToCook);
+
+            UpdateCrabColor(progress);
+
+            if (currentCookTimer >= timeToCook)
+            {
+                isCookedDead = true;
+                targetCrab.TriggerDeath();
+            }
+        }
+        else if (currentCookTimer > 0f)
+        {
+            currentCookTimer -= Time.deltaTime * coolDownRate;
+            currentCookTimer = Mathf.Max(0f, currentCookTimer);
+
+            float progress = Mathf.Clamp01(currentCookTimer / timeToCook);
+            UpdateCrabColor(progress);
+        }
+    }
+
+    private void UpdateCrabColor(float progress)
+    {
+        if (crabSprites == null) return;
+
+        //print("Current Cook Timer: " + currentCookTimer + ", Progress: " + progress);
+
+        Color currentColor = cookColorGradient.Evaluate(progress);
+
+        foreach (SpriteRenderer sr in crabSprites)
+        {
+            if (sr != null)
+            {
+                sr.color = currentColor;
+            }
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Crab crab = collision.GetComponent<Crab>();
+        if (crab != null)
+        {
+            targetCrab = crab;
+            crabSprites = crab.GetComponentsInChildren<SpriteRenderer>(true);
+            isCrabInside = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        Crab crab = collision.GetComponent<Crab>();
+        if (crab != null && crab == targetCrab)
+        {
+            isCrabInside = false;
+        }
+    }
+}

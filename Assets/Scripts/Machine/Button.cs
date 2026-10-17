@@ -3,16 +3,24 @@ using System.Collections.Generic;
 
 public class Button : MonoBehaviour
 {
-    [Header("Machine List")]
+    [Header("Machine / Cable List")]
     public List<ObstacleBase> machinesList = new List<ObstacleBase>();
+    public List<Cable> cablesList = new List<Cable>();
+    private bool isCableGhost = false;
 
     [Header("Button Settings")]
     public SpriteRenderer buttonRenderer;
     private Color normalColor;
-    public Color hoverColor = Color.gray;
-    public Color pressedColor = Color.red;
-
     private bool isButtonOn = false;
+
+
+    [Header("Button Hover Setting")]
+    public float hoverBrightness = 0.8f; 
+
+    [Header("Button Active Setting")]
+    public float activeSaturationMultiplier = 1.5f; 
+    public float activeBrightnessMultiplier = 0.9f; 
+
 
     [Header("Other Settings")]
     public bool isArrowButton = false;
@@ -47,7 +55,7 @@ public class Button : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0) || isMagnet)
             {
-                if (buttonRenderer != null) buttonRenderer.color = pressedColor;
+                if (buttonRenderer != null) SetActiveColor();
 
                 if (isArrowButton) 
                 {
@@ -61,8 +69,34 @@ public class Button : MonoBehaviour
                         obstacle.ActivateObstacle();
                     }
                 }
+
+                foreach (Cable cable in cablesList) 
+                {
+                    if (cable != null) 
+                    {
+                        cable.isActive = true;
+                    }
+                }
             }
         }
+
+        if (GameManager.Instance.isGhostMode && !isCableGhost) 
+        {
+            isCableGhost = true;
+
+            foreach (Cable cable in cablesList)
+            {
+                if (cable != null)
+                {
+                    cable.sprite.color = normalColor;
+                }
+            }
+        }
+        else if (!GameManager.Instance.isGhostMode && isCableGhost) 
+        {
+            isCableGhost = false;
+        }
+
     }
 
     #region OnTrigger
@@ -76,14 +110,14 @@ public class Button : MonoBehaviour
             if (collision.gameObject.GetComponent<SoulCrab>())
             {
                 isButtonOn = true;
-                if (buttonRenderer != null) buttonRenderer.color = hoverColor;
+                if (buttonRenderer != null) SetHoverColor();
             }
         }
         else 
         {
             if (collision.gameObject.CompareTag("InteractAblePuzzle"))
             {
-                if (buttonRenderer != null) buttonRenderer.color = pressedColor;
+                if (buttonRenderer != null) SetHoverColor();
 
                 if (isArrowButton)
                 {
@@ -97,6 +131,15 @@ public class Button : MonoBehaviour
                         obstacle.ActivateObstacle();
                     }
                 }
+
+                foreach (Cable cable in cablesList)
+                {
+                    if (cable != null)
+                    {
+                        cable.isActive = true;
+                    }
+                }
+
             }
         }
     }
@@ -130,10 +173,48 @@ public class Button : MonoBehaviour
                         obstacle.ActivateObstacle();
                     }
                 }
+
+                foreach (Cable cable in cablesList)
+                {
+                    if (cable != null)
+                    {
+                        cable.isActive = false;
+                    }
+                }
             }
+
         }
     }
-    
+
 
     #endregion
+
+    #region Set Color
+
+    private void SetHoverColor()
+    {
+        Color newColor = new Color(
+            normalColor.r * hoverBrightness,
+            normalColor.g * hoverBrightness,
+            normalColor.b * hoverBrightness,
+            normalColor.a
+        );
+        buttonRenderer.color = newColor;
+    }
+
+    private void SetActiveColor()
+    {
+        Color.RGBToHSV(normalColor, out float h, out float s, out float v);
+
+        s = Mathf.Clamp01(s * activeSaturationMultiplier);
+
+        v = Mathf.Clamp01(v * activeBrightnessMultiplier);
+
+        Color newColor = Color.HSVToRGB(h, s, v);
+        newColor.a = normalColor.a;
+        buttonRenderer.color = newColor;
+    }
+
+    #endregion
+
 }
