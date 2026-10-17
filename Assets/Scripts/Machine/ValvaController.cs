@@ -18,10 +18,18 @@ public class ValveController : MonoBehaviour
     private float initialValveAngle;
     private List<float> initialSpatulaAngles = new List<float>();
 
+    [Header("Cable List")]
+    public List<Cable> cablesList = new List<Cable>();
+    private bool isCableGhost = false;
+
+    private Color normalColor;
+
 
     private void Start()
     {
         initialValveAngle = transform.eulerAngles.z;
+
+        normalColor = GetComponent<SpriteRenderer>().color;
 
         foreach (Rigidbody2D rb in spatulaPivots)
         {
@@ -47,6 +55,23 @@ public class ValveController : MonoBehaviour
         if (Input.GetMouseButtonUp(0))
         {
             isGrabbing = false;
+        }
+
+        if (GameManager.Instance.isGhostMode && !isCableGhost)
+        {
+            isCableGhost = true;
+
+            foreach (Cable cable in cablesList)
+            {
+                if (cable != null)
+                {
+                    cable.sprite.color = normalColor;
+                }
+            }
+        }
+        else if (!GameManager.Instance.isGhostMode && isCableGhost)
+        {
+            isCableGhost = false;
         }
     }
 
@@ -74,7 +99,6 @@ public class ValveController : MonoBehaviour
         }
         else
         {
-
             float currentValveZ = transform.eulerAngles.z;
             float newValveZ = Mathf.MoveTowardsAngle(currentValveZ, initialValveAngle, returnSpeed * Time.fixedDeltaTime);
             transform.rotation = Quaternion.Euler(0, 0, newValveZ);
@@ -109,6 +133,15 @@ public class ValveController : MonoBehaviour
         if (collision.GetComponent<SoulCrab>() != null)
         {
             isSoulCrabHovering = true;
+
+            foreach (Cable cable in cablesList)
+            {
+                if (cable != null)
+                {
+                    cable.isActive = true;
+                }
+            }
+
         }
 
     }
@@ -119,6 +152,13 @@ public class ValveController : MonoBehaviour
         {
             isSoulCrabHovering = false;
             //isGrabbing = false;
+            foreach (Cable cable in cablesList)
+            {
+                if (cable != null)
+                {
+                    cable.isActive = false;
+                }
+            }
         }
     }
     #endregion
