@@ -18,12 +18,6 @@ public class ConveyorBelt : ObstacleBase
         {
             effector.speed = -effector.speed;
         }
-
-
-        
-
-
-
     }
 
     private void OnValidate()
