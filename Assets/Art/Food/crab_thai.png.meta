@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: d4692f9d6dd406d4fa709692761c0b50
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8461383628087175003
+    second: crab_thai_0
+  - first:
+      213: -5053219972285761629
+    second: crab_thai_1
+  - first:
+      213: -393880603079903225
+    second: crab_thai_2
+  - first:
+      213: 7536997998537590204
+    second: crab_thai_3
+  - first:
+      213: 7262956889065388049
+    second: crab_thai_4
+  - first:
+      213: 5782247561482133319
+    second: crab_thai_5
+  - first:
+      213: -2982732116177820184
+    second: crab_thai_6
+  - first:
+      213: -8201655196961039848
+    second: crab_thai_7
+  - first:
+      213: 1834926352126867982
+    second: crab_thai_8
+  - first:
+      213: -6180322512609768063
+    second: crab_thai_9
+  - first:
+      213: 236060686242252086
+    second: crab_thai_10
+  - first:
+      213: 3916819785118557149
+    second: crab_thai_11
+  - first:
+      213: -4745398370575255519
+    second: crab_thai_12
+  - first:
+      213: 5491266725373161726
+    second: crab_thai_13
+  - first:
+      213: 3576213211967871248
+    second: crab_thai_14
+  - first:
+      213: 79307782637288038
+    second: crab_thai_15
+  - first:
+      213: -682934176930768465
+    second: crab_thai_16
+  - first:
+      213: -322569412102816969
+    second: crab_thai_17
+  - first:
+      213: 4320729534887149087
+    second: crab_thai_18
+  - first:
+      213: 8585544737101073136
+    second: crab_thai_19
+  - first:
+      213: 1632107301825156350
+    second: crab_thai_20
+  - first:
+      213: -4646035179051374784
+    second: crab_thai_21
+  - first:
+      213: -6364389793760828762
+    second: crab_thai_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crab_thai_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1225
+        height: 1208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b572174549fdc6570800000000000000
+      internalID: 8461383628087175003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_1
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1205
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a77ff3553b5fd9b0800000000000000
+      internalID: -5053219972285761629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_2
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 1175
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7087189ada7a88af0800000000000000
+      internalID: -393880603079903225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_3
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 1139
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5c9a73fbbc89860800000000000000
+      internalID: 7536997998537590204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_4
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 1152
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 118f7bf4fc43bc460800000000000000
+      internalID: 7262956889065388049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_5
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 1135
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fd281858bae3050800000000000000
+      internalID: 5782247561482133319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_6
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 1135
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5621b81f43b96d0800000000000000
+      internalID: -2982732116177820184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_7
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1118
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a96e67d0edd2e80800000000000000
+      internalID: -8201655196961039848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_8
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1110
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0a768f9bc7f67910800000000000000
+      internalID: 1834926352126867982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_9
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1084
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d8b866b651b3aa0800000000000000
+      internalID: -6180322512609768063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_10
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1083
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63587e481f7a64300800000000000000
+      internalID: 236060686242252086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 779
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd3a635a7d65b5630800000000000000
+      internalID: 3916819785118557149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_12
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 166
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128f42cf255f42eb0800000000000000
+      internalID: -4745398370575255519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_13
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 128
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef03ac42ef5e43c40800000000000000
+      internalID: 5491266725373161726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_14
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 118
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019576cf7f241a130800000000000000
+      internalID: 3576213211967871248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_15
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 138
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66af4041202c91100800000000000000
+      internalID: 79307782637288038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_16
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 119
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa951130cfab586f0800000000000000
+      internalID: -682934176930768465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_17
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b743824d0068bf0800000000000000
+      internalID: -322569412102816969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_18
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 103
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ebc79ae9056fb30800000000000000
+      internalID: 4320729534887149087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_19
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 102
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa4222437bf52770800000000000000
+      internalID: 8585544737101073136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_20
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 83
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef41c9891f866a610800000000000000
+      internalID: 1632107301825156350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_21
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 87
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047aca2de97f58fb0800000000000000
+      internalID: -4646035179051374784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crab_thai_22
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 26
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a2a3cad3352da7a0800000000000000
+      internalID: -6364389793760828762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crab_thai_0: 8461383628087175003
+      crab_thai_1: -5053219972285761629
+      crab_thai_10: 236060686242252086
+      crab_thai_11: 3916819785118557149
+      crab_thai_12: -4745398370575255519
+      crab_thai_13: 5491266725373161726
+      crab_thai_14: 3576213211967871248
+      crab_thai_15: 79307782637288038
+      crab_thai_16: -682934176930768465
+      crab_thai_17: -322569412102816969
+      crab_thai_18: 4320729534887149087
+      crab_thai_19: 8585544737101073136
+      crab_thai_2: -393880603079903225
+      crab_thai_20: 1632107301825156350
+      crab_thai_21: -4646035179051374784
+      crab_thai_22: -6364389793760828762
+      crab_thai_3: 7536997998537590204
+      crab_thai_4: 7262956889065388049
+      crab_thai_5: 5782247561482133319
+      crab_thai_6: -2982732116177820184
+      crab_thai_7: -8201655196961039848
+      crab_thai_8: 1834926352126867982
+      crab_thai_9: -6180322512609768063
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

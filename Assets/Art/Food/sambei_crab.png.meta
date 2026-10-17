@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 770b8cc946efa4341ac755fe8ab87de0
+guid: 9bc88a9cd09e5de499629363b93ce449
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3130070620797673978
-    second: crab_rightarm_0
+      213: -9052940131709470842
+    second: sambei_crab_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: crab_rightarm_0
+      name: sambei_crab_0
       rect:
         serializedVersion: 2
-        x: 1085
-        y: 103
-        width: 161
-        height: 347
+        x: 0
+        y: 88
+        width: 1165
+        height: 1127
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 60ed77daa51cf84d0800000000000000
-      internalID: -3130070620797673978
+      spriteID: 687349c2aee7d5280800000000000000
+      internalID: -9052940131709470842
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      crab_rightarm_0: -3130070620797673978
+      sambei_crab_0: -9052940131709470842
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

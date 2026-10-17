@@ -146,7 +146,7 @@ PrefabInstance:
     - target: {fileID: 6417565131359424257, guid: b982340c56c50c345a2980e2a5f656be, type: 3}
       propertyPath: 'machinesList.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1200511220}
     - target: {fileID: 7233665706878983942, guid: b982340c56c50c345a2980e2a5f656be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.940001
@@ -190,6 +190,10 @@ PrefabInstance:
     - target: {fileID: 8933403104303860544, guid: b982340c56c50c345a2980e2a5f656be, type: 3}
       propertyPath: m_Name
       value: Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933403104303860544, guid: b982340c56c50c345a2980e2a5f656be, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6261,6 +6265,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1200511220 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4668153371288901375, guid: c5498b52c01dd304780c502a1c613c25, type: 3}
+  m_PrefabInstance: {fileID: 618269034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfcf55699681c0943a7f806f76bf99d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagnetMachine
 --- !u!114 &1206401967 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1843025063416422748, guid: a593175b749300e42ae8a7cea0b75baf, type: 3}
