@@ -10,7 +10,9 @@ public class CrabHealth : MonoBehaviour
     public GameObject bodyPart;
     public GameObject leftClaw;
     public GameObject rightClaw;
-    public GameObject brokenBody;
+    public GameObject brokenBodyI;
+    public GameObject brokenBodyII;
+    public GameObject brokenBodyIII;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -23,29 +25,40 @@ public class CrabHealth : MonoBehaviour
     {
         #region Active Parts
 
-        if (brokenBody != null) brokenBody.SetActive(false);
+        if (brokenBodyI != null) brokenBodyI.SetActive(false);
+        if (brokenBodyII != null) brokenBodyII.SetActive(false);
+        if (brokenBodyIII != null) brokenBodyIII.SetActive(false);
         if (bodyPart != null) bodyPart.SetActive(true);
 
-        if (currentHealth == 2)
+        if (currentHealth >= 3)
         {
+            if (bodyPart != null) bodyPart.SetActive(true);
+            if (rightClaw != null) rightClaw.SetActive(true);
+            if (leftClaw != null) leftClaw.SetActive(true);
+        }
+        else if (currentHealth == 2)
+        {
+            if (bodyPart != null) bodyPart.SetActive(false);
+            if (brokenBodyI != null) brokenBodyI.SetActive(true);
+
             if (rightClaw != null) rightClaw.SetActive(false);
             if (leftClaw != null) leftClaw.SetActive(true);
         }
         else if (currentHealth == 1)
         {
+            if (bodyPart != null) bodyPart.SetActive(false);
+            if (brokenBodyII != null) brokenBodyII.SetActive(true);
+
             if (rightClaw != null) rightClaw.SetActive(false);
             if (leftClaw != null) leftClaw.SetActive(false);
         }
         else if (currentHealth <= 0)
         {
+            if (bodyPart != null) bodyPart.SetActive(false);
+            if (brokenBodyIII != null) brokenBodyIII.SetActive(true);
+
             if (rightClaw != null) rightClaw.SetActive(false);
             if (leftClaw != null) leftClaw.SetActive(false);
-
-            if (brokenBody != null)
-            {
-                brokenBody.SetActive(true);
-                if (bodyPart != null) bodyPart.SetActive(false);
-            }
         }
         #endregion
     }
