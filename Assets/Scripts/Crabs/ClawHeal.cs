@@ -1,0 +1,24 @@
+using UnityEngine;
+
+public class ClawHeal : MonoBehaviour
+{
+    [Header("Claw Heal Settings")]
+    public int healAmount = 1;
+    public bool destroyOnUse = true;
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            CrabHealth crabHealth = collision.GetComponent<CrabHealth>();
+            if (crabHealth != null)
+            {
+                crabHealth.Heal(healAmount);
+                if (destroyOnUse)
+                {
+                    Destroy(gameObject);
+                }
+            }
+        }
+    }
+}
