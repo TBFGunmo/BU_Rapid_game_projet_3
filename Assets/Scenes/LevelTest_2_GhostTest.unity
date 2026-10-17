@@ -1718,19 +1718,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
-      value: 0.43439102
+      value: 0.39968228
       objectReference: {fileID: 0}
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Center.y
-      value: -1.3139226
+      value: -6.666547
       objectReference: {fileID: 0}
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Extent.x
-      value: 2.128631
+      value: 2.0939224
       objectReference: {fileID: 0}
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Extent.y
-      value: 1.6437609
+      value: 4.5982313
       objectReference: {fileID: 0}
     - target: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1777,6 +1777,10 @@ PrefabInstance:
       value: Cable (2)
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
+      propertyPath: m_Creator
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[0].position.x
       value: -1.3642073
       objectReference: {fileID: 0}
@@ -1794,11 +1798,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[2].position.x
-      value: 2.2373223
+      value: 2.2133725
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[2].position.y
-      value: 0.004138718
+      value: -10.984546
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].leftTangent.x
@@ -4086,6 +4090,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
   m_PrefabInstance: {fileID: 730385162}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &730385166 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 730385162}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!1 &751943984
 GameObject:
   m_ObjectHideFlags: 0
@@ -4659,6 +4674,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8188276843757283545, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
   m_PrefabInstance: {fileID: 841135216}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &846609307 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 281166993}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!1001 &853347606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5086,9 +5112,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
+      propertyPath: cablesList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
       propertyPath: machinesList.Array.size
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
+      propertyPath: 'cablesList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2146528860}
     - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
       propertyPath: activeBrightnessMultiplier
       value: 5
@@ -5917,9 +5951,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
+      propertyPath: cablesList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
       propertyPath: machinesList.Array.size
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
+      propertyPath: 'cablesList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2098547627}
     - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
       propertyPath: 'machinesList.Array.data[0]'
       value: 
@@ -6035,7 +6077,7 @@ GameObject:
   - component: {fileID: 1009763551}
   - component: {fileID: 1009763550}
   - component: {fileID: 1009763552}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Valve_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6075,6 +6117,9 @@ MonoBehaviour:
   limitClamp: 12
   valveResistance: 0.4
   returnSpeed: 100
+  cablesList:
+  - {fileID: 1981547545}
+  - {fileID: 730385166}
 --- !u!212 &1009763551
 SpriteRenderer:
   serializedVersion: 3
@@ -6238,6 +6283,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2229673116881470353, guid: 1e2434a2d0a51b648beef02d2aa308e3, type: 3}
   m_PrefabInstance: {fileID: 44459906}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1035217029 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 271061555}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!1001 &1056388989
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6272,11 +6328,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.15
+      value: 18.89
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.11
+      value: -8.78
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7681,9 +7737,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
+      propertyPath: cablesList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
       propertyPath: machinesList.Array.size
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
+      propertyPath: 'cablesList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1776021795}
     - target: {fileID: 4522384579363389661, guid: 979711be70c41cd47875f074cef41275, type: 3}
       propertyPath: 'machinesList.Array.data[0]'
       value: 
@@ -8407,6 +8471,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
   m_PrefabInstance: {fileID: 1776021791}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1776021795 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 1776021791}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!1 &1792541289
 GameObject:
   m_ObjectHideFlags: 0
@@ -8730,19 +8805,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Center.x
-      value: 0.47282004
+      value: 0.45153773
       objectReference: {fileID: 0}
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Center.y
-      value: 0.60440266
+      value: 5.8997965
       objectReference: {fileID: 0}
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Extent.x
-      value: 2.2094264
+      value: 2.1946514
       objectReference: {fileID: 0}
     - target: {fileID: 1858642240971054919, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalAABB.m_Extent.y
-      value: 2.098843
+      value: 3.863982
       objectReference: {fileID: 0}
     - target: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8789,6 +8864,14 @@ PrefabInstance:
       value: Cable (1)
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
+      propertyPath: m_Creator
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
+      propertyPath: m_Spline.m_ControlPoints.Array.data[1].height
+      value: 1.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[0].position.x
       value: -1.4061445
       objectReference: {fileID: 0}
@@ -8798,19 +8881,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].position.x
-      value: 0.6624232
+      value: 0.4893877
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].position.y
-      value: -0.22383608
+      value: 4.283812
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[2].position.x
-      value: 2.3301313
+      value: 2.3548508
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[2].position.y
-      value: -1.1423256
+      value: 9.47244
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].leftTangent.x
@@ -8818,7 +8901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].leftTangent.y
-      value: 0.0030855834
+      value: 0.0030856133
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].leftTangent.z
@@ -8826,11 +8909,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].rightTangent.x
-      value: 0.92569333
+      value: 0.9256939
       objectReference: {fileID: 0}
     - target: {fileID: 6563188145040692334, guid: b260a8255157eb24db4698638940db2c, type: 3}
       propertyPath: m_Spline.m_ControlPoints.Array.data[1].rightTangent.y
-      value: -0.0030855685
+      value: -0.0030856133
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8842,6 +8925,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
   m_PrefabInstance: {fileID: 1981547541}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1981547545 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 1981547541}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!4 &2000762798 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2229673116881470353, guid: 1e2434a2d0a51b648beef02d2aa308e3, type: 3}
@@ -9156,6 +9250,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
   m_PrefabInstance: {fileID: 2098547623}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2098547627 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 2098547623}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!1 &2119756706
 GameObject:
   m_ObjectHideFlags: 0
@@ -9485,6 +9590,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5150618241012645562, guid: b260a8255157eb24db4698638940db2c, type: 3}
   m_PrefabInstance: {fileID: 2146528856}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2146528860 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7236615102068823107, guid: b260a8255157eb24db4698638940db2c, type: 3}
+  m_PrefabInstance: {fileID: 2146528856}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf13e6c6e220894cad8adf9168304bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cable
 --- !u!1001 &1560412368904088367
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9563,6 +9679,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 1902174700}
     m_Modifications:
     - target: {fileID: 3822840530541121652, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
+      propertyPath: cablesList.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822840530541121652, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
+      propertyPath: 'cablesList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1035217029}
+    - target: {fileID: 3822840530541121652, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
+      propertyPath: 'cablesList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 846609307}
+    - target: {fileID: 3822840530541121652, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
       propertyPath: spatulaPivots.Array.size
       value: 2
       objectReference: {fileID: 0}
@@ -9589,6 +9717,10 @@ PrefabInstance:
     - target: {fileID: 6262078640146614294, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
       propertyPath: m_Name
       value: Valve_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6262078640146614294, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8533768463837563450, guid: ffc7d2806ddd4b94885985e25ca10d76, type: 3}
       propertyPath: m_LocalPosition.x
