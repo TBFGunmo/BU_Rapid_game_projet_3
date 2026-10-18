@@ -4847,6 +4847,7 @@ GameObject:
   - component: {fileID: 9203831612920852974}
   - component: {fileID: 5050946748184234559}
   - component: {fileID: 8586026486041832260}
+  - component: {fileID: 9130480722919085733}
   m_Layer: 0
   m_Name: SteamZone
   m_TagString: Untagged
@@ -4960,3 +4961,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 5.7905216, y: 3.3003573}
   m_EdgeRadius: 0
+--- !u!114 &9130480722919085733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4978831133919286232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e45c5c4976f85a4b90e03ee2896d97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostMode
+  Normal_gameObjectsViSual:
+  - {fileID: 4162515982916432516}
+  - {fileID: 4978831133919286232}
+  Ghost_gameObjectsViSual: []
+  GhostGroup: {fileID: 0}
+  setGhostColor: {r: 0, g: 0, b: 0, a: 0}
+  showOnGhostMode: 0

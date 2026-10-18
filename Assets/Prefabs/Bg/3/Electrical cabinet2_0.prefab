@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2336007443485997179}
   - component: {fileID: 1545330807710970615}
+  - component: {fileID: -1369120476930267044}
   m_Layer: 0
   m_Name: Electrical cabinet2_0
   m_TagString: Untagged
@@ -92,3 +93,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &-1369120476930267044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4580704768895628132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e45c5c4976f85a4b90e03ee2896d97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostMode
+  Normal_gameObjectsViSual:
+  - {fileID: 4580704768895628132}
+  Ghost_gameObjectsViSual: []
+  GhostGroup: {fileID: 0}
+  setGhostColor: {r: 0, g: 0, b: 0, a: 0}
+  showOnGhostMode: 0

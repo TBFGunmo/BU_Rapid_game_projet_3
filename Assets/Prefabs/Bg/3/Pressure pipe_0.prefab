@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7269665858691390577}
   - component: {fileID: 7106401954946546757}
+  - component: {fileID: -6711449161667320051}
   m_Layer: 0
   m_Name: Pressure pipe_0
   m_TagString: Untagged
@@ -92,3 +93,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &-6711449161667320051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5739073904346867317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e45c5c4976f85a4b90e03ee2896d97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostMode
+  Normal_gameObjectsViSual:
+  - {fileID: 5739073904346867317}
+  Ghost_gameObjectsViSual: []
+  GhostGroup: {fileID: 0}
+  setGhostColor: {r: 0, g: 0, b: 0, a: 0}
+  showOnGhostMode: 0

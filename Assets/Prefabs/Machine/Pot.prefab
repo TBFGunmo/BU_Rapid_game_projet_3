@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 3129805641695629920}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3018099, y: 4.35157, z: 0}
-  m_LocalScale: {x: 3.91, y: 0.41130614, z: 1}
+  m_LocalPosition: {x: 1.29919, y: 5.59057, z: 0}
+  m_LocalScale: {x: 1.0087523, y: 0.86781037, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5227078691776101233}
@@ -84,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.53333336, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 2242655886948198342, guid: c3f64dc9f18323d47ba68fc16e4d37aa, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -133,7 +133,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 5.56, y: 0.44}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -222,7 +222,6 @@ Transform:
   - {fileID: 989128345815379118}
   - {fileID: 6624785124044963185}
   - {fileID: 5421525952332985377}
-  - {fileID: 5227078691776101233}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4668153371288901375
@@ -585,12 +584,12 @@ Transform:
   m_GameObject: {fileID: 8250108337865905303}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.29919, y: 0.71943, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -1.287918, y: -6.442156, z: 0}
+  m_LocalScale: {x: 0.9913236, y: 1.1523255, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4235881397068076359}
-  m_Father: {fileID: 9151564564706196249}
+  m_Father: {fileID: 989128345815379118}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8333118503910908345
 GameObject:
@@ -624,7 +623,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 6.31, z: 0}
   m_LocalScale: {x: 1.0087523, y: 0.86781037, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5227078691776101233}
   m_Father: {fileID: 9151564564706196249}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3683542701449586849

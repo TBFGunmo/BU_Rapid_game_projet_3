@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6199644357586124253}
   - component: {fileID: 3822840530541121652}
   - component: {fileID: 6174701316995460956}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Valve_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109,6 +109,8 @@ MonoBehaviour:
   spatulaPivots: []
   limitClamp: 12
   valveResistance: 0.4
+  returnSpeed: 100
+  cablesList: []
 --- !u!58 &6174701316995460956
 CircleCollider2D:
   m_ObjectHideFlags: 0

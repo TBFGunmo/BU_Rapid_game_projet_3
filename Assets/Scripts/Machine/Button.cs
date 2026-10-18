@@ -11,6 +11,7 @@ public class Button : MonoBehaviour
     [Header("Button Settings")]
     public SpriteRenderer buttonRenderer;
     private Color normalColor;
+    private Color ghostColor;
     private bool isButtonOn = false;
 
 
@@ -36,6 +37,7 @@ public class Button : MonoBehaviour
         if (buttonRenderer != null)
         {
             normalColor = buttonRenderer.color;
+            ghostColor = gameObject.GetComponent<GhostMode>().setGhostColor;
         }
 
         if (isArrowButton) 
@@ -88,7 +90,7 @@ public class Button : MonoBehaviour
             {
                 if (cable != null)
                 {
-                    cable.sprite.color = normalColor;
+                    cable.sprite.color = ghostColor;
                 }
             }
         }
@@ -151,14 +153,14 @@ public class Button : MonoBehaviour
             if (collision.gameObject.GetComponent<SoulCrab>())
             {
                 isButtonOn = false;
-                if (buttonRenderer != null) buttonRenderer.color = normalColor;
+                if (buttonRenderer != null) buttonRenderer.color = ghostColor;
             }
         }
         else 
         {
             if (collision.gameObject.CompareTag("InteractAblePuzzle"))
             {
-                if (buttonRenderer != null) buttonRenderer.color = normalColor;
+                if (buttonRenderer != null) buttonRenderer.color = ghostColor;
 
                 if (isArrowButton)
                 {
