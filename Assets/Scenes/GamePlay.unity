@@ -2280,6 +2280,10 @@ PrefabInstance:
       propertyPath: speed
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 4800319337522574866, guid: 76ae9aac5b53f424189ceaf6d65f2091, type: 3}
+      propertyPath: screenMargin
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 6925649859603753722, guid: 76ae9aac5b53f424189ceaf6d65f2091, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.86
@@ -5540,10 +5544,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
+      propertyPath: fallHeight
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
+      propertyPath: damageAmount
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: fatalFallHeight
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
+      propertyPath: ignoreFirstFall
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
+      propertyPath: spawnImmunityTime
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759433730699018653, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
+      propertyPath: fallSpeedThreshold
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}

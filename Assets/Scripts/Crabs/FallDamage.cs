@@ -1,61 +1,57 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class FallDamage : MonoBehaviour
 {
     [Header("Fall Damage Settings")]
-    public float damageFallHeight = 5f;
-    public int damageAmount = 1; 
-    private float breakVelocityThreshold = 15f;
+    public float fallHeight = 5f;
+    public int damageAmount = 1;
 
     [Header("Spawn Settings")]
-    public bool ignoreFirstFall = true;
-    private bool hasLandedOnce = false;
+    public float spawnImmunityTime = 2f;
 
+    private float currentImmunityTimer;
     private CrabHealth CrabHealth;
     private Rigidbody2D rb;
-    private float currentFallSpeed;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private float fallStartY;
+    private bool isFalling = false;
+
     void Start()
     {
         CrabHealth = GetComponent<CrabHealth>();
         rb = GetComponent<Rigidbody2D>();
-        Calculate();
 
+        currentImmunityTimer = spawnImmunityTime;
     }
 
-    private void OnValidate()
+    void Update()
     {
-        Calculate();
+        if (currentImmunityTimer > 0)
+        {
+            currentImmunityTimer -= Time.deltaTime;
+        }
     }
 
     void FixedUpdate()
     {
         if (rb != null)
         {
-            currentFallSpeed = rb.linearVelocity.y;
+            if (rb.linearVelocity.y < -0.1f)
+            {
+                if (!isFalling)
+                {
+                    fallStartY = transform.position.y;
+                    isFalling = true;
+                }
+            }
+            else if (rb.linearVelocity.y >= 0f)
+            {
+                isFalling = false;
+            }
         }
     }
-
-    #region Calcurate
-    private void Calculate()
-    {
-        if (damageFallHeight < 0) damageFallHeight = 0;
-
-        float gravity = Mathf.Abs(Physics2D.gravity.y);
-
-        Rigidbody2D tempRb = GetComponent<Rigidbody2D>();
-        if (tempRb != null)
-        {
-            gravity *= tempRb.gravityScale;
-        }
-
-        breakVelocityThreshold = Mathf.Sqrt(2f * gravity * damageFallHeight);
-    }
-    #endregion
 
     #region Trigger
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
         bool hitGround = false;
@@ -70,35 +66,40 @@ public class FallDamage : MonoBehaviour
 
         if (hitGround)
         {
-            if (ignoreFirstFall && !hasLandedOnce)
+            if (currentImmunityTimer > 0)
             {
-                hasLandedOnce = true; 
-                return; 
+                isFalling = false;
+                return;
             }
 
-            hasLandedOnce = true;
-
-            if (currentFallSpeed <= -breakVelocityThreshold)
+            if (isFalling)
             {
-                print($"Fall damage applied! Fall speed: {currentFallSpeed}, Threshold: {-breakVelocityThreshold}");
-                CrabHealth.TakeDamage(damageAmount);
+                float actualFallDistance = fallStartY - transform.position.y;
+
+                if (actualFallDistance >= fallHeight)
+                {
+                    if (CrabHealth != null)
+                    {
+                        CrabHealth.TakeDamage(damageAmount);
+                    }
+                }
+
+                isFalling = false;
             }
         }
     }
     #endregion
 
-        #region GizmoVisual
+    #region GizmoVisual
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
 
         Vector3 startPosition = transform.position;
-        Vector3 endPosition = startPosition + (Vector3.down * damageFallHeight);
+        Vector3 endPosition = startPosition + (Vector3.down * fallHeight);
 
         Gizmos.DrawLine(startPosition, endPosition);
-
         Gizmos.DrawLine(endPosition + Vector3.left * 0.5f, endPosition + Vector3.right * 0.5f);
     }
     #endregion
 }
-    
