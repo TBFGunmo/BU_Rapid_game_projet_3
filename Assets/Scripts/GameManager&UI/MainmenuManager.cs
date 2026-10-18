@@ -140,9 +140,9 @@ public class MainmenuManager : MonoBehaviour
         currentColor.a = 1f;
         fadeImage.color = currentColor;
 
-        yield return lateChangeScene;
+        yield return new WaitForSeconds(lateChangeScene);
 
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("GamePlay");
 
     }
 

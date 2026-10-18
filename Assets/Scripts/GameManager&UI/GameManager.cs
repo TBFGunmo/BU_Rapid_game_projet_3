@@ -10,6 +10,11 @@ public class GameManager : MonoBehaviour
     public static Vector3 lastCheckpointPos;
     public static bool hasCheckpoint = false;
 
+    [Header("Pause Menu Settings")]
+    public GameObject pauseMenuPanel; 
+    public GameObject settingsPanel; 
+    private bool isPaused = false;
+
     [Header("UI Settings")]
     public GameObject deathUIPanel;
 
@@ -24,6 +29,8 @@ public class GameManager : MonoBehaviour
     public Camera normal_camera;
 
     public Color ghostAlpha;
+
+
 
 
     void Awake()
@@ -51,6 +58,8 @@ public class GameManager : MonoBehaviour
         #endregion
 
         if (deathUIPanel != null) deathUIPanel.SetActive(false);
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
     }
 
 
@@ -106,7 +115,7 @@ public class GameManager : MonoBehaviour
             ghostColor.a = 1;
             ghostSprite.color = ghostColor;
 
-            ghost_crab.layer = 7;
+            ghost_crab.layer = 6;
 
             #endregion
 

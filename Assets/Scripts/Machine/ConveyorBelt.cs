@@ -26,7 +26,7 @@ public class ConveyorBelt : ObstacleBase
         {
             if (go == null) { continue; }
             go.SetActive(haveMiddle);
-            print("check");
+            //print("check");
         }
 
         if (middleCollider)
