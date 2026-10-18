@@ -5675,6 +5675,7 @@ MonoBehaviour:
   limitClamp: 12
   valveResistance: 0.4
   returnSpeed: 100
+  cablesList: []
 --- !u!212 &1009763551
 SpriteRenderer:
   serializedVersion: 3
@@ -5879,11 +5880,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.98
+      value: -8.63
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.05
+      value: 1.38
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.z
