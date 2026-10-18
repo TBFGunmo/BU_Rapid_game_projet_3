@@ -2,18 +2,23 @@ using UnityEngine;
 
 public class FallDamage : MonoBehaviour
 {
-    [Header("Break Setting")]
-    public float fatalFallHeight = 5f;
+    [Header("Fall Damage Settings")]
+    public float damageFallHeight = 5f;
+    public int damageAmount = 1; 
     private float breakVelocityThreshold = 15f;
 
-    private Crab crab;
+    [Header("Spawn Settings")]
+    public bool ignoreFirstFall = true;
+    private bool hasLandedOnce = false;
+
+    private CrabHealth CrabHealth;
     private Rigidbody2D rb;
     private float currentFallSpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        crab = GetComponent<Crab>();
+        CrabHealth = GetComponent<CrabHealth>();
         rb = GetComponent<Rigidbody2D>();
         Calculate();
 
@@ -35,7 +40,7 @@ public class FallDamage : MonoBehaviour
     #region Calcurate
     private void Calculate()
     {
-        if (fatalFallHeight < 0) fatalFallHeight = 0;
+        if (damageFallHeight < 0) damageFallHeight = 0;
 
         float gravity = Mathf.Abs(Physics2D.gravity.y);
 
@@ -45,7 +50,7 @@ public class FallDamage : MonoBehaviour
             gravity *= tempRb.gravityScale;
         }
 
-        breakVelocityThreshold = Mathf.Sqrt(2f * gravity * fatalFallHeight);
+        breakVelocityThreshold = Mathf.Sqrt(2f * gravity * damageFallHeight);
     }
     #endregion
 
@@ -53,27 +58,42 @@ public class FallDamage : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (currentFallSpeed <= -breakVelocityThreshold)
+        bool hitGround = false;
+        foreach (ContactPoint2D contact in collision.contacts)
         {
-            foreach (ContactPoint2D contact in collision.contacts)
+            if (contact.normal.y > 0.5f)
             {
-                if (contact.normal.y > 0.5f)
-                {
-                    crab.TriggerDeath();
-                    break;
-                }
+                hitGround = true;
+                break;
+            }
+        }
+
+        if (hitGround)
+        {
+            if (ignoreFirstFall && !hasLandedOnce)
+            {
+                hasLandedOnce = true; 
+                return; 
+            }
+
+            hasLandedOnce = true;
+
+            if (currentFallSpeed <= -breakVelocityThreshold)
+            {
+                print($"Fall damage applied! Fall speed: {currentFallSpeed}, Threshold: {-breakVelocityThreshold}");
+                CrabHealth.TakeDamage(damageAmount);
             }
         }
     }
     #endregion
 
-    #region GizmoVisual
+        #region GizmoVisual
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
 
         Vector3 startPosition = transform.position;
-        Vector3 endPosition = startPosition + (Vector3.down * fatalFallHeight);
+        Vector3 endPosition = startPosition + (Vector3.down * damageFallHeight);
 
         Gizmos.DrawLine(startPosition, endPosition);
 

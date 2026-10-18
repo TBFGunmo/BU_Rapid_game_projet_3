@@ -5,6 +5,7 @@ public class SoulCrab : MonoBehaviour
 {
     private Rigidbody2D rb;
     public float speed = 5f;
+    public float screenMargin = 50f;
     public Vector3 headOffset = new Vector3(0f, 0.8f, 0f);
     private float warpCooldown = 0f;
 
@@ -32,8 +33,11 @@ public class SoulCrab : MonoBehaviour
         if (Camera.main == null || Mouse.current == null) return;
 
         Vector2 mousePos = Mouse.current.position.ReadValue();
-        Vector3 mouseScreenPos = new Vector3(mousePos.x, mousePos.y, Mathf.Abs(Camera.main.transform.position.z));
 
+        float clampedX = Mathf.Clamp(mousePos.x, screenMargin, Screen.width - screenMargin);
+        float clampedY = Mathf.Clamp(mousePos.y, screenMargin, Screen.height - screenMargin);
+
+        Vector3 mouseScreenPos = new Vector3(clampedX, clampedY, Mathf.Abs(Camera.main.transform.position.z));
         Vector3 targetPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
         targetPos.z = 0f;
 
@@ -47,6 +51,7 @@ public class SoulCrab : MonoBehaviour
         else
         {
             rb.linearVelocity = Vector2.zero;
+            rb.position = targetPos;
         }
     }
 
@@ -78,6 +83,33 @@ public class SoulCrab : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region SnapToMouse
+    public void SnapToMouse()
+    {
+        if (Camera.main == null || Mouse.current == null) return;
+
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        float clampedX = Mathf.Clamp(mousePos.x, screenMargin, Screen.width - screenMargin);
+        float clampedY = Mathf.Clamp(mousePos.y, screenMargin, Screen.height - screenMargin);
+
+        Vector3 mouseScreenPos = new Vector3(clampedX, clampedY, Mathf.Abs(Camera.main.transform.position.z));
+        Vector3 targetPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
+        targetPos.z = 0f;
+
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+
+        if (rb != null)
+        {
+            rb.position = targetPos;
+            rb.linearVelocity = Vector2.zero;
+        }
+        else
+        {
+            transform.position = targetPos;
+        }
+    }
     #endregion
 
 }

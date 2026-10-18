@@ -16,8 +16,10 @@ public class CameraPan : MonoBehaviour
 
     private Vector2 currentPanOffset;
     private Vector2 targetPanOffset;
-    private bool isForcingReset = false;
 
+    private bool wasGhostMode = false;
+    private Vector2 initialMousePos;
+    private bool canPan = false;
 
     private void Awake()
     {
@@ -28,16 +30,40 @@ public class CameraPan : MonoBehaviour
     {
         if (crabTarget == null) return;
 
-        if (!isForcingReset)
+        bool isGhostMode = GameManager.Instance.isGhostMode;
+
+        if (isGhostMode && !wasGhostMode)
         {
-            if (GameManager.Instance.isGhostMode)
-            {
-                CalculatePanOffset();
-            }
+            initialMousePos = Input.mousePosition; 
+            canPan = false; 
         }
 
-        currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
+        wasGhostMode = isGhostMode;
 
+        if (isGhostMode)
+        {
+           
+            if (!canPan && Vector2.Distance(Input.mousePosition, initialMousePos) > 10f)
+            {
+                canPan = true;
+            }
+
+            if (canPan)
+            {
+                CalculatePanOffset(); 
+            }
+            else
+            {
+                targetPanOffset = Vector2.zero; 
+            }
+        }
+        else
+        {
+            targetPanOffset = Vector2.zero;
+        }
+
+        // 3. เลื่อนกล้องอย่างนุ่มนวล
+        currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
         Vector3 desiredPosition = crabTarget.position + (Vector3)currentPanOffset + offset;
         transform.position = desiredPosition;
     }
@@ -78,18 +104,11 @@ public class CameraPan : MonoBehaviour
         if (instant)
         {
             currentPanOffset = Vector2.zero;
-            transform.position = crabTarget.position + offset;
-        }
-        else
-        {
-  
-            isForcingReset = true;
-            EndReset();
+            if (crabTarget != null)
+            {
+                transform.position = crabTarget.position + offset;
+            }
         }
     }
 
-    private void EndReset()
-    {
-        isForcingReset = false;
-    }
 }

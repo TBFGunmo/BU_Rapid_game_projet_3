@@ -46,7 +46,7 @@ public class Crab : MonoBehaviour
             if (!holdSpace)
             {
                 holdSpace = true;
-                SyncSoulPosition(false);
+                SnapSoulToMouse();
                 GameManager.Instance.CallGhostMode();
                 //print("on Ghost mode");
             }
@@ -59,7 +59,6 @@ public class Crab : MonoBehaviour
                 GameManager.Instance.CallGhostMode();
                 CameraPan.instance.ResetCameraCenter();
                 //print("off Ghost mode");
-                SyncSoulPosition(false);
             }
         }
 
@@ -89,6 +88,14 @@ public class Crab : MonoBehaviour
             CameraPan.instance.ResetCameraCenter();
         }
         SyncSoulPosition(true);
+    }
+
+    public void SnapSoulToMouse()
+    {
+        if (soulCrabComponent != null)
+        {
+            soulCrabComponent.SnapToMouse();
+        }
     }
 
     #endregion
