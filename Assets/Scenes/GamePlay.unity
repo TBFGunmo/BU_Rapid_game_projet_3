@@ -8303,7 +8303,7 @@ MonoBehaviour:
   fadeImage: {fileID: 1598970421}
   fadeDuration: 1.5
   mainCamera: {fileID: 800131230}
-  startZoomSize: 4
+  startZoomSize: 3
   targetZoomSize: 5
   zoomDuration: 3
 --- !u!4 &1857129229
