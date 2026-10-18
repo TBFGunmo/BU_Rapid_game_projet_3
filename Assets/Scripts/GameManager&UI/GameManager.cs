@@ -115,7 +115,7 @@ public class GameManager : MonoBehaviour
             ghostColor.a = 1;
             ghostSprite.color = ghostColor;
 
-            ghost_crab.layer = 7;
+            ghost_crab.layer = 6;
 
             #endregion
 
