@@ -5021,6 +5021,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6403e7c620bd1e349b70858631a9e11c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  pauseMenuPanel: {fileID: 0}
+  settingsPanel: {fileID: 0}
   deathUIPanel: {fileID: 0}
   isGhostMode: 0
   ghost_crab: {fileID: 309805269}
@@ -5675,6 +5677,7 @@ MonoBehaviour:
   limitClamp: 12
   valveResistance: 0.4
   returnSpeed: 100
+  cablesList: []
 --- !u!212 &1009763551
 SpriteRenderer:
   serializedVersion: 3
