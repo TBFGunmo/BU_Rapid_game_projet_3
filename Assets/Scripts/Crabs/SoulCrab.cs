@@ -5,21 +5,30 @@ public class SoulCrab : MonoBehaviour
 {
     private Rigidbody2D rb;
     public float speed = 5f;
+    public Vector3 headOffset = new Vector3(0f, 0.8f, 0f);
+    private float warpCooldown = 0f;
+
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
     void Start()
     {
         Cursor.visible = false;
-        rb = GetComponent<Rigidbody2D>();
         Cursor.lockState = CursorLockMode.Confined; //lock cursor in frame
-
-        if (Camera.main != null && Mouse.current != null)
-        {
-            Vector3 screenPos = Camera.main.WorldToScreenPoint(transform.position);
-            Mouse.current.WarpCursorPosition(new Vector2(screenPos.x, screenPos.y));
-        }
     }
+
     void FixedUpdate()
     {
+        if (warpCooldown > 0f)
+        {
+            warpCooldown -= Time.fixedDeltaTime;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (Camera.main == null || Mouse.current == null) return;
 
         Vector2 mousePos = Mouse.current.position.ReadValue();
@@ -40,4 +49,34 @@ public class SoulCrab : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
         }
     }
+
+    #region ResetToCrab
+    public void ResetToCrab(Transform crabTransform)
+    {
+        if (crabTransform == null) return;
+
+        Vector3 spawnPos = crabTransform.position + headOffset;
+        spawnPos.z = 0f;
+
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.position = spawnPos;
+            rb.linearVelocity = Vector2.zero;
+        }
+        else
+        {
+            transform.position = spawnPos;
+        }
+
+        if (Camera.main != null && Mouse.current != null)
+        {
+            Vector3 screenPos = Camera.main.WorldToScreenPoint(spawnPos);
+            Mouse.current.WarpCursorPosition(new Vector2(screenPos.x, screenPos.y));
+
+            warpCooldown = 0.1f;
+        }
+    }
+
+    #endregion
 }

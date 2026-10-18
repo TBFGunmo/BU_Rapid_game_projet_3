@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class Crab : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class Crab : MonoBehaviour
     public Vector3 startPosition;
     public Vector3 currentCheckPoint;
 
+    private SoulCrab soulCrabComponent;
     private bool holdSpace = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,10 +19,17 @@ public class Crab : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
 
+        if (GameManager.Instance != null && GameManager.Instance.ghost_crab != null)
+        {
+            soulCrabComponent = GameManager.Instance.ghost_crab.GetComponent<SoulCrab>();
+        }
+
         if (GameManager.hasCheckpoint)
         {
             transform.position = GameManager.lastCheckpointPos;
         }
+
+        StartCoroutine(InitSpawnRoutine());
     }
 
     void Update()
@@ -35,6 +44,7 @@ public class Crab : MonoBehaviour
             if (!holdSpace)
             {
                 holdSpace = true;
+                SyncSoulPosition();
                 GameManager.Instance.CallGhostMode();
                 //print("on Ghost mode");
             }
@@ -47,10 +57,39 @@ public class Crab : MonoBehaviour
                 GameManager.Instance.CallGhostMode();
                 CameraPan.instance.ResetCameraCenter();
                 //print("off Ghost mode");
+                SyncSoulPosition();
             }
         }
 
     }
+
+    #region Soul Position Sync
+
+    public void SyncSoulPosition()
+    {
+        if (soulCrabComponent == null && GameManager.Instance != null && GameManager.Instance.ghost_crab != null)
+        {
+            soulCrabComponent = GameManager.Instance.ghost_crab.GetComponent<SoulCrab>();
+        }
+
+        if (soulCrabComponent != null)
+        {
+            soulCrabComponent.ResetToCrab(transform);
+        }
+    }
+
+    private IEnumerator InitSpawnRoutine()
+    {
+        yield return new WaitForEndOfFrame();
+
+        if (CameraPan.instance != null)
+        {
+            CameraPan.instance.ResetCameraCenter();
+        }
+        SyncSoulPosition();
+    }
+
+    #endregion
 
     #region Death
 

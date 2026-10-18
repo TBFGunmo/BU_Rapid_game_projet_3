@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     [Header("UI Settings")]
     public GameObject deathUIPanel;
+    private bool isDead = false;
 
 
     [Header("Player Mode")]
@@ -62,6 +63,82 @@ public class GameManager : MonoBehaviour
         if (settingsPanel != null) settingsPanel.SetActive(false);
     }
 
+    void Update()
+    {
+        if (isDead) return;
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (isPaused)
+            {
+                if (settingsPanel != null && settingsPanel.activeSelf)
+                {
+                    CloseSettings();
+                }
+                else
+                {
+                    ResumeGame(); 
+                }
+            }
+            else
+            {
+                PauseGame(); 
+            }
+        }
+    }
+
+    #region Pause System Methods
+
+    public void PauseGame()
+    {
+        isPaused = true;
+        Time.timeScale = 0f; 
+
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(true);
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+        Time.timeScale = 1f;
+
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Confined;
+    }
+
+    public void OpenSettings()
+    {
+        if (settingsPanel != null) settingsPanel.SetActive(true);
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(true);
+    }
+
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        ResetGameData();
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void ReturnToLastCheckpoint()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    #endregion
+
 
     #region About Death & Checkpoint
     public void SetCheckpoint(Vector3 pos)
@@ -72,15 +149,17 @@ public class GameManager : MonoBehaviour
 
     public void PlayerDied()
     {
-        StartCoroutine(DeathRoutine());
+        if (isDead) return;
+        isDead = true;
+
+        if (deathUIPanel != null) deathUIPanel.SetActive(true);
+
+        Time.timeScale = 0f;
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 
-    private IEnumerator DeathRoutine()
-    {
-        if (deathUIPanel != null) deathUIPanel.SetActive(true);
-        yield return new WaitForSeconds(1f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
     #endregion
 
     #region ResetGame

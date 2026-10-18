@@ -21,9 +21,11 @@ public class GameTransitionMng : MonoBehaviour
             mainCamera = Camera.main;
         }
 
+        bool isRespawning = GameManager.hasCheckpoint;
+
         if (mainCamera != null)
         {
-            mainCamera.orthographicSize = startZoomSize;
+            mainCamera.orthographicSize = isRespawning ? targetZoomSize : startZoomSize;
         }
 
         if (fadeImage != null)
@@ -34,17 +36,17 @@ public class GameTransitionMng : MonoBehaviour
             fadeImage.gameObject.SetActive(true);
         }
 
-        StartCoroutine(TransitionRoutine());
+        StartCoroutine(TransitionRoutine(isRespawning));
     }
 
     #region Transition Routine
 
-    IEnumerator TransitionRoutine()
+    IEnumerator TransitionRoutine(bool isRespawning)
     {
         float elapsedTime = 0f;
         Color currentColor = fadeImage.color;
 
-        float maxDuration = Mathf.Max(fadeDuration, zoomDuration);
+        float maxDuration = isRespawning ? fadeDuration : Mathf.Max(fadeDuration, zoomDuration);
 
         while (elapsedTime < maxDuration)
         {
@@ -56,7 +58,7 @@ public class GameTransitionMng : MonoBehaviour
                 fadeImage.color = currentColor;
             }
 
-            if (mainCamera != null && elapsedTime <= zoomDuration)
+            if (!isRespawning && mainCamera != null && elapsedTime <= zoomDuration)
             {
                 float t = Mathf.SmoothStep(0f, 1f, elapsedTime / zoomDuration);
                 mainCamera.orthographicSize = Mathf.Lerp(startZoomSize, targetZoomSize, t);
