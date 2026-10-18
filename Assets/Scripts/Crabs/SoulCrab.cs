@@ -42,7 +42,7 @@ public class SoulCrab : MonoBehaviour
 
         if (direction.magnitude > 0.1f)
         {
-            rb.linearVelocity = direction * speed; 
+            rb.linearVelocity = direction * speed;
         }
         else
         {
@@ -51,7 +51,7 @@ public class SoulCrab : MonoBehaviour
     }
 
     #region ResetToCrab
-    public void ResetToCrab(Transform crabTransform)
+    public void ResetToCrab(Transform crabTransform, bool pullMouse = false)
     {
         if (crabTransform == null) return;
 
@@ -69,7 +69,7 @@ public class SoulCrab : MonoBehaviour
             transform.position = spawnPos;
         }
 
-        if (Camera.main != null && Mouse.current != null)
+        if (pullMouse && Camera.main != null && Mouse.current != null)
         {
             Vector3 screenPos = Camera.main.WorldToScreenPoint(spawnPos);
             Mouse.current.WarpCursorPosition(new Vector2(screenPos.x, screenPos.y));
@@ -79,4 +79,5 @@ public class SoulCrab : MonoBehaviour
     }
 
     #endregion
+
 }

@@ -34,6 +34,8 @@ public class Crab : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
+
         if (Input.GetKeyDown(KeyCode.R))
         {
             GameManager.Instance.PlayerDied();
@@ -44,7 +46,7 @@ public class Crab : MonoBehaviour
             if (!holdSpace)
             {
                 holdSpace = true;
-                SyncSoulPosition();
+                SyncSoulPosition(false);
                 GameManager.Instance.CallGhostMode();
                 //print("on Ghost mode");
             }
@@ -57,7 +59,7 @@ public class Crab : MonoBehaviour
                 GameManager.Instance.CallGhostMode();
                 CameraPan.instance.ResetCameraCenter();
                 //print("off Ghost mode");
-                SyncSoulPosition();
+                SyncSoulPosition(false);
             }
         }
 
@@ -65,7 +67,7 @@ public class Crab : MonoBehaviour
 
     #region Soul Position Sync
 
-    public void SyncSoulPosition()
+    public void SyncSoulPosition(bool pullMouse)
     {
         if (soulCrabComponent == null && GameManager.Instance != null && GameManager.Instance.ghost_crab != null)
         {
@@ -74,7 +76,7 @@ public class Crab : MonoBehaviour
 
         if (soulCrabComponent != null)
         {
-            soulCrabComponent.ResetToCrab(transform);
+            soulCrabComponent.ResetToCrab(transform, pullMouse);
         }
     }
 
@@ -86,7 +88,7 @@ public class Crab : MonoBehaviour
         {
             CameraPan.instance.ResetCameraCenter();
         }
-        SyncSoulPosition();
+        SyncSoulPosition(true);
     }
 
     #endregion
