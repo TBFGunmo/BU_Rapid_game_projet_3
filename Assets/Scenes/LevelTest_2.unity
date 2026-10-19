@@ -5024,6 +5024,8 @@ MonoBehaviour:
   pauseMenuPanel: {fileID: 0}
   settingsPanel: {fileID: 0}
   deathUIPanel: {fileID: 0}
+  deathFoodMenus: []
+  delayBeforeDeathUI: 2
   isGhostMode: 0
   ghost_crab: {fileID: 309805269}
   normal_crab: {fileID: 339174583}
