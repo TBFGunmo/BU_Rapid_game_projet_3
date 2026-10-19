@@ -320,6 +320,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3768496175812872443}
     m_Modifications:
+    - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
+      propertyPath: damageAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
+      propertyPath: deathMenuIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
+      propertyPath: splashWordPrefab
+      value: 
+      objectReference: {fileID: 2608839386156963950, guid: 419422e1461e9054f9ee9c5f08f000d1, type: 3}
     - target: {fileID: 1787184785601676802, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_Sprite
       value: 

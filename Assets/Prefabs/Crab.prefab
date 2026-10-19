@@ -223,7 +223,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b7e5da67ae61f34da7e7916c2eeb466, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallDamage
-  fatalFallHeight: 5
+  fallHeight: 5
+  damageAmount: 1
+  spawnImmunityTime: 2
+  deathMenuIndex: 0
 --- !u!114 &1926724792929042107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,6 +247,7 @@ MonoBehaviour:
   brokenBodyI: {fileID: 1965560255458399902}
   brokenBodyII: {fileID: 6875499389712256934}
   brokenBodyIII: {fileID: 6452329593399013954}
+  crackWordPrefab: {fileID: 1365385662306979941, guid: 555ab0e11064d3142823ed85f593fdf0, type: 3}
 --- !u!1 &2688076980378712403
 GameObject:
   m_ObjectHideFlags: 0

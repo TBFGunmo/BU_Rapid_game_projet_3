@@ -4,9 +4,8 @@ public class TriggerDeath : MonoBehaviour
 {
     //[Header("Sound")]
 
-
-
-    //[Header("Text")]
+    [Header("Words")]
+    public GameObject splashWordPrefab;
 
     [Header("Damage Settings")]
     public bool instantKill = true;
@@ -21,6 +20,11 @@ public class TriggerDeath : MonoBehaviour
 
         if (crabHealth != null)
         {
+            if (splashWordPrefab != null)
+            {
+                Instantiate(splashWordPrefab, collision.transform.position + new Vector3(0, 2f, 0), Quaternion.identity);
+            }
+
             HydraulicMachine hydraulic = GetComponentInParent<HydraulicMachine>();
 
             if (hydraulic != null)

@@ -9,6 +9,12 @@ public class Fan : ObstacleBase
     [Header("Active Mode | default close/open")]
     public bool switchForce = false;
 
+
+    [Header("Words")]
+    public GameObject fewwWordPrefab;
+    public float wordSpawnRate = 1.5f;
+    private float wordTimer = 0f;
+
     private bool isOpen = true;
 
     [Header("Other Object")]
@@ -44,6 +50,34 @@ public class Fan : ObstacleBase
             foreach (GameObject go in arrow)
             {
                 go.SetActive(false);
+            }
+        }
+
+        else if (!GameManager.Instance.isGhostMode && isGhostMode)
+        {
+            isGhostMode = false;
+        }
+
+        if (effector.forceMagnitude != 0 && fewwWordPrefab != null)
+        {
+            wordTimer += Time.deltaTime;
+            if (wordTimer >= wordSpawnRate)
+            {
+                wordTimer = 0f;
+
+                Collider2D windCol = effector.GetComponent<Collider2D>();
+
+                if (windCol != null)
+                {
+                    Bounds bounds = windCol.bounds;
+
+                    float randomX = Random.Range(bounds.min.x, bounds.max.x);
+                    float randomY = Random.Range(bounds.min.y, bounds.max.y);
+
+                    Vector3 spawnPosition = new Vector3(randomX, randomY, transform.position.z);
+
+                    Instantiate(fewwWordPrefab, spawnPosition, Quaternion.identity);
+                }
             }
         }
     }

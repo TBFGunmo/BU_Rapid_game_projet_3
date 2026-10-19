@@ -191,6 +191,8 @@ MonoBehaviour:
   isPull: 0
   currentMagnitude: 0
   switchForce: 0
+  fewwWordPrefab: {fileID: 1481958311614091538, guid: ff5d81a66b4996246a2b0e65d89efdf1, type: 3}
+  wordSpawnRate: 0.4
   arrow:
   - {fileID: 2015908319985436789}
   arrowColor: {r: 0, g: 1, b: 0.8901961, a: 0.19215687}

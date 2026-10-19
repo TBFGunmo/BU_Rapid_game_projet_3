@@ -4353,10 +4353,10 @@ MonoBehaviour:
   panThreshold: 0.1
   smoothSpeed: 5
   enableDeathZoom: 1
-  deathZoomSize: 3
+  deathZoomSize: 5
   zoomSpeed: 2
-  shakeTime: 0
-  shakeIntensity: 0
+  shakeTime: 0.2
+  shakeIntensity: 0.2
 --- !u!1001 &807367285
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5706,11 +5706,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.21
+      value: -11.29
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 25.25
+      value: 21.02
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.z

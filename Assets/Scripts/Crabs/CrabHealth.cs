@@ -14,6 +14,9 @@ public class CrabHealth : MonoBehaviour
     public GameObject brokenBodyII;
     public GameObject brokenBodyIII;
 
+    [Header("Words")]
+    public GameObject crackWordPrefab;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -68,6 +71,11 @@ public class CrabHealth : MonoBehaviour
     {
         currentHealth -= damage;
         UpdateBody();
+
+        if (crackWordPrefab != null)
+        {
+            Instantiate(crackWordPrefab, transform.position + new Vector3(0, 1f, 0), Quaternion.identity);
+        }
 
         if (CameraPan.instance != null)
         {
