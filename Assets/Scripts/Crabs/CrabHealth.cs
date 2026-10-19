@@ -69,6 +69,11 @@ public class CrabHealth : MonoBehaviour
         currentHealth -= damage;
         UpdateBody();
 
+        if (CameraPan.instance != null)
+        {
+            CameraPan.instance.TriggerShake(0.2f, 0.3f);
+        }
+
         if (currentHealth <= 0)
         {
             Die(foodIndex);

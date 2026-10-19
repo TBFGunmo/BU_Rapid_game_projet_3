@@ -29,12 +29,17 @@ public class HydraulicMachine : ObstacleBase
     public float crabBounce = 0.1f;
     public float crabDrag = 20f;
 
-    [Header("Camera Settings")]
+    [Header("DeathCrab Camera Settings")]
     public float zoomSize = 3f;
     public float shakeIntensity = 0.2f; 
     private Camera mainCam;
     private float originalCamSize;
     private Vector3 originalCamPos;
+
+    [Header("Impact Shake Settings")]
+    public float shakeRadius = 20f;
+    public float impactMaxIntensity = 0.3f;
+    public float impactShakeDuration = 0.15f;
 
     void Start()
     {
@@ -83,6 +88,20 @@ public class HydraulicMachine : ObstacleBase
 
                     yield return null;
                 }
+
+                if (isActive)
+                {
+                    if (CameraPan.instance != null)
+                    {
+                        CameraPan.instance.TriggerShakeAtPosition(
+                            selfObj.transform.position,
+                            shakeRadius,
+                            impactShakeDuration,
+                            impactMaxIntensity
+                        );
+                    }
+                }
+
                 yield return new WaitForSeconds(delayTime);
             }
         }

@@ -19,6 +19,10 @@ public class CameraPan : MonoBehaviour
     public float deathZoomSize = 3f;
     public float zoomSpeed = 2f;
 
+    [Header("Screen Shake Settings")]
+    public float shakeTime = 0f;
+    public float shakeIntensity = 0f;
+
     private float defaultCameraSize;
     private Camera cam;
     private bool isDeadZooming = false; 
@@ -90,8 +94,15 @@ public class CameraPan : MonoBehaviour
 
             currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
         }
-
+ 
         Vector3 desiredPosition = crabTarget.position + (Vector3)currentPanOffset + offset;
+
+        if (shakeTime > 0)
+        {
+            desiredPosition += (Vector3)Random.insideUnitCircle * shakeIntensity;
+            shakeTime -= Time.unscaledDeltaTime; 
+        }
+
         transform.position = desiredPosition;
     }
 
@@ -147,6 +158,34 @@ public class CameraPan : MonoBehaviour
     }
     #endregion
 
+
+    #region Screen Shake
+
+    public void TriggerShake(float duration = 0.2f, float intensity = 0.3f)
+    {
+        shakeTime = duration;
+        shakeIntensity = intensity;
+    }
+
+    public void TriggerShakeAtPosition(Vector3 sourcePosition, float maxDistance = 15f, float duration = 0.2f, float maxIntensity = 0.5f)
+    {
+        float distance = Vector2.Distance(sourcePosition, transform.position);
+
+        if (distance < maxDistance)
+        {
+            float distanceFactor = 1f - (distance / maxDistance);
+
+            float finalIntensity = maxIntensity * distanceFactor;
+
+            if (finalIntensity > shakeIntensity || shakeTime <= 0)
+            {
+                shakeTime = duration;
+                shakeIntensity = finalIntensity;
+            }
+        }
+    }
+
+    #endregion
 
 
 

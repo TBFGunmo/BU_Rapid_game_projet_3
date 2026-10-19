@@ -3089,6 +3089,8 @@ MonoBehaviour:
   enableDeathZoom: 1
   deathZoomSize: 5
   zoomSpeed: 2
+  shakeTime: 0
+  shakeIntensity: 0
 --- !u!1001 &519427458
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4353,6 +4355,8 @@ MonoBehaviour:
   enableDeathZoom: 1
   deathZoomSize: 3
   zoomSpeed: 2
+  shakeTime: 0
+  shakeIntensity: 0
 --- !u!1001 &807367285
 PrefabInstance:
   m_ObjectHideFlags: 0
