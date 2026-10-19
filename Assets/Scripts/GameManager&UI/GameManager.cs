@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,10 +16,12 @@ public class GameManager : MonoBehaviour
     public GameObject settingsPanel; 
     private bool isPaused = false;
 
-    [Header("UI Settings")]
-    public GameObject deathUIPanel;
-    private bool isDead = false;
 
+    [Header("Death UI Settings")]
+    public GameObject deathUIPanel;
+    public List<GameObject> deathFoodMenus;
+    public float delayBeforeDeathUI = 2f;
+    private bool isDead = false;
 
     [Header("Player Mode")]
     public bool isGhostMode = false;
@@ -61,8 +64,10 @@ public class GameManager : MonoBehaviour
         if (deathUIPanel != null) deathUIPanel.SetActive(false);
         if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
-    }
 
+        HideAllFoodMenus();
+
+    }
     void Update()
     {
         if (isDead) return;
@@ -147,20 +152,52 @@ public class GameManager : MonoBehaviour
         hasCheckpoint = true;
     }
 
-    public void PlayerDied()
+    public void PlayerDied(int foodIndex = 0)
     {
         if (isDead) return;
         isDead = true;
 
-        if (deathUIPanel != null) deathUIPanel.SetActive(true);
+        if (CameraPan.instance != null)
+        {
+            CameraPan.instance.ZoomOnDeath();
+        }
+
+        StartCoroutine(ShowDeathUIRoutine(foodIndex));
+    }
+
+    private IEnumerator ShowDeathUIRoutine(int specificFoodIndex)
+    {
+        yield return new WaitForSecondsRealtime(delayBeforeDeathUI);
 
         Time.timeScale = 0f;
+
+        HideAllFoodMenus();
+
+        if (deathFoodMenus.Count > 0)
+        {
+            int indexToShow = Mathf.Clamp(specificFoodIndex, 0, deathFoodMenus.Count - 1);
+            if (deathFoodMenus[indexToShow] != null)
+            {
+                deathFoodMenus[indexToShow].SetActive(true);
+            }
+        }
+
+        if (deathUIPanel != null) deathUIPanel.SetActive(true);
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
     }
 
+    private void HideAllFoodMenus()
+    {
+        foreach (var food in deathFoodMenus)
+        {
+            if (food != null) food.SetActive(false);
+        }
+    }
+
     #endregion
+
 
     #region ResetGame
     //When the player dies and go to new game/mainmenu, reset the checkpoint data
@@ -170,6 +207,7 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
+
     #region ResetCheckPoint
     //For reset checkpoint in dev mode in Unity
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -178,6 +216,7 @@ public class GameManager : MonoBehaviour
         hasCheckpoint = false;
     }
     #endregion
+
 
     #region GhostMode
 

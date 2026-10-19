@@ -9,6 +9,9 @@ public class FallDamage : MonoBehaviour
     [Header("Spawn Settings")]
     public float spawnImmunityTime = 2f;
 
+    [Header("Menus")]
+    public int deathMenuIndex = 0;
+
     private float currentImmunityTimer;
     private CrabHealth CrabHealth;
     private Rigidbody2D rb;
@@ -80,7 +83,7 @@ public class FallDamage : MonoBehaviour
                 {
                     if (CrabHealth != null)
                     {
-                        CrabHealth.TakeDamage(damageAmount);
+                        CrabHealth.TakeDamage(damageAmount, deathMenuIndex);
                     }
                 }
 

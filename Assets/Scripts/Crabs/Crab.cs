@@ -102,9 +102,9 @@ public class Crab : MonoBehaviour
 
     #region Death
 
-    public void TriggerDeath() 
+    public void TriggerDeath(int foodIndex = 0) 
     {
-        GameManager.Instance.PlayerDied();
+        GameManager.Instance.PlayerDied(foodIndex);
     }
 
 

@@ -64,14 +64,14 @@ public class CrabHealth : MonoBehaviour
     }
 
     #region Health Management
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, int foodIndex = 0)
     {
         currentHealth -= damage;
         UpdateBody();
 
         if (currentHealth <= 0)
         {
-            Die();
+            Die(foodIndex);
         }
     }
 
@@ -85,14 +85,15 @@ public class CrabHealth : MonoBehaviour
         }
     }
 
-    private void Die()
+    private void Die(int foodIndex)
     {
         Crab crabScript = GetComponent<Crab>();
 
         if (crabScript != null)
         {
-            crabScript.TriggerDeath();
+            crabScript.TriggerDeath(foodIndex);
         }
     }
     #endregion
+
 }

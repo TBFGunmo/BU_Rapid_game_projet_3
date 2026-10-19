@@ -12,6 +12,9 @@ public class TriggerDeath : MonoBehaviour
     public bool instantKill = true;
     public int damageAmount = 1;
 
+    [Header("Menus")]
+    public int deathMenuIndex = 0;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         CrabHealth crabHealth = collision.gameObject.GetComponent<CrabHealth>();
@@ -28,11 +31,11 @@ public class TriggerDeath : MonoBehaviour
             {
                 if (instantKill)
                 {
-                    crabHealth.TakeDamage(crabHealth.maxHealth);
+                    crabHealth.TakeDamage(crabHealth.maxHealth, deathMenuIndex);
                 }
                 else
                 {
-                    crabHealth.TakeDamage(damageAmount);
+                    crabHealth.TakeDamage(damageAmount, deathMenuIndex);
                 }
             }
 

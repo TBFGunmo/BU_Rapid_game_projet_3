@@ -14,6 +14,15 @@ public class CameraPan : MonoBehaviour
     public float panThreshold = 0.7f; 
     public float smoothSpeed = 5f;
 
+    [Header("Death Zoom Settings")]
+    public bool enableDeathZoom = true;
+    public float deathZoomSize = 3f;
+    public float zoomSpeed = 2f;
+
+    private float defaultCameraSize;
+    private Camera cam;
+    private bool isDeadZooming = false; 
+
     private Vector2 currentPanOffset;
     private Vector2 targetPanOffset;
 
@@ -24,50 +33,69 @@ public class CameraPan : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        cam = GetComponent<Camera>();
+        if (cam != null)
+        {
+            defaultCameraSize = cam.orthographicSize;
+        }
     }
 
     void LateUpdate()
     {
         if (crabTarget == null) return;
 
-        bool isGhostMode = GameManager.Instance.isGhostMode;
-
-        if (isGhostMode && !wasGhostMode)
+        if (isDeadZooming)
         {
-            initialMousePos = Input.mousePosition; 
-            canPan = false; 
+            targetPanOffset = Vector2.zero;
+            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.unscaledDeltaTime * smoothSpeed);
+
+            if (cam != null)
+            {
+                cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, deathZoomSize, Time.unscaledDeltaTime * zoomSpeed);
+            }
         }
 
-        wasGhostMode = isGhostMode;
-
-        if (isGhostMode)
+        else
         {
-           
-            if (!canPan && Vector2.Distance(Input.mousePosition, initialMousePos) > 10f)
+            bool isGhostMode = GameManager.Instance.isGhostMode;
+
+            if (isGhostMode && !wasGhostMode)
             {
-                canPan = true;
+                initialMousePos = Input.mousePosition;
+                canPan = false;
             }
 
-            if (canPan)
+            wasGhostMode = isGhostMode;
+
+            if (isGhostMode)
             {
-                CalculatePanOffset(); 
+                if (!canPan && Vector2.Distance(Input.mousePosition, initialMousePos) > 10f)
+                {
+                    canPan = true;
+                }
+
+                if (canPan)
+                {
+                    CalculatePanOffset();
+                }
+                else
+                {
+                    targetPanOffset = Vector2.zero;
+                }
             }
             else
             {
-                targetPanOffset = Vector2.zero; 
+                targetPanOffset = Vector2.zero;
             }
-        }
-        else
-        {
-            targetPanOffset = Vector2.zero;
+
+            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
         }
 
-        // 3. เลื่อนกล้องอย่างนุ่มนวล
-        currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
         Vector3 desiredPosition = crabTarget.position + (Vector3)currentPanOffset + offset;
         transform.position = desiredPosition;
     }
 
+    #region Pan Calculation
     private void CalculatePanOffset()
     {
         Vector2 mousePos = Input.mousePosition;
@@ -96,7 +124,6 @@ public class CameraPan : MonoBehaviour
         targetPanOffset = Vector2.ClampMagnitude(targetPanOffset, 1f) * maxPanDistance;
     }
 
-
     public void ResetCameraCenter(bool instant = false)
     {
         targetPanOffset = Vector2.zero;
@@ -110,5 +137,19 @@ public class CameraPan : MonoBehaviour
             }
         }
     }
+
+    public void ZoomOnDeath()
+    {
+        if (enableDeathZoom)
+        {
+            isDeadZooming = true;
+        }
+    }
+    #endregion
+
+
+
+
+
 
 }
