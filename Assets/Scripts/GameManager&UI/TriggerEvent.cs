@@ -18,7 +18,7 @@ public class TriggerEvent : MonoBehaviour
                 foreach (ObstacleBase ob in machinesList)
                 {
                     if (ob == null) { return; }
-                    ob.ActivateObstacle();
+                    ob.EventObstacleCall();
                 }
             }
         }
