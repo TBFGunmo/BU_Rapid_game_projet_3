@@ -286,6 +286,7 @@ public class HydraulicMachine : ObstacleBase
         }
         else 
         {
+            isTriggerActive = true;
             patternMachine = new List<bool>(patternMachineCopy);
         }
             

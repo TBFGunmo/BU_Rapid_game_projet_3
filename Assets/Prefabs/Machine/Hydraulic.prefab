@@ -249,7 +249,7 @@ MonoBehaviour:
   struggleDuration: 0.5
   crushSpeed: 0.15
   crabBounce: 4
-  crabDrag: 20
+  crabDrag: 35
   zoomSize: 4
   shakeIntensity: 0.3
   shakeRadius: 20

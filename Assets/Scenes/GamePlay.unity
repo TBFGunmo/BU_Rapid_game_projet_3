@@ -3709,6 +3709,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
+      propertyPath: crabDrag
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: patternMachine.Array.size
       value: 4
       objectReference: {fileID: 0}
@@ -7246,11 +7250,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 57.4
+      value: 16.55
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: -5.54
       objectReference: {fileID: 0}
     - target: {fileID: 8714430934230980764, guid: 15f0ac46a1e12d741a33e3a6f0ac7838, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8333,6 +8337,10 @@ PrefabInstance:
     - target: {fileID: 3140654585123868040, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
+      propertyPath: crabDrag
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: patternMachine.Array.size
@@ -10118,6 +10126,10 @@ PrefabInstance:
     - target: {fileID: 3140654585123868040, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
+      propertyPath: crabDrag
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: patternMachine.Array.size
@@ -12798,6 +12810,10 @@ PrefabInstance:
     - target: {fileID: 3140654585123868040, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
+      propertyPath: crabDrag
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 3278765317273597274, guid: f4314f226d8ffb94f8de6d6ca3f30ebc, type: 3}
       propertyPath: patternMachine.Array.size
