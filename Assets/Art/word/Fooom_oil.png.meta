@@ -3,8 +3,134 @@ guid: d832a639c98b94640b89c1e426dcc143
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8014268067524748587
-    second: Fooom_0
+      213: 8232699224027496022
+    second: Fooom_oil_0
+  - first:
+      213: -5965796781703292952
+    second: Fooom_oil_1
+  - first:
+      213: -4828630870476193922
+    second: Fooom_oil_2
+  - first:
+      213: 8650351657311417532
+    second: Fooom_oil_3
+  - first:
+      213: -1194158366196170653
+    second: Fooom_oil_4
+  - first:
+      213: -2431978133073615915
+    second: Fooom_oil_5
+  - first:
+      213: 1747179855110444445
+    second: Fooom_oil_6
+  - first:
+      213: -74530377141355932
+    second: Fooom_oil_7
+  - first:
+      213: 1095205122658022981
+    second: Fooom_oil_8
+  - first:
+      213: 9071538999457308355
+    second: Fooom_oil_9
+  - first:
+      213: -5919761115022175875
+    second: Fooom_oil_10
+  - first:
+      213: 3536454770893690039
+    second: Fooom_oil_11
+  - first:
+      213: 5504982588476001996
+    second: Fooom_oil_12
+  - first:
+      213: 6843121441346247635
+    second: Fooom_oil_13
+  - first:
+      213: 3544504756062260949
+    second: Fooom_oil_14
+  - first:
+      213: -1424968894386492056
+    second: Fooom_oil_15
+  - first:
+      213: -5671560242546696608
+    second: Fooom_oil_16
+  - first:
+      213: -7860315421554878031
+    second: Fooom_oil_17
+  - first:
+      213: 7095989303789775906
+    second: Fooom_oil_18
+  - first:
+      213: -7195452006247884456
+    second: Fooom_oil_19
+  - first:
+      213: 7007417276277250303
+    second: Fooom_oil_20
+  - first:
+      213: 4492240013272996962
+    second: Fooom_oil_21
+  - first:
+      213: -5087611612640849836
+    second: Fooom_oil_22
+  - first:
+      213: 6850451699618800837
+    second: Fooom_oil_23
+  - first:
+      213: 6997920961963595122
+    second: Fooom_oil_24
+  - first:
+      213: 4468129209096029585
+    second: Fooom_oil_25
+  - first:
+      213: 2195101191240115505
+    second: Fooom_oil_26
+  - first:
+      213: -7738057774389074649
+    second: Fooom_oil_27
+  - first:
+      213: -5084445208373369316
+    second: Fooom_oil_28
+  - first:
+      213: 1953166161923630779
+    second: Fooom_oil_29
+  - first:
+      213: -5172082394666149034
+    second: Fooom_oil_30
+  - first:
+      213: -6610954909489336932
+    second: Fooom_oil_31
+  - first:
+      213: 8958466670310945773
+    second: Fooom_oil_32
+  - first:
+      213: -8567535179098189504
+    second: Fooom_oil_33
+  - first:
+      213: -893240780591140363
+    second: Fooom_oil_34
+  - first:
+      213: -3191606381725286387
+    second: Fooom_oil_35
+  - first:
+      213: 4706165244174236922
+    second: Fooom_oil_36
+  - first:
+      213: -4297963445547879242
+    second: Fooom_oil_37
+  - first:
+      213: -2872581937790710194
+    second: Fooom_oil_38
+  - first:
+      213: -396230853110903982
+    second: Fooom_oil_39
+  - first:
+      213: 7940334388846097773
+    second: Fooom_oil_40
+  - first:
+      213: 7474039335515991564
+    second: Fooom_oil_41
+  - first:
+      213: 6989485383562073794
+    second: Fooom_oil_42
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,30 +222,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Fooom_0
+      name: Fooom_oil_0
       rect:
         serializedVersion: 2
-        x: 75
-        y: 23
-        width: 1652
-        height: 794
+        x: 101
+        y: 148
+        width: 491
+        height: 669
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +241,932 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b25a1939856683f60800000000000000
-      internalID: 8014268067524748587
+      spriteID: 65efac6535c604270800000000000000
+      internalID: 8232699224027496022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_1
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 735
+        width: 61
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e718686f6b353da0800000000000000
+      internalID: -5965796781703292952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_2
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 752
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ff7c57ec14dfcb0800000000000000
+      internalID: -4828630870476193922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_3
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 741
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4324430093c0870800000000000000
+      internalID: 8650351657311417532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_4
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 540
+        width: 400
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3600159fa4f7d6fe0800000000000000
+      internalID: -1194158366196170653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_5
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 741
+        width: 40
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d321ace5c0ef3ed0800000000000000
+      internalID: -2431978133073615915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_6
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 744
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95939e32da3f3810800000000000000
+      internalID: 1747179855110444445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_7
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 713
+        width: 53
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a7381540737fef0800000000000000
+      internalID: -74530377141355932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_8
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 674
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5463834a143f23f00800000000000000
+      internalID: 1095205122658022981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_9
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 688
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce51cc28a494ed70800000000000000
+      internalID: 9071538999457308355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_10
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 540
+        width: 280
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71deef41a8c8dda0800000000000000
+      internalID: -5919761115022175875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_11
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 573
+        width: 312
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b49a5f80e2041130800000000000000
+      internalID: 3536454770893690039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_12
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 622
+        width: 25
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce82d06f70a56c40800000000000000
+      internalID: 5504982588476001996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_13
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 629
+        width: 52
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db5d4ac1b6a7fe50800000000000000
+      internalID: 6843121441346247635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_14
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 557
+        width: 27
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de06c9cb4c903130800000000000000
+      internalID: 3544504756062260949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_15
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 100
+        width: 512
+        height: 523
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86dac12275e793ce0800000000000000
+      internalID: -1424968894386492056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_16
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 618
+        width: 15
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e96c432029a41b0800000000000000
+      internalID: -5671560242546696608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_17
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 195
+        width: 350
+        height: 388
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b952b315cc8ae290800000000000000
+      internalID: -7860315421554878031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_18
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 179
+        width: 345
+        height: 379
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c6c56fca40a7260800000000000000
+      internalID: 7095989303789775906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_19
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 493
+        width: 18
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8591931068e942c90800000000000000
+      internalID: -7195452006247884456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_20
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 185
+        width: 312
+        height: 373
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8d079c2e85f3160800000000000000
+      internalID: 7007417276277250303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_21
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 538
+        width: 140
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26cdeecbd74a75e30800000000000000
+      internalID: 4492240013272996962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_22
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 179
+        width: 308
+        height: 361
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450d361913c2569b0800000000000000
+      internalID: -5087611612640849836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_23
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 468
+        width: 92
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4efba8681b11f50800000000000000
+      internalID: 6850451699618800837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_24
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 530
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2759910d90c9d1160800000000000000
+      internalID: 6997920961963595122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_25
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 424
+        width: 140
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19547bea7dbf10e30800000000000000
+      internalID: 4468129209096029585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_26
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 434
+        width: 24
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13567ed37e0967e10800000000000000
+      internalID: 2195101191240115505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_27
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 315
+        width: 6
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725e612c375ec9490800000000000000
+      internalID: -7738057774389074649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_28
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 311
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16e7f2850c6079b0800000000000000
+      internalID: -5084445208373369316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_29
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 98
+        width: 293
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb665c4a64a0b1b10800000000000000
+      internalID: 1953166161923630779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_30
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 321
+        width: 60
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b5fd407721938b0800000000000000
+      internalID: -5172082394666149034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_31
+      rect:
+        serializedVersion: 2
+        x: 1653
+        y: 293
+        width: 66
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9d63c1498b2144a0800000000000000
+      internalID: -6610954909489336932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_32
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 100
+        width: 29
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de37f0009fdd25c70800000000000000
+      internalID: 8958466670310945773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_33
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 158
+        width: 174
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0419039b5200a1980800000000000000
+      internalID: -8567535179098189504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_34
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 23
+        width: 236
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f1f8fd1e329a93f0800000000000000
+      internalID: -893240780591140363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_35
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 174
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00056ad7e225b3d0800000000000000
+      internalID: -3191606381725286387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_36
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 159
+        width: 177
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc7b41fa58af4140800000000000000
+      internalID: 4706165244174236922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_37
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 138
+        width: 336
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4318294019a54c0800000000000000
+      internalID: -4297963445547879242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_38
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 140
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e08c972f98228d0800000000000000
+      internalID: -2872581937790710194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_39
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 140
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b464f632e408af0800000000000000
+      internalID: -396230853110903982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_40
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 158
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d657df49e0cb13e60800000000000000
+      internalID: 7940334388846097773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_41
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 128
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e2abe2d2f19b760800000000000000
+      internalID: 7474039335515991564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fooom_oil_42
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 112
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6900aace3aff060800000000000000
+      internalID: 6989485383562073794
       vertices: []
       indices: 
       edges: []
@@ -148,7 +1185,49 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Fooom_0: 8014268067524748587
+      Fooom_oil_0: 8232699224027496022
+      Fooom_oil_1: -5965796781703292952
+      Fooom_oil_10: -5919761115022175875
+      Fooom_oil_11: 3536454770893690039
+      Fooom_oil_12: 5504982588476001996
+      Fooom_oil_13: 6843121441346247635
+      Fooom_oil_14: 3544504756062260949
+      Fooom_oil_15: -1424968894386492056
+      Fooom_oil_16: -5671560242546696608
+      Fooom_oil_17: -7860315421554878031
+      Fooom_oil_18: 7095989303789775906
+      Fooom_oil_19: -7195452006247884456
+      Fooom_oil_2: -4828630870476193922
+      Fooom_oil_20: 7007417276277250303
+      Fooom_oil_21: 4492240013272996962
+      Fooom_oil_22: -5087611612640849836
+      Fooom_oil_23: 6850451699618800837
+      Fooom_oil_24: 6997920961963595122
+      Fooom_oil_25: 4468129209096029585
+      Fooom_oil_26: 2195101191240115505
+      Fooom_oil_27: -7738057774389074649
+      Fooom_oil_28: -5084445208373369316
+      Fooom_oil_29: 1953166161923630779
+      Fooom_oil_3: 8650351657311417532
+      Fooom_oil_30: -5172082394666149034
+      Fooom_oil_31: -6610954909489336932
+      Fooom_oil_32: 8958466670310945773
+      Fooom_oil_33: -8567535179098189504
+      Fooom_oil_34: -893240780591140363
+      Fooom_oil_35: -3191606381725286387
+      Fooom_oil_36: 4706165244174236922
+      Fooom_oil_37: -4297963445547879242
+      Fooom_oil_38: -2872581937790710194
+      Fooom_oil_39: -396230853110903982
+      Fooom_oil_4: -1194158366196170653
+      Fooom_oil_40: 7940334388846097773
+      Fooom_oil_41: 7474039335515991564
+      Fooom_oil_42: 6989485383562073794
+      Fooom_oil_5: -2431978133073615915
+      Fooom_oil_6: 1747179855110444445
+      Fooom_oil_7: -74530377141355932
+      Fooom_oil_8: 1095205122658022981
+      Fooom_oil_9: 9071538999457308355
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
