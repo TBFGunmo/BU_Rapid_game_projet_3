@@ -55,34 +55,13 @@ public class Button : MonoBehaviour
     {
         if (isButtonOn)
         {
-            if (Input.GetMouseButtonDown(0) || isMagnet)
+            if (Input.GetMouseButtonDown(0))
             {
-                if (buttonRenderer != null) SetActiveColor();
-
-                if (isArrowButton) 
-                {
-                    buttonRenderer.flipX = !buttonRenderer.flipX;
-                }
-
-                foreach (ObstacleBase obstacle in machinesList)
-                {
-                    if (obstacle != null)
-                    {
-                        obstacle.ActivateObstacle();
-                    }
-                }
-
-                foreach (Cable cable in cablesList) 
-                {
-                    if (cable != null) 
-                    {
-                        cable.isActive = true;
-                    }
-                }
+                ActivateAllMachines(true);
             }
         }
 
-        if (GameManager.Instance.isGhostMode && !isCableGhost) 
+        if (GameManager.Instance.isGhostMode && !isCableGhost)
         {
             isCableGhost = true;
 
@@ -94,25 +73,27 @@ public class Button : MonoBehaviour
                 }
             }
         }
-        else if (!GameManager.Instance.isGhostMode && isCableGhost) 
+        else if (!GameManager.Instance.isGhostMode && isCableGhost)
         {
             isCableGhost = false;
         }
-
     }
 
     #region OnTrigger
 
-    private void OnTriggerEnter2D(Collider2D collision)
+   private void OnTriggerEnter2D(Collider2D collision)
     {
-
-
         if (!ifInteractPuzzle)
         {
             if (collision.gameObject.GetComponent<SoulCrab>())
             {
                 isButtonOn = true;
                 if (buttonRenderer != null) SetHoverColor();
+
+                if (isMagnet) 
+                {
+                    ActivateAllMachines(true);
+                }
             }
         }
         else 
@@ -120,28 +101,7 @@ public class Button : MonoBehaviour
             if (collision.gameObject.CompareTag("InteractAblePuzzle"))
             {
                 if (buttonRenderer != null) SetHoverColor();
-
-                if (isArrowButton)
-                {
-                    buttonRenderer.flipX = !buttonRenderer.flipX;
-                }
-
-                foreach (ObstacleBase obstacle in machinesList)
-                {
-                    if (obstacle != null)
-                    {
-                        obstacle.ActivateObstacle();
-                    }
-                }
-
-                foreach (Cable cable in cablesList)
-                {
-                    if (cable != null)
-                    {
-                        cable.isActive = true;
-                    }
-                }
-
+                ActivateAllMachines(true);
             }
         }
     }
@@ -156,35 +116,13 @@ public class Button : MonoBehaviour
                 if (buttonRenderer != null) buttonRenderer.color = ghostColor;
             }
         }
-        else 
+        else
         {
             if (collision.gameObject.CompareTag("InteractAblePuzzle"))
             {
                 if (buttonRenderer != null) buttonRenderer.color = ghostColor;
-
-                if (isArrowButton)
-                {
-                    buttonRenderer.flipX = !buttonRenderer.flipX;
-                }
-
-                foreach (ObstacleBase obstacle in machinesList)
-                {
-                    
-                    if (obstacle != null)
-                    {
-                        obstacle.ActivateObstacle();
-                    }
-                }
-
-                foreach (Cable cable in cablesList)
-                {
-                    if (cable != null)
-                    {
-                        cable.isActive = false;
-                    }
-                }
+                ActivateAllMachines(false);
             }
-
         }
     }
 
@@ -219,4 +157,32 @@ public class Button : MonoBehaviour
 
     #endregion
 
+    #region State Active machine
+    private void ActivateAllMachines(bool isCableActiveState)
+    {
+        if (buttonRenderer != null) SetActiveColor();
+
+        if (isArrowButton)
+        {
+            buttonRenderer.flipX = !buttonRenderer.flipX;
+        }
+
+        foreach (ObstacleBase obstacle in machinesList)
+        {
+            if (obstacle != null)
+            {
+                obstacle.ActivateObstacle();
+            }
+        }
+
+        foreach (Cable cable in cablesList)
+        {
+            if (cable != null)
+            {
+                cable.isActive = isCableActiveState;
+            }
+        }
+    }
+
+    #endregion
 }

@@ -11,7 +11,7 @@ public class HydraulicMachine : ObstacleBase
 
     [Header("Setting System")]
     public float delayTime = 0.5f;
-    private float timer = 2f;
+    public float timer = 2f;
     public float returnSpeedMultiplier = 1.5f;
 
     public bool isEvent = false;
