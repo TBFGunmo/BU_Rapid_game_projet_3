@@ -21,6 +21,7 @@ public class ValveController : MonoBehaviour
     [Header("Cable List")]
     public List<Cable> cablesList = new List<Cable>();
     private bool isCableGhost = false;
+    private Color ghostColor;
 
     private Color normalColor;
 
@@ -30,6 +31,8 @@ public class ValveController : MonoBehaviour
         initialValveAngle = transform.eulerAngles.z;
 
         normalColor = GetComponent<SpriteRenderer>().color;
+
+        ghostColor = gameObject.GetComponent<GhostMode>().setGhostColor;
 
         foreach (Rigidbody2D rb in spatulaPivots)
         {
@@ -65,7 +68,7 @@ public class ValveController : MonoBehaviour
             {
                 if (cable != null)
                 {
-                    cable.sprite.color = normalColor;
+                    cable.sprite.color = ghostColor;
                 }
             }
         }

@@ -6,6 +6,8 @@ public class HydraulicMachine : ObstacleBase
 {
     [Header("Pattern List")]
     public List<bool> patternMachine = new List<bool>();
+    private List<bool> patternMachineCopy = new List<bool>();
+    private bool isTriggerActive = true;
 
     [Header("Setting System")]
     public float delayTime = 0.5f;
@@ -45,6 +47,7 @@ public class HydraulicMachine : ObstacleBase
     {
         topPosition = selfObj.transform.position;
         bottomPosition = activePos.transform.position;
+        patternMachineCopy = new List<bool>(patternMachine);
 
         if (activePos != null)
         {
@@ -267,7 +270,25 @@ public class HydraulicMachine : ObstacleBase
 
     public override void ActivateObstacle()
     {
-        throw new System.NotImplementedException();
+        StopActive();
+    }
+
+    public void StopActive() 
+    {
+        if (isTriggerActive)
+        {
+            isTriggerActive = false;
+            for (int i = 0; i < patternMachine.Count; i++)
+            {
+                patternMachine[i] = false;
+            }
+
+        }
+        else 
+        {
+            patternMachine = new List<bool>(patternMachineCopy);
+        }
+            
     }
 
     #endregion
