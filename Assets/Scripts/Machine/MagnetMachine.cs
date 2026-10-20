@@ -91,5 +91,10 @@ public class MagnetMachine : ObstacleBase
 
     }
 
+    public override void EventObstacleCall()
+    {
+        throw new System.NotImplementedException();
+    }
+
     #endregion
 }

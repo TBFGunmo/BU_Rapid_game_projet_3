@@ -14,6 +14,8 @@ public class HydraulicMachine : ObstacleBase
     private float timer = 2f;
     public float returnSpeedMultiplier = 1.5f;
 
+    public bool isEvent = false;
+
     public GameObject activePos;
     public GameObject selfObj;
 
@@ -66,7 +68,10 @@ public class HydraulicMachine : ObstacleBase
             originalCamPos = mainCam.transform.position;
         }
 
-        mainRoutine = StartCoroutine(HydraulicRoutine());
+        if (!isEvent)
+        {
+            mainRoutine = StartCoroutine(HydraulicRoutine());
+        }
     }
 
 
@@ -320,6 +325,10 @@ public class HydraulicMachine : ObstacleBase
         }
     }
 
+    public override void EventObstacleCall()
+    {
+        mainRoutine = StartCoroutine(HydraulicRoutine()); ;
+    }
 
     #endregion
 

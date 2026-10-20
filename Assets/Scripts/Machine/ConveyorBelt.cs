@@ -53,5 +53,8 @@ public class ConveyorBelt : ObstacleBase
         effector.speed = newSpeed;
     }
 
-    
+    public override void EventObstacleCall()
+    {
+        throw new System.NotImplementedException();
+    }
 }

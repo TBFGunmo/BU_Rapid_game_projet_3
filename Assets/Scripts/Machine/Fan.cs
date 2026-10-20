@@ -117,6 +117,8 @@ public class Fan : ObstacleBase
         }
     }
 
-
-    
+    public override void EventObstacleCall()
+    {
+        throw new System.NotImplementedException();
+    }
 }

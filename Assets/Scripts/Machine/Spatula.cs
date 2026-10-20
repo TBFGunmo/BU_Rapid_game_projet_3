@@ -7,5 +7,10 @@ public class Spatula : ObstacleBase
         throw new System.NotImplementedException();
     }
 
+    public override void EventObstacleCall()
+    {
+        throw new System.NotImplementedException();
+    }
+
     //Wip
 }
