@@ -12,6 +12,7 @@ public class HydraulicMachine : ObstacleBase
     [Header("Setting System")]
     public float delayTime = 0.5f;
     private float timer = 2f;
+    public float returnSpeedMultiplier = 1.5f;
 
     public GameObject activePos;
     public GameObject selfObj;
@@ -25,7 +26,10 @@ public class HydraulicMachine : ObstacleBase
     public float struggleDuration = 0.25f;
     public float crushSpeed = 0.15f; 
     private bool isCrushing = false;
-    private Coroutine crushRoutine;
+
+    private Coroutine mainRoutine;
+    private Coroutine returnRoutine;
+    private bool isTurnedOff = false;
 
     [Header("Crab Setting")]
     public float crabBounce = 0.1f;
@@ -42,6 +46,7 @@ public class HydraulicMachine : ObstacleBase
     public float shakeRadius = 20f;
     public float impactMaxIntensity = 0.3f;
     public float impactShakeDuration = 0.15f;
+
 
     void Start()
     {
@@ -61,7 +66,7 @@ public class HydraulicMachine : ObstacleBase
             originalCamPos = mainCam.transform.position;
         }
 
-        crushRoutine = StartCoroutine(HydraulicRoutine());
+        mainRoutine = StartCoroutine(HydraulicRoutine());
     }
 
 
@@ -73,7 +78,7 @@ public class HydraulicMachine : ObstacleBase
         {
             foreach (bool isActive in patternMachine)
             {
-                if (isCrushing) yield break;
+                if (isCrushing || isTurnedOff) yield break;
 
                 float pastTime = 0f;
                 Vector3 startPos = selfObj.transform.position;
@@ -81,7 +86,7 @@ public class HydraulicMachine : ObstacleBase
 
                 while (pastTime < timer)
                 {
-                    if (isCrushing) yield break;
+                    if (isCrushing || isTurnedOff) yield break;
 
                     float t = Mathf.InverseLerp(0f, timer, pastTime);
                     t = Mathf.Clamp01(t);
@@ -105,7 +110,13 @@ public class HydraulicMachine : ObstacleBase
                     }
                 }
 
-                yield return new WaitForSeconds(delayTime);
+                float currentDelay = 0f;
+                while (currentDelay < delayTime)
+                {
+                    if (isTurnedOff) yield break;
+                    currentDelay += Time.deltaTime;
+                    yield return null;
+                }
             }
         }
     }
@@ -229,6 +240,29 @@ public class HydraulicMachine : ObstacleBase
 
         isCrushing = false;
     }
+
+    IEnumerator ReturnToTopRoutine()
+    {
+        Vector3 startPos = selfObj.transform.position;
+
+        float distanceRatio = Vector3.Distance(startPos, topPosition) / Vector3.Distance(bottomPosition, topPosition);
+        float timeToReturn = timer * distanceRatio / returnSpeedMultiplier;
+
+        float pastTime = 0f;
+
+        while (pastTime < timeToReturn)
+        {
+            if (!isTurnedOff) yield break;
+
+            float t = Mathf.InverseLerp(0f, timeToReturn, pastTime);
+            selfObj.transform.position = Vector3.Lerp(startPos, topPosition, t);
+
+            pastTime += Time.deltaTime;
+            yield return null;
+        }
+
+        selfObj.transform.position = topPosition;
+    }
     #endregion
 
 
@@ -254,7 +288,9 @@ public class HydraulicMachine : ObstacleBase
                 }
             }
 
-            if (crushRoutine != null) StopCoroutine(crushRoutine);
+            if (mainRoutine != null) StopCoroutine(mainRoutine);
+            if (returnRoutine != null) StopCoroutine(returnRoutine);
+
             StartCoroutine(CrushAndShakeRoutine(crab, crabCol, pressColliders));
         }
     }
@@ -270,27 +306,20 @@ public class HydraulicMachine : ObstacleBase
 
     public override void ActivateObstacle()
     {
-        StopActive();
+        isTurnedOff = !isTurnedOff; 
+
+        if (isTurnedOff)
+        {
+            if (mainRoutine != null) StopCoroutine(mainRoutine);
+            returnRoutine = StartCoroutine(ReturnToTopRoutine());
+        }
+        else
+        {
+            if (returnRoutine != null) StopCoroutine(returnRoutine);
+            mainRoutine = StartCoroutine(HydraulicRoutine());
+        }
     }
 
-    public void StopActive() 
-    {
-        if (isTriggerActive)
-        {
-            isTriggerActive = false;
-            for (int i = 0; i < patternMachine.Count; i++)
-            {
-                patternMachine[i] = false;
-            }
-
-        }
-        else 
-        {
-            isTriggerActive = true;
-            patternMachine = new List<bool>(patternMachineCopy);
-        }
-            
-    }
 
     #endregion
 
