@@ -5009,7 +5009,6 @@ GameObject:
   - component: {fileID: 495866141}
   - component: {fileID: 495866140}
   - component: {fileID: 495866139}
-  - component: {fileID: 495866143}
   m_Layer: 0
   m_Name: Ghost Camera
   m_TagString: MainCamera
@@ -5135,28 +5134,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &495866143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 495866137}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97fdabd2b52144645a10d106d0c76304, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraPan
-  crabTarget: {fileID: 339174590}
-  offset: {x: 0, y: 0, z: -10}
-  maxPanDistance: 5
-  panThreshold: 0.1
-  smoothSpeed: 5
-  enableDeathZoom: 1
-  deathZoomSize: 5
-  zoomSpeed: 2
-  shakeTime: 0
-  shakeIntensity: 0
 --- !u!1001 &515759988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7651,6 +7628,7 @@ MonoBehaviour:
   maxPanDistance: 5
   panThreshold: 0.1
   smoothSpeed: 5
+  isCameraLocked: 0
   enableDeathZoom: 1
   deathZoomSize: 5
   zoomSpeed: 2
