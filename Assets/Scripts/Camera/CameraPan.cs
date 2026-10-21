@@ -13,7 +13,6 @@ public class CameraPan : MonoBehaviour
     [Range(0f, 1f)]
     public float panThreshold = 0.7f; 
     public float smoothSpeed = 5f;
-    public bool isCameraLocked = false;
 
     [Header("Death Zoom Settings")]
     public bool enableDeathZoom = true;
@@ -35,7 +34,6 @@ public class CameraPan : MonoBehaviour
     private Vector2 initialMousePos;
     private bool canPan = false;
 
-
     private void Awake()
     {
         instance = this;
@@ -49,8 +47,6 @@ public class CameraPan : MonoBehaviour
     void LateUpdate()
     {
         if (crabTarget == null) return;
-
-        if (isCameraLocked) return;
 
         if (isDeadZooming)
         {
@@ -82,7 +78,7 @@ public class CameraPan : MonoBehaviour
                     canPan = true;
                 }
 
-                if (canPan && !isCameraLocked)
+                if (canPan)
                 {
                     CalculatePanOffset();
                 }
@@ -96,10 +92,7 @@ public class CameraPan : MonoBehaviour
                 targetPanOffset = Vector2.zero;
             }
 
-            if (!isCameraLocked)
-            {
-                currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
-            }
+            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
         }
  
         Vector3 desiredPosition = crabTarget.position + (Vector3)currentPanOffset + offset;
