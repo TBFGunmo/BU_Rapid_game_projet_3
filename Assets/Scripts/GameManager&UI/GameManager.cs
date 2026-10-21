@@ -220,9 +220,9 @@ public class GameManager : MonoBehaviour
 
     #region GhostMode
 
-    public void CallGhostMode() 
+    public void CallGhostMode(bool modeState) 
     {
-        isGhostMode = !isGhostMode;
+        isGhostMode = modeState;
 
         if (isGhostMode)
         {

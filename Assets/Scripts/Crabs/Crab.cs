@@ -41,26 +41,26 @@ public class Crab : MonoBehaviour
             GameManager.Instance.PlayerDied();
         }
 
-        if (Input.GetKey(KeyCode.Space))
-        {
-            if (!holdSpace)
-            {
-                holdSpace = true;
-                SnapSoulToMouse();
-                GameManager.Instance.CallGhostMode();
-                //print("on Ghost mode");
-            }
-        }
-        else 
-        {
-            if (holdSpace)
-            {
-                holdSpace = false;
-                GameManager.Instance.CallGhostMode();
-                CameraPan.instance.ResetCameraCenter();
-                //print("off Ghost mode");
-            }
-        }
+        //if (Input.GetKey(KeyCode.Space))
+        //{
+        //    if (!holdSpace)
+        //    {
+        //        holdSpace = true;
+        //        SnapSoulToMouse();
+        //        GameManager.Instance.CallGhostMode();
+        //        //print("on Ghost mode");
+        //    }
+        //}
+        //else 
+        //{
+        //    if (holdSpace)
+        //    {
+        //        holdSpace = false;
+        //        GameManager.Instance.CallGhostMode();
+        //        CameraPan.instance.ResetCameraCenter();
+        //        //print("off Ghost mode");
+        //    }
+        //}
 
     }
 
