@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ValveController : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class ValveController : MonoBehaviour
     private bool isSoulCrabHovering = false;
     private bool isGrabbing = false;
     private float previousMouseAngle;
+    private float grabRadius;
 
     [Header("Valve Settings")]
     public float limitClamp = 12f;
@@ -55,9 +57,19 @@ public class ValveController : MonoBehaviour
             previousMouseAngle = GetMouseAngle();
 
             if (CameraPan.instance != null) CameraPan.instance.isCameraLocked = true;
+
+            Vector3 mouseScreenPos = Input.mousePosition;
+            Vector3 valveScreenPos = Camera.main.WorldToScreenPoint(transform.position);
+            grabRadius = Vector2.Distance(mouseScreenPos, valveScreenPos);
         }
 
         if (Input.GetMouseButtonUp(0))
+        {
+            isGrabbing = false;
+            if (CameraPan.instance != null) CameraPan.instance.isCameraLocked = false;
+        }
+
+        if (isGrabbing && !GameManager.Instance.isGhostMode)
         {
             isGrabbing = false;
             if (CameraPan.instance != null) CameraPan.instance.isCameraLocked = false;
@@ -102,6 +114,21 @@ public class ValveController : MonoBehaviour
             }
 
             previousMouseAngle = currentMouseAngle;
+
+            if (Camera.main != null && Mouse.current != null)
+            {
+                Vector3 valveScreenPos = Camera.main.WorldToScreenPoint(transform.position);
+                Vector2 currentMousePos = Mouse.current.position.ReadValue();
+
+                // หาว่าเมาส์ชี้ไปทางทิศไหน
+                Vector2 direction = (currentMousePos - (Vector2)valveScreenPos).normalized;
+
+                // คำนวณตำแหน่งใหม่ โดยเอาทิศทางมาคูณกับระยะห่างตอนที่กดคลิกครั้งแรก
+                Vector2 lockedPos = (Vector2)valveScreenPos + (direction * grabRadius);
+
+                // สั่งวาร์ปเมาส์ไปเกาะที่ขอบ
+                Mouse.current.WarpCursorPosition(lockedPos);
+            }
         }
         else
         {

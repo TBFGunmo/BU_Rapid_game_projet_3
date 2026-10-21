@@ -35,6 +35,8 @@ public class CameraPan : MonoBehaviour
     private Vector2 initialMousePos;
     private bool canPan = false;
 
+    private Vector3 cameraBasePos;
+
 
     private void Awake()
     {
@@ -44,73 +46,75 @@ public class CameraPan : MonoBehaviour
         {
             defaultCameraSize = cam.orthographicSize;
         }
+        
+        cameraBasePos = transform.position;
     }
 
     void LateUpdate()
     {
         if (crabTarget == null) return;
 
-        if (isCameraLocked) return;
-
-        if (isDeadZooming)
+        if (!isCameraLocked)
         {
-            targetPanOffset = Vector2.zero;
-            currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.unscaledDeltaTime * smoothSpeed);
-
-            if (cam != null)
+            if (isDeadZooming)
             {
-                cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, deathZoomSize, Time.unscaledDeltaTime * zoomSpeed);
-            }
-        }
+                targetPanOffset = Vector2.zero;
+                currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.unscaledDeltaTime * smoothSpeed);
 
-        else
-        {
-            bool isGhostMode = GameManager.Instance.isGhostMode;
-
-            if (isGhostMode && !wasGhostMode)
-            {
-                initialMousePos = Input.mousePosition;
-                canPan = false;
-            }
-
-            wasGhostMode = isGhostMode;
-
-            if (isGhostMode)
-            {
-                if (!canPan && Vector2.Distance(Input.mousePosition, initialMousePos) > 10f)
+                if (cam != null)
                 {
-                    canPan = true;
+                    cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, deathZoomSize, Time.unscaledDeltaTime * zoomSpeed);
+                }
+            }
+            else
+            {
+                bool isGhostMode = GameManager.Instance.isGhostMode;
+
+                if (isGhostMode && !wasGhostMode)
+                {
+                    initialMousePos = Input.mousePosition;
+                    canPan = false;
                 }
 
-                if (canPan && !isCameraLocked)
+                wasGhostMode = isGhostMode;
+
+                if (isGhostMode)
                 {
-                    CalculatePanOffset();
+                    if (!canPan && Vector2.Distance(Input.mousePosition, initialMousePos) > 10f)
+                    {
+                        canPan = true;
+                    }
+
+                    if (canPan)
+                    {
+                        CalculatePanOffset();
+                    }
+                    else
+                    {
+                        targetPanOffset = Vector2.zero;
+                    }
                 }
                 else
                 {
                     targetPanOffset = Vector2.zero;
                 }
-            }
-            else
-            {
-                targetPanOffset = Vector2.zero;
-            }
 
-            if (!isCameraLocked)
-            {
                 currentPanOffset = Vector2.Lerp(currentPanOffset, targetPanOffset, Time.deltaTime * smoothSpeed);
             }
+
+            Vector3 targetPos = crabTarget.position + (Vector3)currentPanOffset + offset;
+            cameraBasePos = Vector3.Lerp(cameraBasePos, targetPos, Time.deltaTime * smoothSpeed);
         }
- 
-        Vector3 desiredPosition = crabTarget.position + (Vector3)currentPanOffset + offset;
+
+        Vector3 finalPosition = cameraBasePos;
 
         if (shakeTime > 0)
         {
-            desiredPosition += (Vector3)Random.insideUnitCircle * shakeIntensity;
-            shakeTime -= Time.unscaledDeltaTime; 
+            finalPosition += (Vector3)Random.insideUnitCircle * shakeIntensity;
+            shakeTime -= Time.unscaledDeltaTime;
         }
 
-        transform.position = desiredPosition;
+        transform.position = finalPosition;
     }
 
     #region Pan Calculation
@@ -151,7 +155,8 @@ public class CameraPan : MonoBehaviour
             currentPanOffset = Vector2.zero;
             if (crabTarget != null)
             {
-                transform.position = crabTarget.position + offset;
+                cameraBasePos = crabTarget.position + offset;
+                transform.position = cameraBasePos;
             }
         }
     }
