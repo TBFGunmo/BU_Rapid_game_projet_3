@@ -10,7 +10,7 @@ public class ClawHeal : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            CrabHealth crabHealth = collision.GetComponent<CrabHealth>();
+            CrabHealth crabHealth = collision.GetComponentInChildren<CrabHealth>();
             if (crabHealth != null)
             {
                 crabHealth.Heal(healAmount);
