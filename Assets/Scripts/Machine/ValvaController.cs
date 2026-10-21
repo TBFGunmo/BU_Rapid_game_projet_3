@@ -53,14 +53,11 @@ public class ValveController : MonoBehaviour
         {
             isGrabbing = true;
             previousMouseAngle = GetMouseAngle();
-
-            if (CameraPan.instance != null) CameraPan.instance.isCameraLocked = true;
         }
 
         if (Input.GetMouseButtonUp(0))
         {
             isGrabbing = false;
-            if (CameraPan.instance != null) CameraPan.instance.isCameraLocked = false;
         }
 
         if (GameManager.Instance.isGhostMode && !isCableGhost)

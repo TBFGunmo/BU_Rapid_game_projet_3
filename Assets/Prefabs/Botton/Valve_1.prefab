@@ -233,7 +233,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ValveController
   spatulaPivots: []
-  limitClamp: 10
+  limitClamp: 15
   valveResistance: 0.25
   returnSpeed: 100
   cablesList: []
