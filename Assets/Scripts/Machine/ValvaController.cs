@@ -120,13 +120,8 @@ public class ValveController : MonoBehaviour
                 Vector3 valveScreenPos = Camera.main.WorldToScreenPoint(transform.position);
                 Vector2 currentMousePos = Mouse.current.position.ReadValue();
 
-                // หาว่าเมาส์ชี้ไปทางทิศไหน
                 Vector2 direction = (currentMousePos - (Vector2)valveScreenPos).normalized;
-
-                // คำนวณตำแหน่งใหม่ โดยเอาทิศทางมาคูณกับระยะห่างตอนที่กดคลิกครั้งแรก
                 Vector2 lockedPos = (Vector2)valveScreenPos + (direction * grabRadius);
-
-                // สั่งวาร์ปเมาส์ไปเกาะที่ขอบ
                 Mouse.current.WarpCursorPosition(lockedPos);
             }
         }
