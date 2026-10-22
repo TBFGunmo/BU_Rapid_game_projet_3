@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class CameraPan : MonoBehaviour
 {
@@ -24,9 +25,18 @@ public class CameraPan : MonoBehaviour
     public float shakeTime = 0f;
     public float shakeIntensity = 0f;
 
+    [Header("Hit Stop Zoom")]
+    public float hitZoomSize = 4f;
+    public float hitZoomSpeed = 20f;
+    public float hitZoomDuration = 0.15f; 
+    [Range(0f, 1f)]
+    public float hitStopTimeScale = 0.05f;
+
     private float defaultCameraSize;
+    private float targetCamSize;
     private Camera cam;
-    private bool isDeadZooming = false; 
+    private bool isDeadZooming = false;
+    private bool isHitZooming = false;
 
     private Vector2 currentPanOffset;
     private Vector2 targetPanOffset;
@@ -45,6 +55,7 @@ public class CameraPan : MonoBehaviour
         if (cam != null)
         {
             defaultCameraSize = cam.orthographicSize;
+            targetCamSize = defaultCameraSize;
         }
         
         cameraBasePos = transform.position;
@@ -53,6 +64,12 @@ public class CameraPan : MonoBehaviour
     void LateUpdate()
     {
         if (crabTarget == null) return;
+
+        if (cam != null && !isDeadZooming)
+        {
+            float currentZoomSpeed = isHitZooming ? hitZoomSpeed : smoothSpeed;
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, targetCamSize, Time.unscaledDeltaTime * currentZoomSpeed);
+        }
 
         if (!isCameraLocked)
         {
@@ -116,6 +133,30 @@ public class CameraPan : MonoBehaviour
 
         transform.position = finalPosition;
     }
+
+    #region Hit-Stop Zoom
+
+    public void TriggerHitStopZoom()
+    {
+        if (isDeadZooming || !gameObject.activeInHierarchy) return;
+        StartCoroutine(HitStopRoutine());
+    }
+
+    private IEnumerator HitStopRoutine()
+    {
+        isHitZooming = true;
+        targetCamSize = hitZoomSize;
+        Time.timeScale = hitStopTimeScale;
+
+        TriggerShake(hitZoomDuration, 0.15f);
+
+        yield return new WaitForSecondsRealtime(hitZoomDuration);
+
+        Time.timeScale = 1f;
+        targetCamSize = defaultCameraSize;
+        isHitZooming = false;
+    }
+    #endregion
 
     #region Pan Calculation
     private void CalculatePanOffset()

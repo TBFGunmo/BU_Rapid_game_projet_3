@@ -74,6 +74,11 @@ public class CrabHealth : MonoBehaviour
     {
         currentHealth -= damage;
 
+        if (CameraPan.instance != null)
+        {
+            CameraPan.instance.TriggerHitStopZoom();
+        }
+
         if (damageParticlePrefab != null)
         {
             Instantiate(damageParticlePrefab, transform.position, Quaternion.identity);
