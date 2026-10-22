@@ -104,6 +104,8 @@ public class HydraulicMachine : ObstacleBase
 
                 if (isActive)
                 {
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.hydraulicSmashSFX);
+
                     if (CameraPan.instance != null)
                     {
                         CameraPan.instance.TriggerShakeAtPosition(
