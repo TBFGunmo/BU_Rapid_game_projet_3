@@ -12,6 +12,9 @@ public class FallDamage : MonoBehaviour
     [Header("Menus")]
     public int deathMenuIndex = 0;
 
+    [Header("Zone Immune")]
+    public bool isImmuneZone = false;
+
     private float currentImmunityTimer;
     private CrabHealth CrabHealth;
     private Rigidbody2D rb;
@@ -69,7 +72,7 @@ public class FallDamage : MonoBehaviour
 
         if (hitGround)
         {
-            if (currentImmunityTimer > 0)
+            if (currentImmunityTimer > 0 || isImmuneZone)
             {
                 isFalling = false;
                 return;
