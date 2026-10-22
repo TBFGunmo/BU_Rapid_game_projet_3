@@ -17,6 +17,9 @@ public class CrabHealth : MonoBehaviour
     [Header("Words")]
     public GameObject crackWordPrefab;
 
+    [Header("Damage Effects")]
+    public ParticleSystem damageParticlePrefab;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -70,6 +73,12 @@ public class CrabHealth : MonoBehaviour
     public void TakeDamage(int damage, int foodIndex = 0)
     {
         currentHealth -= damage;
+
+        if (damageParticlePrefab != null)
+        {
+            Instantiate(damageParticlePrefab, transform.position, Quaternion.identity);
+        }
+
         UpdateBody();
 
         if (crackWordPrefab != null)

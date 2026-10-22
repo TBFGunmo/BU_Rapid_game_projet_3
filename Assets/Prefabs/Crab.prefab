@@ -248,6 +248,7 @@ MonoBehaviour:
   brokenBodyII: {fileID: 6875499389712256934}
   brokenBodyIII: {fileID: 6452329593399013954}
   crackWordPrefab: {fileID: 1365385662306979941, guid: 555ab0e11064d3142823ed85f593fdf0, type: 3}
+  damageParticlePrefab: {fileID: 7218534535958742483, guid: 81c7b51be0b92434c913fa6152c6f2f6, type: 3}
 --- !u!1 &2688076980378712403
 GameObject:
   m_ObjectHideFlags: 0
