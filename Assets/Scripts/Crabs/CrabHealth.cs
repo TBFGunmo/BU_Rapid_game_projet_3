@@ -74,6 +74,8 @@ public class CrabHealth : MonoBehaviour
     {
         currentHealth -= damage;
 
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.crabDamageSFX);
+
         if (CameraPan.instance != null)
         {
             CameraPan.instance.TriggerHitStopZoom();
@@ -114,6 +116,8 @@ public class CrabHealth : MonoBehaviour
 
     private void Die(int foodIndex)
     {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.crabDeathSFX);
+
         Crab crabScript = GetComponent<Crab>();
 
         if (crabScript != null)

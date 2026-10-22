@@ -69,6 +69,8 @@ public class MagnetMachine : ObstacleBase
 
         phamorObj.transform.position = bottomPosition;
 
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.lidSFX);
+
         yield return new WaitForSeconds(closePotTimer);
 
         pastTime = 0f;

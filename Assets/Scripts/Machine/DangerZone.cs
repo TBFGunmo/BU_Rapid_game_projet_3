@@ -24,6 +24,11 @@ public class DangerZone : MonoBehaviour
         if (crabAnim != null)
         {
             crabAnim.SetBool(isScared, true);
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.crabDangerFearSFX);
+            }
         }
     }
 

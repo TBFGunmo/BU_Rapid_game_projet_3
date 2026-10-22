@@ -68,6 +68,11 @@ public class EndingCutsceneManager : MonoBehaviour
             crabRb.bodyType = RigidbodyType2D.Dynamic;
             crabRb.AddForce(launchForce, ForceMode2D.Impulse);
             crabRb.AddTorque(spinTorque);
+
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.endingLaunchSFX);
         }
+
+        yield return new WaitForSeconds(1.2f);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.endingSplashSFX);
     }
 }

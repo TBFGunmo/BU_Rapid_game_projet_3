@@ -78,6 +78,8 @@ public class SteamZone : MonoBehaviour
         Crab crab = collision.GetComponent<Crab>();
         if (crab != null)
         {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.steamZoneSFX);
+
             targetCrab = crab;
             crabSprites = crab.GetComponentsInChildren<SpriteRenderer>(true);
             isCrabInside = true;

@@ -14,6 +14,9 @@ public class ClawHeal : MonoBehaviour
             if (crabHealth != null)
             {
                 crabHealth.Heal(healAmount);
+
+                if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.crabHealSFX);
+
                 if (destroyOnUse)
                 {
                     Destroy(gameObject);

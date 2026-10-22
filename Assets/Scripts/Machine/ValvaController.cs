@@ -53,6 +53,8 @@ public class ValveController : MonoBehaviour
     {
         if (isSoulCrabHovering && Input.GetMouseButtonDown(0))
         {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.valveSpinSFX);
+
             isGrabbing = true;
             previousMouseAngle = GetMouseAngle();
 
