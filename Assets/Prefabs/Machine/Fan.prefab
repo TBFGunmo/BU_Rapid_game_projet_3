@@ -215,7 +215,7 @@ MonoBehaviour:
   - {fileID: 5544924642482853435}
   - {fileID: 8407925701340268274}
   GhostGroup: {fileID: 4568842102424826729}
-  setGhostColor: {r: 0, g: 1, b: 1, a: 0}
+  setGhostColor: {r: 0, g: 1, b: 1, a: 1}
   showOnGhostMode: 0
 --- !u!1 &2015908319985436789
 GameObject:

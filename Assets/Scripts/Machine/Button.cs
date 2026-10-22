@@ -27,8 +27,15 @@ public class Button : MonoBehaviour
     public bool isArrowButton = false;
     public bool startRight = true;
     public bool isMagnet = false;
+    private bool magnetActive = false;
 
     public bool ifInteractPuzzle = false;
+
+    [Header("Picture")]
+    public bool changePic = true;
+    public Sprite Active;
+    public Sprite deActive;
+    public SpriteRenderer[] allSprite;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -61,6 +68,7 @@ public class Button : MonoBehaviour
             }
         }
 
+
         if (GameManager.Instance.isGhostMode && !isCableGhost)
         {
             isCableGhost = true;
@@ -90,8 +98,9 @@ public class Button : MonoBehaviour
                 isButtonOn = true;
                 if (buttonRenderer != null) SetHoverColor();
 
-                if (isMagnet) 
+                if (isMagnet && !magnetActive) 
                 {
+                    magnetActive = true;
                     ActivateAllMachines(true);
                 }
             }
@@ -102,6 +111,13 @@ public class Button : MonoBehaviour
             {
                 if (buttonRenderer != null) SetHoverColor();
                 ActivateAllMachines(true);
+                if (changePic)
+                {
+                    foreach(SpriteRenderer sr in allSprite)
+                    {
+                        sr.sprite = Active;
+                    }
+                }
             }
         }
     }
@@ -122,6 +138,13 @@ public class Button : MonoBehaviour
             {
                 if (buttonRenderer != null) buttonRenderer.color = ghostColor;
                 ActivateAllMachines(false);
+            }
+            if (changePic)
+            {
+                foreach (SpriteRenderer sr in allSprite) 
+                {
+                    sr.sprite = deActive;
+                }
             }
         }
     }

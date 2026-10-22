@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 264894216600943091}
   - component: {fileID: 8901416510784237384}
   - component: {fileID: 1185238876097212681}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: ClawHeal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,7 +193,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7306456062865784315}
   - component: {fileID: 8585954675664003478}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: TriggerPlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
