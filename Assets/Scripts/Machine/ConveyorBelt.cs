@@ -9,7 +9,10 @@ public class ConveyorBelt : ObstacleBase
     public bool haveMiddle = false;
     public GameObject[] middle;
     public Collider2D middleCollider;
-    
+
+    [Header("Audio")]
+    public AudioSource machineAudio;
+
     void Start()
     {
         effector = GetComponent<SurfaceEffector2D>();
@@ -18,6 +21,8 @@ public class ConveyorBelt : ObstacleBase
         {
             effector.speed = -effector.speed;
         }
+
+        UpdateAudioState();
     }
 
     private void OnValidate()
@@ -41,6 +46,7 @@ public class ConveyorBelt : ObstacleBase
     public override void ActivateObstacle()
     {
         ReverseDirection();
+
     }
 
     public void ReverseDirection()
@@ -50,11 +56,30 @@ public class ConveyorBelt : ObstacleBase
 
     public void SetSpeed(float newSpeed)
     {
-        effector.speed = newSpeed;
+        effector.speed = newSpeed;  
     }
 
     public override void EventObstacleCall()
     {
         throw new System.NotImplementedException();
     }
+
+    #region Sound
+
+    private void UpdateAudioState()
+    {
+        if (machineAudio != null)
+        {
+            if (Mathf.Abs(effector.speed) > 0.1f)
+            {
+                if (!machineAudio.isPlaying) machineAudio.Play();
+            }
+            else 
+            {
+                machineAudio.Stop();
+            }
+        }
+    }
+
+    #endregion
 }

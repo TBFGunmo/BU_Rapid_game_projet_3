@@ -9,6 +9,8 @@ public class Fan : ObstacleBase
     [Header("Active Mode | default close/open")]
     public bool switchForce = false;
 
+    [Header("Audio")]
+    public AudioSource machineAudio;
 
     [Header("Words")]
     public GameObject fewwWordPrefab;
@@ -113,6 +115,18 @@ public class Fan : ObstacleBase
             {
                 isOpen = true;
                 effector.forceMagnitude = currentMagnitude;
+            }
+        }
+
+        if (machineAudio != null)
+        {
+            if (isOpen) 
+            {
+                if (!machineAudio.isPlaying) machineAudio.Play();
+            }
+            else
+            {
+                machineAudio.Stop();
             }
         }
     }

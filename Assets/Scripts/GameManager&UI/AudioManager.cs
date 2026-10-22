@@ -22,6 +22,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip valveSpinSFX;
     public AudioClip steamZoneSFX;
     public AudioClip lidSFX;
+    public AudioClip checkpointSFX;
 
     [Header("SFX - Crab Actions")]
     public AudioClip crabDamageSFX;

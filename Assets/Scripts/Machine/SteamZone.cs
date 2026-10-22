@@ -5,7 +5,9 @@ public class SteamZone : MonoBehaviour
     [Header("Cooking Settings")]
     public float timeToCook = 10f; 
     public float coolDownRate = 2f;
-    public Gradient cookColorGradient; 
+    public Gradient cookColorGradient;
+    public float soundInterval = 2f;
+    private float soundTimer = 0f;
 
     private float currentCookTimer = 0f;
     private bool isCrabInside = false;
@@ -35,6 +37,13 @@ public class SteamZone : MonoBehaviour
 
         if (isCrabInside)
         {
+            soundTimer -= Time.deltaTime;
+            if (soundTimer <= 0f)
+            {
+                if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.steamZoneSFX);
+                soundTimer = soundInterval;
+            }
+
             currentCookTimer += Time.deltaTime;
             float progress = Mathf.Clamp01(currentCookTimer / timeToCook);
 
@@ -83,6 +92,7 @@ public class SteamZone : MonoBehaviour
             targetCrab = crab;
             crabSprites = crab.GetComponentsInChildren<SpriteRenderer>(true);
             isCrabInside = true;
+            soundTimer = 0f;
         }
     }
 
