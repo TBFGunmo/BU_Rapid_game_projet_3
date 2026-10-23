@@ -22,10 +22,14 @@ public class EndingCutsceneManager : MonoBehaviour
     public Vector2 launchForce = new Vector2(10f, 8f); 
     private float spinTorque = -1f;
 
+    [Header("End Scene Settings")]
     public float waitTimetoEnd = 2f;
     public float fadeTextDuration = 1f;
     public GameObject[] UIFade;
     public Image fadeImage;
+
+    private bool canExit = false;
+    private bool isExiting = false;
 
     private void Start()
     {
@@ -36,8 +40,34 @@ public class EndingCutsceneManager : MonoBehaviour
         if (mainCamera == null) mainCamera = Camera.main;
         if (mainCamera != null) mainCamera.orthographicSize = startZoomSize;
 
+        if (UIFade != null)
+        {
+            foreach (GameObject obj in UIFade)
+            {
+                if (obj != null)
+                {
+                    TextMeshProUGUI txt = obj.GetComponent<TextMeshProUGUI>();
+                    if (txt != null)
+                    {
+                        Color c = txt.color;
+                        c.a = 0f;
+                        txt.color = c;
+                    }
+                }
+            }
+        }
+
         StartCoroutine(VisualEffectsRoutine());
         StartCoroutine(CrabLaunchRoutine());
+    }
+
+    private void Update()
+    {
+        if (canExit && !isExiting && Input.GetKeyDown(KeyCode.Space))
+        {
+            isExiting = true;
+            StartCoroutine(FadeAndLoadMainMenu());
+        }
     }
 
     private IEnumerator VisualEffectsRoutine()
@@ -67,7 +97,6 @@ public class EndingCutsceneManager : MonoBehaviour
 
         yield return new WaitForSeconds(waitTimetoEnd);
         StartCoroutine(EndGameRoutine());
-        StartCoroutine(FadeScrene());
     }
 
     private IEnumerator CrabLaunchRoutine()
@@ -87,31 +116,7 @@ public class EndingCutsceneManager : MonoBehaviour
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.endingSplashSFX);
     }
 
-    IEnumerator FadeScrene()
-    {
-        float elapsedTime = 0f;
-        fadeImage.gameObject.SetActive(true);
-        Color currentColor = fadeImage.color;
-        currentColor.a = 0f;
-        fadeImage.color = currentColor;
-
-        while (elapsedTime < fadeTextDuration)
-        {
-            elapsedTime += Time.deltaTime;
-
-            currentColor.a = Mathf.Lerp(0f, 1f, elapsedTime / fadeTextDuration);
-            fadeImage.color = currentColor;
-
-            yield return null;
-        }
-
-        currentColor.a = 1f;
-        fadeImage.color = currentColor;
-
-        
-
-    }
-
+ 
     private IEnumerator EndGameRoutine() 
     {
         float elapsedTime = 0f;
@@ -150,5 +155,46 @@ public class EndingCutsceneManager : MonoBehaviour
                 txt.color = c;
             }
         }
+
+        canExit = true;
+    }
+
+    private IEnumerator FadeAndLoadMainMenu()
+    {
+        float elapsedTime = 0f;
+
+        if (fadeCanvasGroup != null)
+        {
+            while (elapsedTime < fadeDuration)
+            {
+                elapsedTime += Time.deltaTime;
+
+                fadeCanvasGroup.alpha = Mathf.Lerp(0f, 1f, elapsedTime / fadeDuration);
+
+                float currentTextAlpha = Mathf.Lerp(1f, 0f, elapsedTime / fadeDuration);
+                foreach (GameObject obj in UIFade)
+                {
+                    if (obj != null)
+                    {
+                        TextMeshProUGUI txt = obj.GetComponent<TextMeshProUGUI>();
+                        if (txt != null)
+                        {
+                            Color c = txt.color;
+                            c.a = currentTextAlpha;
+                            txt.color = c;
+                        }
+                    }
+                }
+
+                yield return null;
+            }
+            fadeCanvasGroup.alpha = 1f;
+        }
+        else
+        {
+            yield return new WaitForSeconds(fadeDuration);
+        }
+
+        SceneManager.LoadScene("MainMenu");
     }
 }

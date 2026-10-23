@@ -145,7 +145,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 423353796}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -221,7 +221,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 583989259}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Press
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -416,7 +416,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 172, y: -361.56705}
+  m_AnchoredPosition: {x: 116, y: -361.56705}
   m_SizeDelta: {x: 653.3, y: 80.1416}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!95 &931035969
@@ -461,7 +461,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Your Crab survivd
+  m_text: Your Crab survived
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3d08a9df03174b74486457425acce4a2, type: 2}
   m_sharedMaterial: {fileID: 4835802466263822123, guid: 3d08a9df03174b74486457425acce4a2, type: 2}
@@ -527,7 +527,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -500.35028, w: 0}
+  m_margin: {x: -79.996765, y: 0, z: -587.61926, w: -74.004555}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -672,7 +672,7 @@ MonoBehaviour:
   crabRb: {fileID: 515922921}
   delayBeforeLaunch: 1
   launchForce: {x: 8, y: 5}
-  waitTimetoEnd: 2
+  waitTimetoEnd: 1
   fadeTextDuration: 1
   UIFade:
   - {fileID: 931035967}
@@ -728,7 +728,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 126.99401, y: -361.56705}
+  m_AnchoredPosition: {x: 73, y: -361.56705}
   m_SizeDelta: {x: 480.3165, y: 80.1416}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!95 &1432394641
@@ -1322,7 +1322,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2086503121}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: GameName
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1350,10 +1350,10 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 740759802}
-  - {fileID: 1657903726}
   - {fileID: 1786633531}
   - {fileID: 1086785705}
   - {fileID: 1990909836}
   - {fileID: 1459092682}
   - {fileID: 1765705686}
   - {fileID: 1371256960}
+  - {fileID: 1657903726}
