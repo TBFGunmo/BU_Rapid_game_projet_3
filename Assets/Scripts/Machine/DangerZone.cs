@@ -10,6 +10,26 @@ public class DangerZone : MonoBehaviour
     [Header("Anim Setting")]
     public string isScared = "IsScared";
 
+    [Header("Sound Settings")]
+    public float soundInterval = 1.5f; 
+    private float soundTimer = 0f;
+    private bool isCrabInside = false;
+
+    private void Update()
+    {
+        if (isCrabInside)
+        {
+            soundTimer -= Time.deltaTime;
+            if (soundTimer <= 0f)
+            {
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.crabDangerFearSFX);
+                }
+                soundTimer = soundInterval;
+            }
+        }
+    }
 
     #region OnTrigger Events
 
@@ -24,11 +44,8 @@ public class DangerZone : MonoBehaviour
         if (crabAnim != null)
         {
             crabAnim.SetBool(isScared, true);
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.crabDangerFearSFX);
-            }
+            isCrabInside = true;
+            soundTimer = 0f; 
         }
     }
 
@@ -36,12 +53,12 @@ public class DangerZone : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-          
             Animator crabAnim = collision.GetComponentInChildren<Animator>();
             if (crabAnim != null)
             {
                 crabAnim.SetBool(isScared, false);
             }
+            isCrabInside = false; 
         }
     }
 
