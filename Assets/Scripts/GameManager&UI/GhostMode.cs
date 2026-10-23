@@ -58,7 +58,10 @@ public class GhostMode : MonoBehaviour
 
                     Color newColor = objSprite.color;
                     newColor = setGhostColor;
+                    newColor.a = 0;
                     objSprite.color = newColor;
+
+                    StartCoroutine(FadeAlpha(1, fadeDuration+1, objSprite));
 
 
                 }

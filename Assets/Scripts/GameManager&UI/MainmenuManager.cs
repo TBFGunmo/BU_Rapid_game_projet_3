@@ -20,9 +20,11 @@ public class MainmenuManager : MonoBehaviour
 
     public GameObject[] UIFade;
 
+    public bool isEnd = false;
+
     private void Update()
     {
-        if (!pressStart) 
+        if (!pressStart && !isEnd) 
         {
             if (Input.GetKeyDown(KeyCode.Space)) 
             {
@@ -69,6 +71,7 @@ public class MainmenuManager : MonoBehaviour
         cutSceneCamera.gameObject.SetActive(true);
 
         CrabFall();
+        
 
 
     }
@@ -116,16 +119,22 @@ public class MainmenuManager : MonoBehaviour
     #endregion
 
     #region cutScene
-    private void CrabFall() 
+    private void CrabFall()
     {
-        cutSceneRB.gravityScale = 1f;
+        if (!isEnd) 
+        { 
+            cutSceneRB.gravityScale = 1f; 
+        }
         StartCoroutine(FadeScrene());
     }
 
     IEnumerator FadeScrene() 
     {
         float elapsedTime = 0f;
+        fadeImage.gameObject.SetActive(true);
         Color currentColor = fadeImage.color;
+        currentColor.a = 0f;
+        fadeImage.color = currentColor;
 
         while (elapsedTime < fadeDuration)
         {
@@ -142,8 +151,31 @@ public class MainmenuManager : MonoBehaviour
 
         yield return new WaitForSeconds(lateChangeScene);
 
-        SceneManager.LoadScene("GamePlay");
+        if (!isEnd)
+        {
+            SceneManager.LoadScene("GamePlay");
+        }
+        else 
+        {
+            SceneManager.LoadScene("Ending");
+        }
 
+    }
+
+    #endregion
+
+
+    #region Endgame
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player")) 
+        {
+            if (isEnd) 
+            {
+                StartCoroutine(FadeScrene());
+            }
+        }
     }
 
     #endregion

@@ -407,6 +407,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 3768496175812872443}
     m_Modifications:
     - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
+      propertyPath: zoneType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: damageAmount
       value: 0
       objectReference: {fileID: 0}

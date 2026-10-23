@@ -28,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1318531409214863117}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.19, y: 0.19, z: 0.19}
+  m_LocalRotation: {x: -0, y: -0, z: -0.09633456, w: 0.99534905}
+  m_LocalPosition: {x: 0, y: -0.11449, z: 0}
+  m_LocalScale: {x: 0.486913, y: 0.486913, z: 0.486913}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -11.056}
 --- !u!212 &8699864171565214299
 SpriteRenderer:
   serializedVersion: 3
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 51
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4796161720446389891, guid: 52d94a67736b022458d83b04cce9ebff, type: 3}
+  m_Sprite: {fileID: 880498105256195430, guid: 6dc5eb3fd90cde54b82bc493a4c003ab, type: 3}
   m_Color: {r: 0.05345905, g: 0.8803813, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -108,6 +108,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoulCrab
   speed: 5
+  screenMargin: 50
+  headOffset: {x: 0, y: 0.8, z: 0}
 --- !u!58 &63010484123922881
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -142,8 +144,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.38561475}
-  m_Radius: 1.7640481
+  m_Offset: {x: 0, y: -0.008230889}
+  m_Radius: 0.39595348
 --- !u!50 &2355686669415739049
 Rigidbody2D:
   serializedVersion: 5
