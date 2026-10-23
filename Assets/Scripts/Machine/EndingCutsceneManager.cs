@@ -31,7 +31,7 @@ public class EndingCutsceneManager : MonoBehaviour
     {
         if (fadeCanvasGroup != null) fadeCanvasGroup.alpha = 1f;
 
-        //if (crabRb != null) crabRb.bodyType = Rigidbody Type2D.Kinematic;
+        if (crabRb != null) crabRb.bodyType = RigidbodyType2D.Kinematic;
 
         if (mainCamera == null) mainCamera = Camera.main;
         if (mainCamera != null) mainCamera.orthographicSize = startZoomSize;
