@@ -48,6 +48,11 @@ public class HydraulicMachine : ObstacleBase
     public float shakeRadius = 20f;
     public float impactMaxIntensity = 0.3f;
     public float impactShakeDuration = 0.15f;
+    
+    [Header("Audio")]
+    public AudioSource crashAudioSource;
+    public AudioClip crashClip;
+    [Range(0f, 1f)] public float soundVolume = 1f;
 
 
     void Start()
@@ -68,10 +73,21 @@ public class HydraulicMachine : ObstacleBase
             originalCamPos = mainCam.transform.position;
         }
 
+        if (crashAudioSource != null && crashClip != null)
+        {
+            crashAudioSource.clip = crashClip;
+            crashAudioSource.volume = soundVolume;
+        }
+
         if (!isEvent)
         {
             mainRoutine = StartCoroutine(HydraulicRoutine());
         }
+    }
+
+    private void OnValidate()
+    {
+        if (crashAudioSource != null) crashAudioSource.volume = soundVolume;
     }
 
 
@@ -104,7 +120,10 @@ public class HydraulicMachine : ObstacleBase
 
                 if (isActive)
                 {
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.hydraulicSmashSFX);
+                    if (crashAudioSource != null)
+                    {
+                        crashAudioSource.Play();
+                    }
 
                     if (CameraPan.instance != null)
                     {

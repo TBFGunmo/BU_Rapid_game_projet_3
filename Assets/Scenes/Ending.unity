@@ -672,6 +672,7 @@ MonoBehaviour:
   crabRb: {fileID: 515922921}
   delayBeforeLaunch: 1
   launchForce: {x: 8, y: 5}
+  splashSoundDelay: 0.5
   waitTimetoEnd: 1
   fadeTextDuration: 1
   UIFade:

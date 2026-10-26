@@ -540,6 +540,9 @@ MonoBehaviour:
   - {fileID: 2303891937370753071}
   - {fileID: 4964570866576184987}
   middleCollider: {fileID: 430438245009620610}
+  machineAudio: {fileID: 235419967245761717, guid: a593175b749300e42ae8a7cea0b75baf, type: 3}
+  machineClip: {fileID: 8300000, guid: 1fbbda93ee4f1dc4b8d091bdcbb4549a, type: 3}
+  soundVolume: 0.1
 --- !u!114 &8953452839334293188
 MonoBehaviour:
   m_ObjectHideFlags: 0

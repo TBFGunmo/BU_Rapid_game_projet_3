@@ -6,6 +6,11 @@ public class SteamZone : MonoBehaviour
     public float timeToCook = 10f; 
     public float coolDownRate = 2f;
     public Gradient cookColorGradient;
+
+    [Header("Audio Settings")]
+    public AudioSource steamAudioSource;
+    public AudioClip steamClip;
+    [Range(0f, 1f)] public float soundVolume = 1f;
     public float soundInterval = 2f;
     private float soundTimer = 0f;
 
@@ -15,6 +20,15 @@ public class SteamZone : MonoBehaviour
 
     private Crab targetCrab;
     private SpriteRenderer[] crabSprites;
+
+    private void Start()
+    {
+        if (steamAudioSource != null && steamClip != null)
+        {
+            steamAudioSource.clip = steamClip;
+            steamAudioSource.volume = soundVolume;
+        }
+    }
 
     private void Reset()
     {
@@ -40,13 +54,12 @@ public class SteamZone : MonoBehaviour
             soundTimer -= Time.deltaTime;
             if (soundTimer <= 0f)
             {
-                if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.steamZoneSFX);
+                if (steamAudioSource != null) steamAudioSource.Play();
                 soundTimer = soundInterval;
             }
 
             currentCookTimer += Time.deltaTime;
             float progress = Mathf.Clamp01(currentCookTimer / timeToCook);
-
             UpdateCrabColor(progress);
 
             if (currentCookTimer >= timeToCook)
@@ -59,7 +72,6 @@ public class SteamZone : MonoBehaviour
         {
             currentCookTimer -= Time.deltaTime * coolDownRate;
             currentCookTimer = Mathf.Max(0f, currentCookTimer);
-
             float progress = Mathf.Clamp01(currentCookTimer / timeToCook);
             UpdateCrabColor(progress);
         }
@@ -87,8 +99,7 @@ public class SteamZone : MonoBehaviour
         Crab crab = collision.GetComponent<Crab>();
         if (crab != null)
         {
-            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.steamZoneSFX);
-
+            if (steamAudioSource != null) steamAudioSource.Play();
             targetCrab = crab;
             crabSprites = crab.GetComponentsInChildren<SpriteRenderer>(true);
             isCrabInside = true;
@@ -99,9 +110,6 @@ public class SteamZone : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         Crab crab = collision.GetComponent<Crab>();
-        if (crab != null && crab == targetCrab)
-        {
-            isCrabInside = false;
-        }
+        if (crab != null && crab == targetCrab) isCrabInside = false;
     }
 }

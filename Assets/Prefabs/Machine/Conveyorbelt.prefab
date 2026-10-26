@@ -303,6 +303,9 @@ MonoBehaviour:
   haveMiddle: 0
   middle: []
   middleCollider: {fileID: 0}
+  machineAudio: {fileID: 235419967245761717}
+  machineClip: {fileID: 8300000, guid: 1fbbda93ee4f1dc4b8d091bdcbb4549a, type: 3}
+  soundVolume: 0.1
 --- !u!114 &8953452839334293188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,9 +350,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -8117841098711933674, guid: 05ee23ee031869c469b7489374383586, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 1fbbda93ee4f1dc4b8d091bdcbb4549a, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 1
   Mute: 0

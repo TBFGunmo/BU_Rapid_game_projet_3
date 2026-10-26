@@ -192,7 +192,9 @@ MonoBehaviour:
   isPull: 0
   currentMagnitude: 0
   switchForce: 0
-  machineAudio: {fileID: 0}
+  machineAudio: {fileID: 251165120161650285}
+  machineClip: {fileID: 8300000, guid: 663c4226eb0560949851eaab7e1fbdf5, type: 3}
+  soundVolume: 0.5
   fewwWordPrefab: {fileID: 1481958311614091538, guid: ff5d81a66b4996246a2b0e65d89efdf1, type: 3}
   wordSpawnRate: 0.4
   arrow:

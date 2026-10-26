@@ -2,6 +2,13 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
+[System.Serializable]
+public class SoundData
+{
+    public AudioClip clip;
+    [Range(0f, 1f)] public float volume = 1f; 
+}
+
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
@@ -12,29 +19,22 @@ public class AudioManager : MonoBehaviour
     public AudioSource sfxSource;
 
     [Header("BGM - Clips")]
-    public AudioClip menuBGM;
-    public AudioClip gameBGM;
-
-    [Header("SFX - Environment & Machines")]
-    public AudioClip conveyorBeltSFX;
-    public AudioClip fanSFX;
-    public AudioClip hydraulicSmashSFX;
-    public AudioClip valveSpinSFX;
-    public AudioClip steamZoneSFX;
-    public AudioClip lidSFX;
-    public AudioClip checkpointSFX;
+    public SoundData menuBGM;
+    public SoundData gameBGM;
 
     [Header("SFX - Crab Actions")]
-    public AudioClip crabDamageSFX;
-    public AudioClip crabDeathSFX;
-    public AudioClip crabHealSFX;
-    public AudioClip hotOilSFX;
-    public AudioClip waterSplashSFX;
-    public AudioClip crabDangerFearSFX;
+    public SoundData checkpointSFX;
+    public SoundData pipeFallSFX;
+    public SoundData crabDamageSFX;
+    public SoundData crabDeathSFX;
+    public SoundData crabHealSFX;
+    public SoundData hotOilSFX;
+    public SoundData waterSplashSFX;
+    public SoundData crabDangerFearSFX;
 
     [Header("SFX - Ending")]
-    public AudioClip endingLaunchSFX;
-    public AudioClip endingSplashSFX;
+    public SoundData endingLaunchSFX;
+    public SoundData endingSplashSFX;
 
     private void Awake()
     {
@@ -58,18 +58,21 @@ public class AudioManager : MonoBehaviour
         SetSFXVolume(savedSFX);
     }
 
-    public void PlayBGM(AudioClip clip)
+    public void PlayBGM(SoundData data)
     {
-        if (bgmSource.clip == clip) return; 
-        bgmSource.clip = clip;
+        if (data == null || data.clip == null) return;
+        if (bgmSource.clip == data.clip) return;
+
+        bgmSource.clip = data.clip;
+        bgmSource.volume = data.volume;
         bgmSource.Play();
     }
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(SoundData data)
     {
-        if (clip != null)
+        if (data != null && data.clip != null)
         {
-            sfxSource.PlayOneShot(clip);
+            sfxSource.PlayOneShot(data.clip, data.volume);
         }
     }
 

@@ -31042,6 +31042,18 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.06299184
       objectReference: {fileID: 0}
+    - target: {fileID: 251165120161650285, guid: 296996d8e727ac94087a4d3075834d6f, type: 3}
+      propertyPath: MaxDistance
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 251165120161650285, guid: 296996d8e727ac94087a4d3075834d6f, type: 3}
+      propertyPath: MinDistance
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 251165120161650285, guid: 296996d8e727ac94087a4d3075834d6f, type: 3}
+      propertyPath: rolloffMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 646495614628084928, guid: 296996d8e727ac94087a4d3075834d6f, type: 3}
       propertyPath: m_Name
       value: Fan (3)
@@ -73135,6 +73147,8 @@ MonoBehaviour:
   startZoomSize: 3
   targetZoomSize: 5
   zoomDuration: 3
+  playPipeSoundOnStart: 1
+  pipeSoundDelay: 0
 --- !u!4 &1857129229
 Transform:
   m_ObjectHideFlags: 0

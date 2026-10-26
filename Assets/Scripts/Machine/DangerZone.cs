@@ -35,17 +35,22 @@ public class DangerZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (CameraPan.instance != null)
-        {
-            CameraPan.instance.TriggerShakeAtPosition(transform.position, shakeRadius, shakeDuration, shakeIntensity);
-        }
 
-        Animator crabAnim = collision.GetComponentInChildren<Animator>();
-        if (crabAnim != null)
+        if (collision.CompareTag("Player"))
         {
-            crabAnim.SetBool(isScared, true);
+            if (CameraPan.instance != null)
+            {
+                CameraPan.instance.TriggerShakeAtPosition(transform.position, shakeRadius, shakeDuration, shakeIntensity);
+            }
+
+            Animator crabAnim = collision.GetComponentInChildren<Animator>();
+            if (crabAnim != null)
+            {
+                crabAnim.SetBool(isScared, true);
+            }
+
             isCrabInside = true;
-            soundTimer = 0f; 
+            soundTimer = 0f;
         }
     }
 

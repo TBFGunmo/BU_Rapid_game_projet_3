@@ -11,6 +11,8 @@ public class Fan : ObstacleBase
 
     [Header("Audio")]
     public AudioSource machineAudio;
+    public AudioClip machineClip;
+    [Range(0f, 1f)] public float soundVolume = 1f;
 
     [Header("Words")]
     public GameObject fewwWordPrefab;
@@ -37,6 +39,17 @@ public class Fan : ObstacleBase
         if (isPull) 
         {
             effector.forceMagnitude = -effector.forceMagnitude;
+        }
+
+        if (machineAudio != null && machineClip != null)
+        {
+            machineAudio.clip = machineClip;
+            machineAudio.volume = soundVolume;
+
+            if (isOpen)
+            {
+                machineAudio.Play();
+            }
         }
 
         //currentMagnitude = effector.forceMagnitude;
@@ -120,14 +133,8 @@ public class Fan : ObstacleBase
 
         if (machineAudio != null)
         {
-            if (isOpen) 
-            {
-                if (!machineAudio.isPlaying) machineAudio.Play();
-            }
-            else
-            {
-                machineAudio.Stop();
-            }
+            if (isOpen && !machineAudio.isPlaying) machineAudio.Play();
+            else if (!isOpen) machineAudio.Stop();
         }
     }
 

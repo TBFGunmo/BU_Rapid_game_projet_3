@@ -22,12 +22,23 @@ public class MainmenuManager : MonoBehaviour
 
     public bool isEnd = false;
 
+
+    void Start()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayBGM(AudioManager.Instance.menuBGM);
+        }
+    }
+
     private void Update()
     {
         if (!pressStart && !isEnd) 
         {
             if (Input.GetKeyDown(KeyCode.Space)) 
             {
+                StartCoroutine(PlayPipeSoundWithDelay());
+
                 pressStart = true;
                 StartTransition();
             }
@@ -79,7 +90,6 @@ public class MainmenuManager : MonoBehaviour
     IEnumerator FadeUI()
     {
         float elapsedTime = 0f;
-
 
         TextMeshProUGUI[] texts = new TextMeshProUGUI[UIFade.Length];
         for (int i = 0; i < UIFade.Length; i++)
@@ -180,4 +190,17 @@ public class MainmenuManager : MonoBehaviour
 
     #endregion
 
+    #region
+    private IEnumerator PlayPipeSoundWithDelay()
+    {
+        yield return new WaitForSeconds(3.1f); 
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.pipeFallSFX);
+        }
+    }
+    #endregion
+
 }
+    

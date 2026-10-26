@@ -17,6 +17,11 @@ public class MagnetMachine : ObstacleBase
     public bool sentRight = true;
     public SurfaceEffector2D effector;
 
+    [Header("Audio Settings")]
+    public AudioSource lidAudioSource;
+    public AudioClip lidClip;
+    [Range(0f, 1f)] public float soundVolume = 1f;
+
     void Start()
     {
 
@@ -36,7 +41,13 @@ public class MagnetMachine : ObstacleBase
         {
             effector.speed = -effector.speed;
         }
-       
+
+        if (lidAudioSource != null && lidClip != null)
+        {
+            lidAudioSource.clip = lidClip;
+            lidAudioSource.volume = soundVolume;
+        }
+
 
     }
 
@@ -69,7 +80,7 @@ public class MagnetMachine : ObstacleBase
 
         phamorObj.transform.position = bottomPosition;
 
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.lidSFX);
+        if (lidAudioSource != null) lidAudioSource.Play();
 
         yield return new WaitForSeconds(closePotTimer);
 

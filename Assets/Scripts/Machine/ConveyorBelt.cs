@@ -12,6 +12,8 @@ public class ConveyorBelt : ObstacleBase
 
     [Header("Audio")]
     public AudioSource machineAudio;
+    public AudioClip machineClip;
+    [Range(0f, 1f)] public float soundVolume = 1f;
 
     void Start()
     {
@@ -22,7 +24,14 @@ public class ConveyorBelt : ObstacleBase
             effector.speed = -effector.speed;
         }
 
+        if (machineAudio != null && machineClip != null)
+        {
+            machineAudio.clip = machineClip;
+            machineAudio.volume = soundVolume;
+        }
+
         UpdateAudioState();
+
     }
 
     private void OnValidate()
@@ -74,10 +83,7 @@ public class ConveyorBelt : ObstacleBase
             {
                 if (!machineAudio.isPlaying) machineAudio.Play();
             }
-            else 
-            {
-                machineAudio.Stop();
-            }
+            else machineAudio.Stop();
         }
     }
 

@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 14.782593, y: 14.782593, z: 14.782593}
+  m_LocalScale: {x: 13.040464, y: 13.040464, z: 13.040464}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9151564564706196249}
@@ -85,6 +85,7 @@ MonoBehaviour:
   shakeDuration: 0.2
   shakeIntensity: 0.05
   isScared: IsScared
+  soundInterval: 1.5
 --- !u!1 &3129805641695629920
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +330,9 @@ MonoBehaviour:
   closePotTimer: 5
   sentRight: 1
   effector: {fileID: 5124798512490651936}
+  lidAudioSource: {fileID: 0}
+  lidClip: {fileID: 0}
+  soundVolume: 1
 --- !u!114 &2136010031057502971
 MonoBehaviour:
   m_ObjectHideFlags: 0

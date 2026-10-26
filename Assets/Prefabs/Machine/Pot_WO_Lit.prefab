@@ -231,7 +231,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.00000066045, y: 0.00000066045, z: 0}
-  m_LocalScale: {x: 19.887312, y: 19.887312, z: 19.887312}
+  m_LocalScale: {x: 15.551479, y: 15.551479, z: 15.551479}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3768496175812872443}
@@ -288,6 +288,7 @@ MonoBehaviour:
   shakeDuration: 0.2
   shakeIntensity: 0.05
   isScared: IsScared
+  soundInterval: 1.5
 --- !u!1 &9163815889337090350
 GameObject:
   m_ObjectHideFlags: 0

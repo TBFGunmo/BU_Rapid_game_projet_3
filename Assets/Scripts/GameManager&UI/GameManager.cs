@@ -67,6 +67,11 @@ public class GameManager : MonoBehaviour
 
         HideAllFoodMenus();
 
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayBGM(AudioManager.Instance.gameBGM);
+        }
+
     }
     void Update()
     {

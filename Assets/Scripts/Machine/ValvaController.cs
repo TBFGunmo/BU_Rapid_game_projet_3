@@ -27,6 +27,11 @@ public class ValveController : MonoBehaviour
 
     private Color normalColor;
 
+    [Header("Audio Settings")]
+    public AudioSource valveAudioSource;
+    public AudioClip valveClip;
+    [Range(0f, 1f)] public float soundVolume = 1f;
+
 
     private void Start()
     {
@@ -47,14 +52,19 @@ public class ValveController : MonoBehaviour
                 initialSpatulaAngles.Add(0f); 
             }
         }
+
+        if (valveAudioSource != null && valveClip != null)
+        {
+            valveAudioSource.clip = valveClip;
+            valveAudioSource.volume = soundVolume;
+        }
     }
 
     void Update()
     {
         if (isSoulCrabHovering && Input.GetMouseButtonDown(0))
         {
-            if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.valveSpinSFX);
-
+         
             isGrabbing = true;
             previousMouseAngle = GetMouseAngle();
 
@@ -102,6 +112,15 @@ public class ValveController : MonoBehaviour
             float currentMouseAngle = GetMouseAngle();
             float deltaAngle = Mathf.DeltaAngle(previousMouseAngle, currentMouseAngle);
 
+            if (Mathf.Abs(deltaAngle) > 0.5f)
+            {
+                if (valveAudioSource != null && !valveAudioSource.isPlaying) valveAudioSource.Play();
+            }
+            else 
+            {
+                if (valveAudioSource != null && valveAudioSource.isPlaying) valveAudioSource.Stop();
+            }
+
             deltaAngle *= valveResistance;
             deltaAngle = Mathf.Clamp(deltaAngle, -12f, limitClamp);
             transform.Rotate(0f, 0f, deltaAngle);
@@ -130,6 +149,17 @@ public class ValveController : MonoBehaviour
         else
         {
             float currentValveZ = transform.eulerAngles.z;
+
+            float deltaReturn = Mathf.DeltaAngle(currentValveZ, initialValveAngle);
+            if (Mathf.Abs(deltaReturn) > 0.1f)
+            {
+                if (valveAudioSource != null && !valveAudioSource.isPlaying) valveAudioSource.Play();
+            }
+            else
+            {
+                if (valveAudioSource != null && valveAudioSource.isPlaying) valveAudioSource.Stop();
+            }
+
             float newValveZ = Mathf.MoveTowardsAngle(currentValveZ, initialValveAngle, returnSpeed * Time.fixedDeltaTime);
             transform.rotation = Quaternion.Euler(0, 0, newValveZ);
 

@@ -14,6 +14,10 @@ public class GameTransitionMng : MonoBehaviour
     public float targetZoomSize = 5f;
     public float zoomDuration = 2f;
 
+    [Header("Audio Settings")]
+    public bool playPipeSoundOnStart = true;
+    public float pipeSoundDelay = 0.5f;
+
     void Start()
     {
         if (mainCamera == null)
@@ -36,8 +40,28 @@ public class GameTransitionMng : MonoBehaviour
             fadeImage.gameObject.SetActive(true);
         }
 
+        if (playPipeSoundOnStart && !isRespawning)
+        {
+            StartCoroutine(PlayPipeSoundRoutine());
+        }
+
         StartCoroutine(TransitionRoutine(isRespawning));
     }
+
+    #region Audio
+    private IEnumerator PlayPipeSoundRoutine()
+    {
+        if (pipeSoundDelay > 0f)
+        {
+            yield return new WaitForSeconds(pipeSoundDelay);
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.pipeFallSFX);
+        }
+    }
+    #endregion
 
     #region Transition Routine
 

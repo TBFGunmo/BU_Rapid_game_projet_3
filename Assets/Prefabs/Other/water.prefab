@@ -178,5 +178,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff5d95325ea0a1444a134cf7410edf9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDeath
+  zoneType: 1
+  splashWordPrefab: {fileID: 0}
   instantKill: 1
   damageAmount: 1
+  deathMenuIndex: 0

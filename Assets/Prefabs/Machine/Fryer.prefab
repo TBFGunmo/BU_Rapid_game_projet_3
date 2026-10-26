@@ -256,6 +256,7 @@ MonoBehaviour:
   shakeDuration: 0.2
   shakeIntensity: 0.05
   isScared: IsScared
+  soundInterval: 1.5
 --- !u!1 &4776132925666313048
 GameObject:
   m_ObjectHideFlags: 0
@@ -452,7 +453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8013623232134605163, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_UsedByEffector
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8013623232134605163, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: m_SpriteTilingProperty.border.w

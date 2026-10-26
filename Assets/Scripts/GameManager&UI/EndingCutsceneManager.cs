@@ -21,6 +21,7 @@ public class EndingCutsceneManager : MonoBehaviour
     public float delayBeforeLaunch = 1.5f;
     public Vector2 launchForce = new Vector2(10f, 8f); 
     private float spinTorque = -1f;
+    public float splashSoundDelay = 0.8f;
 
     [Header("End Scene Settings")]
     public float waitTimetoEnd = 2f;
@@ -112,7 +113,7 @@ public class EndingCutsceneManager : MonoBehaviour
             if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.endingLaunchSFX);
         }
 
-        yield return new WaitForSeconds(1.2f);
+        yield return new WaitForSeconds(splashSoundDelay);
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(AudioManager.Instance.endingSplashSFX);
     }
 

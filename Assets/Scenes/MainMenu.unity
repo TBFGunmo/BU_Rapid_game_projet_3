@@ -722,6 +722,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuBG
   positionWarp: {fileID: 991651206}
+  isHaveRandomSpawn: 0
+  allPositionWarp: []
 --- !u!4 &94723787 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8188276843757283545, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
@@ -1434,6 +1436,7 @@ GameObject:
   - component: {fileID: 201643322}
   - component: {fileID: 201643321}
   - component: {fileID: 201643320}
+  - component: {fileID: 201643324}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -1650,23 +1653,42 @@ MonoBehaviour:
   mainMixer: {fileID: 24100000, guid: 05ee23ee031869c469b7489374383586, type: 2}
   bgmSource: {fileID: 201643320}
   sfxSource: {fileID: 201643321}
-  menuBGM: {fileID: 0}
-  gameBGM: {fileID: 0}
-  conveyorBeltSFX: {fileID: 0}
-  fanSFX: {fileID: 0}
-  hydraulicSmashSFX: {fileID: 0}
-  valveSpinSFX: {fileID: 0}
-  steamZoneSFX: {fileID: 0}
-  lidSFX: {fileID: 0}
-  checkpointSFX: {fileID: 0}
-  crabDamageSFX: {fileID: 0}
-  crabDeathSFX: {fileID: 0}
-  crabHealSFX: {fileID: 0}
-  hotOilSFX: {fileID: 0}
-  waterSplashSFX: {fileID: 0}
-  crabDangerFearSFX: {fileID: 0}
-  endingLaunchSFX: {fileID: 0}
-  endingSplashSFX: {fileID: 0}
+  menuBGM:
+    clip: {fileID: 8300000, guid: 2b96083375e1bd644b3672450094d20d, type: 3}
+    volume: 1
+  gameBGM:
+    clip: {fileID: 8300000, guid: ecff4bf75b9297b4c9a34b8342dca24f, type: 3}
+    volume: 1
+  checkpointSFX:
+    clip: {fileID: 8300000, guid: fc70640c8d4fb4245a87c5c57d5fdeaf, type: 3}
+    volume: 1
+  pipeFallSFX:
+    clip: {fileID: 8300000, guid: c6e99431eff9b98428ebd03a3b911ec9, type: 3}
+    volume: 0.5
+  crabDamageSFX:
+    clip: {fileID: 8300000, guid: 0664b821bb6de7942b7f10c4b33f58cb, type: 3}
+    volume: 0.5
+  crabDeathSFX:
+    clip: {fileID: 8300000, guid: 84230de31eb38854f8d9a9d3ff80706d, type: 3}
+    volume: 0.5
+  crabHealSFX:
+    clip: {fileID: 8300000, guid: eccb71ce70c456b47bf34be97dada421, type: 3}
+    volume: 1
+  hotOilSFX:
+    clip: {fileID: 8300000, guid: 80675ba9a33744849a9ee364ec2b6d89, type: 3}
+    volume: 0.3
+  waterSplashSFX:
+    clip: {fileID: 8300000, guid: 4a3b39f54092aa144afdf118cb20dd36, type: 3}
+    volume: 0.5
+  crabDangerFearSFX:
+    clip: {fileID: 8300000, guid: 06decf1c214955d4eb248a5983379ad5, type: 3}
+    volume: 0.35
+  endingLaunchSFX:
+    clip: {fileID: 8300000, guid: d042440b3e7cbd1488ea00f1d3081e68, type: 3}
+    volume: 0.3
+  endingSplashSFX:
+    clip: {fileID: 8300000, guid: 1c1e4b31b81053647a5e1bd6bdd5cc9a, type: 3}
+    volume: 1
 --- !u!4 &201643323
 Transform:
   m_ObjectHideFlags: 0
@@ -1682,6 +1704,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &201643324
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201643319}
+  m_Enabled: 1
 --- !u!1 &201890196
 GameObject:
   m_ObjectHideFlags: 0
@@ -1876,6 +1906,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuBG
   positionWarp: {fileID: 1181051308}
+  isHaveRandomSpawn: 0
+  allPositionWarp: []
 --- !u!61 &231563283
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1977,6 +2009,7 @@ MonoBehaviour:
   UIFade:
   - {fileID: 1495953415}
   - {fileID: 393798496}
+  isEnd: 0
 --- !u!4 &238147297 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6748671994102744600, guid: f4863aa8720e75d44ab87ec1d1ed2125, type: 3}
@@ -9055,6 +9088,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuBG
   positionWarp: {fileID: 968632418}
+  isHaveRandomSpawn: 0
+  allPositionWarp: []
 --- !u!61 &1417219827
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9250,8 +9285,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1469653763}
   - component: {fileID: 1469653762}
-  - component: {fileID: 1469653761}
   - component: {fileID: 1469653760}
+  - component: {fileID: 1469653764}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -9303,14 +9338,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &1469653761
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1469653759}
-  m_Enabled: 1
 --- !u!20 &1469653762
 Camera:
   m_ObjectHideFlags: 0
@@ -9377,6 +9404,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &1469653764
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469653759}
+  m_Enabled: 0
 --- !u!4 &1475468946 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8188276843757283545, guid: 41287454c58f9f944a55df8bf64e6840, type: 3}
