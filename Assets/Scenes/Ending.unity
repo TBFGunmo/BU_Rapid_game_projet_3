@@ -254,7 +254,6 @@ GameObject:
   m_Component:
   - component: {fileID: 740759802}
   - component: {fileID: 740759801}
-  - component: {fileID: 740759800}
   - component: {fileID: 740759803}
   m_Layer: 0
   m_Name: Main Camera
@@ -263,14 +262,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &740759800
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 740759799}
-  m_Enabled: 1
 --- !u!20 &740759801
 Camera:
   m_ObjectHideFlags: 0

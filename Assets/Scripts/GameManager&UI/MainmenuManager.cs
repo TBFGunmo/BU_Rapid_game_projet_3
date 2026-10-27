@@ -164,7 +164,7 @@ public class MainmenuManager : MonoBehaviour
 
         if (!isEnd)
         {
-            SceneManager.LoadScene("GamePlay");
+            SceneManager.LoadSceneAsync("GamePlay");
         }
         else 
         {
@@ -213,6 +213,18 @@ public class MainmenuManager : MonoBehaviour
     public void CloseSettings()
     {
         if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+    }
+
+    #endregion
+
+    #region Exit Game
+
+    public void QuitGame()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 
     #endregion

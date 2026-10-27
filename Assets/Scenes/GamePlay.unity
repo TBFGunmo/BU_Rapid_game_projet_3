@@ -18285,7 +18285,6 @@ GameObject:
   m_Component:
   - component: {fileID: 495866142}
   - component: {fileID: 495866141}
-  - component: {fileID: 495866140}
   - component: {fileID: 495866139}
   m_Layer: 0
   m_Name: Ghost Camera
@@ -18338,14 +18337,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &495866140
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 495866137}
-  m_Enabled: 1
 --- !u!20 &495866141
 Camera:
   m_ObjectHideFlags: 0
@@ -24386,6 +24377,7 @@ MonoBehaviour:
   mainCamera: {fileID: 800131230}
   cutSceneCamera: {fileID: 800131230}
   transitionDuration: 2
+  pauseMenuPanel: {fileID: 0}
   fadeImage: {fileID: 1598970421}
   fadeTextDuration: 1
   fadeDuration: 3
@@ -29820,7 +29812,6 @@ GameObject:
   m_Component:
   - component: {fileID: 800131231}
   - component: {fileID: 800131230}
-  - component: {fileID: 800131229}
   - component: {fileID: 800131232}
   - component: {fileID: 800131233}
   m_Layer: 0
@@ -29830,14 +29821,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &800131229
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 800131228}
-  m_Enabled: 1
 --- !u!20 &800131230
 Camera:
   m_ObjectHideFlags: 0
@@ -29873,7 +29856,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 3.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -29962,12 +29945,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraPan
   crabTarget: {fileID: 339174590}
   offset: {x: 0, y: 0, z: -10}
-  maxPanDistance: 5
+  maxPanDistance: 4.5
   panThreshold: 0.1
   smoothSpeed: 5
   isCameraLocked: 0
   enableDeathZoom: 1
-  deathZoomSize: 5
+  deathZoomSize: 2.5
   zoomSpeed: 2
   shakeTime: 0.2
   shakeIntensity: 0.2
@@ -73145,7 +73128,7 @@ MonoBehaviour:
   fadeDuration: 1.5
   mainCamera: {fileID: 800131230}
   startZoomSize: 3
-  targetZoomSize: 5
+  targetZoomSize: 3.5
   zoomDuration: 3
   playPipeSoundOnStart: 1
   pipeSoundDelay: 0

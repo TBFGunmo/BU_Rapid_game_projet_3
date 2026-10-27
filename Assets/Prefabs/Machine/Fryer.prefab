@@ -417,7 +417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: deathMenuIndex
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 470358414609860153, guid: cd23f46a049b9c54d95027469c67a92f, type: 3}
       propertyPath: splashWordPrefab

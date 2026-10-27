@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 [System.Serializable]
 public class SoundData
 {
     public AudioClip clip;
-    [Range(0f, 1f)] public float volume = 1f; 
+    [Range(0f, 1f)] public float volume = 1f;
 }
 
 public class AudioManager : MonoBehaviour
@@ -38,11 +39,15 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
- 
         if (Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            if (GetComponent<AudioListener>() == null)
+            {
+                gameObject.AddComponent<AudioListener>();
+            }
         }
         else
         {
@@ -56,6 +61,17 @@ public class AudioManager : MonoBehaviour
         float savedSFX = PlayerPrefs.GetFloat("SFXVolume", 1f);
         SetBGMVolume(savedBGM);
         SetSFXVolume(savedSFX);
+    }
+
+    private void LateUpdate()
+    {
+        if (SceneManager.GetActiveScene().name == "GamePlay")
+        {
+            if (Camera.main != null)
+            {
+                transform.position = Camera.main.transform.position;
+            }
+        }
     }
 
     public void PlayBGM(SoundData data)
@@ -78,14 +94,16 @@ public class AudioManager : MonoBehaviour
 
     public void SetBGMVolume(float sliderValue)
     {
-        float decibel = Mathf.Log10(sliderValue) * 20f;
+        float safeValue = Mathf.Clamp(sliderValue, 0.0001f, 1f);
+        float decibel = Mathf.Log10(safeValue) * 20f;
         mainMixer.SetFloat("BGMVolume", decibel);
-        PlayerPrefs.SetFloat("BGMVolume", sliderValue); 
+        PlayerPrefs.SetFloat("BGMVolume", sliderValue);
     }
 
     public void SetSFXVolume(float sliderValue)
     {
-        float decibel = Mathf.Log10(sliderValue) * 20f;
+        float safeValue = Mathf.Clamp(sliderValue, 0.0001f, 1f);
+        float decibel = Mathf.Log10(safeValue) * 20f;
         mainMixer.SetFloat("SFXVolume", decibel);
         PlayerPrefs.SetFloat("SFXVolume", sliderValue);
     }
