@@ -34,9 +34,6 @@ public class GameManager : MonoBehaviour
 
     public Color ghostAlpha;
 
-
-
-
     void Awake()
     {
         if (Instance == null)

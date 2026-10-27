@@ -11,6 +11,7 @@ public class MainmenuManager : MonoBehaviour
     public Camera mainCamera;
     public Camera cutSceneCamera;
     public float transitionDuration = 2f;
+    public GameObject pauseMenuPanel;
 
     [Header("Fade Settings")]
     public Image fadeImage;
@@ -202,5 +203,18 @@ public class MainmenuManager : MonoBehaviour
     }
     #endregion
 
+    #region Setting Menu
+
+    public void OpenSettings()
+    {
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        if (pauseMenuPanel != null) pauseMenuPanel.SetActive(false);
+    }
+
+    #endregion
+
 }
-    
